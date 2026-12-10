@@ -1,10 +1,10 @@
-using System.Reflection;
+﻿using System.Reflection;
 using System.Security.Cryptography;
 using App.Modules.Demos.Infrastructure.Domains.Media.Licenses;
 using App.Modules.Demos.Domain.Domains.Creations.Structures.AtRest.Models;
-using App.Modules.Demos.Domain.Domains.Discoverers.Structures;
+using App.Modules.Demos.Domain.Domains.Discoverers.Structures.AtRest;
 using DemosModuleDbContext = App.Modules.Demos.Infrastructure.Persistence.EF.ModuleDbContext;
-using App.Modules.Demos.Shared.Domains.Profiles.Models;
+using App.Modules.Demos.Domain.Domains.Beliefs.Models;
 using App.Modules.Sys.Infrastructure.Domains.Persistence.Relational.EF.DbContexts.Implementations;
 using App.Modules.Sys.Infrastructure.Media.Domains.Media.Models;
 using App.Modules.Sys.Infrastructure.Media.Domains.Media.Services;
@@ -79,7 +79,10 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.Media
 
                 string mediaKey = $"demos:portrait:{portrait.AssetKey}";
                 MediaContent? mediaContent = await sysDbContext.MediaContents.FirstOrDefaultAsync(candidate => candidate.Key == mediaKey).ConfigureAwait(false);
-                if (mediaContent is null)
+                string relativeBlobPath = $"demos/portraits/{portrait.AssetKey}.webp";
+                // The file is checked as well as the record: an emptied file store leaves records behind.
+                if (mediaContent is null
+                    || !await storage.ExistsAsync(StorageContainerType.Public, relativeBlobPath).ConfigureAwait(false))
                 {
                     byte[]? sourceBytes = this.TryReadEmbeddedPortrait(portrait.AssetKey);
                     if (sourceBytes is null)
@@ -92,23 +95,30 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.Media
                         sourceBytes,
                         new PixelDimensions(512, 512),
                         ImageFormat.Webp);
-                    string relativeBlobPath = $"demos/portraits/{portrait.AssetKey}.webp";
                     await using MemoryStream stream = new(bytes, writable: false);
                     await storage.UploadAsync(StorageContainerType.Public, relativeBlobPath, stream, "image/webp").ConfigureAwait(false);
-                    mediaContent = new MediaContent
+                    if (mediaContent is not null)
                     {
-                        Id = DeterministicGuid.FromString(mediaKey),
-                        Key = mediaKey,
-                        Title = $"{profile.Title} portrait",
-                        Description = $"512px square face-to-sternum portrait crop. Source: {portrait.SourceUrl}. Attribution: {portrait.AttributionUrl}. Wikimedia Commons source; verify page license before redistribution.",
-                        BlobPath = $"{ObjectStorageConstants.Containers.Public}/{relativeBlobPath}",
-                        MimeType = "image/webp",
-                        ContentHash = Convert.ToHexString(SHA256.HashData(bytes)),
-                        ContentHashAlgorithm = ObjectStorageConstants.Defaults.ContentHashAlgorithm,
-                        ContentSizeBytes = bytes.LongLength,
-                        IntrinsicDimensions = new MediaDimensions(512m, 512m, MediaDimensionUnit.Pixels),
-                    };
-                    sysDbContext.MediaContents.Add(mediaContent);
+                        mediaContent.ContentHash = Convert.ToHexString(SHA256.HashData(bytes));
+                        mediaContent.ContentSizeBytes = bytes.LongLength;
+                    }
+                    else
+                    {
+                        mediaContent = new MediaContent
+                        {
+                            Id = DeterministicGuid.FromString(mediaKey),
+                            Key = mediaKey,
+                            Title = $"{profile.Title} portrait",
+                            Description = $"512px square face-to-sternum portrait crop. Source: {portrait.SourceUrl}. Attribution: {portrait.AttributionUrl}. Wikimedia Commons source; verify page license before redistribution.",
+                            BlobPath = $"{ObjectStorageConstants.Containers.Public}/{relativeBlobPath}",
+                            MimeType = "image/webp",
+                            ContentHash = Convert.ToHexString(SHA256.HashData(bytes)),
+                            ContentHashAlgorithm = ObjectStorageConstants.Defaults.ContentHashAlgorithm,
+                            ContentSizeBytes = bytes.LongLength,
+                            IntrinsicDimensions = new MediaDimensions(512m, 512m, MediaDimensionUnit.Pixels),
+                        };
+                        sysDbContext.MediaContents.Add(mediaContent);
+                    }
                 }
 
                 profile.MediaReferenceKind = MediaReferenceKind.Media;

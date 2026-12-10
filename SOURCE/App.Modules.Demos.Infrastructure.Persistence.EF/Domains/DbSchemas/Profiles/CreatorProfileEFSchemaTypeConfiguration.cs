@@ -21,7 +21,6 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSchemas.Profiles
 
             builder.DefineTable(DbSchemaTableNameConstants.CreatorProfile, DbSchemaSchemaNameConstants.Profiles);
             builder.DefineDefaultEntityBase(ref order);
-            builder.DefineRequiredAggregateId(x => x.PersonId, ref order);
             builder.DefineIHasTitle(ref order);
             builder.DefineIHasDescriptionNullable(ref order);
             builder.DefineIHasMediaReference(ref order);

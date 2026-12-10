@@ -1,4 +1,4 @@
-using App.Modules.Demos.Domain.Domains.Discoverers.Structures;
+using App.Modules.Demos.Domain.Domains.Discoverers.Structures.AtRest;
 using App.Modules.Sys.Shared.Domains.Initialisation.Services.Seeding;
 using System.Collections.Generic;
 using System.Threading.Tasks;

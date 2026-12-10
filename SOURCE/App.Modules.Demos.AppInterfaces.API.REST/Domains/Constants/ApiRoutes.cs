@@ -48,11 +48,6 @@ namespace App.Modules.Demos.Interfaces.API.REST.Domains.Constants
                     /// Base path: <c>api/rest/demos/v1/discoverer-profiles</c>.
                     /// </summary>
                     public const string Base = VersionBase + "/discoverer-profiles";
-
-                    /// <summary>
-                    /// Gets the relative route for profiles belonging to a person.
-                    /// </summary>
-                    public const string ByPerson = "by-person/{personId:guid}";
                 }
 
                 /// <summary>
@@ -64,11 +59,6 @@ namespace App.Modules.Demos.Interfaces.API.REST.Domains.Constants
                     /// Base path: <c>api/rest/demos/v1/creator-profiles</c>.
                     /// </summary>
                     public const string Base = VersionBase + "/creator-profiles";
-
-                    /// <summary>
-                    /// Gets the relative route for profiles belonging to a person.
-                    /// </summary>
-                    public const string ByPerson = "by-person/{personId:guid}";
                 }
 
                 /// <summary>
@@ -80,11 +70,6 @@ namespace App.Modules.Demos.Interfaces.API.REST.Domains.Constants
                     /// Base path: <c>api/rest/demos/v1/believer-profiles</c>.
                     /// </summary>
                     public const string Base = VersionBase + "/believer-profiles";
-
-                    /// <summary>
-                    /// Gets the relative route for profiles belonging to a person.
-                    /// </summary>
-                    public const string ByPerson = "by-person/{personId:guid}";
                 }
 
                 /// <summary>
@@ -117,6 +102,18 @@ namespace App.Modules.Demos.Interfaces.API.REST.Domains.Constants
                     /// Gets the relative route for creations belonging to a profile.
                     /// </summary>
                     public const string ByProfile = "by-profile/{profileId:guid}";
+                }
+
+                /// <summary>
+                /// Development-only grounded knowledge question routes.
+                /// </summary>
+                public static class Knowledge
+                {
+                    /// <summary>Base path for the Demos knowledge proof.</summary>
+                    public const string Base = VersionBase + "/knowledge";
+
+                    /// <summary>Posts one bounded question about global Demos records.</summary>
+                    public const string Ask = "ask";
                 }
 
                 /// <summary>

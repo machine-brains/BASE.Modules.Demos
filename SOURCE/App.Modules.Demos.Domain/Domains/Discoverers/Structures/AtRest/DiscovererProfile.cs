@@ -4,7 +4,7 @@ using App.Modules.Sys.Shared.Domains.Persistence.Models;
 using App.Modules.Sys.Substrate.Domains.Models;
 using App.Modules.Sys.Substrate.Domains.Models.Enums;
 
-namespace App.Modules.Demos.Domain.Domains.Discoverers.Structures
+namespace App.Modules.Demos.Domain.Domains.Discoverers.Structures.AtRest
 {
     /// <summary>
     /// Represents a Discoverer profile — one who expands the boundaries
@@ -12,20 +12,14 @@ namespace App.Modules.Demos.Domain.Domains.Discoverers.Structures
     /// Daniel J. Boorstin's <em>The Discoverers</em>.
     /// </summary>
     /// <remarks>
-    /// A profile is a bounded-context record about a historical person.
-    /// <see cref="PersonId"/> references the Person aggregate in the
-    /// Identity/Social module but carries no navigation property,
-    /// keeping this module's schema independent of those tables.
+    /// A profile is a bounded-context record about a historical person; it holds no person id.
+    /// The Personas it refers to are Sys <c>PersonaProfileLink</c> rows (record-type key
+    /// <c>demos.discoverer-profile</c>), so one profile can refer to several Personas and be listed from either end
+    /// (Persona Profile plan, owner decisions D1 and D3, 2026-11-28).
     /// </remarks>
     // Global historical demo data has no workspace owner or per-principal grant.
     public class DiscovererProfile : DefaultEntityBase, IHasTitle, IHasDescriptionNullable, IHasMediaReference, IShareFilterExemptEntity
     {
-        /// <summary>
-        /// Gets or sets the identifier of the associated Person record in the
-        /// Identity module. Boundary reference — no navigation property.
-        /// </summary>
-        public Guid PersonId { get; set; }
-
         public MediaReferenceKind MediaReferenceKind { get; set; } = MediaReferenceKind.None;
         public string? MediaFontKey { get; set; }
         public Guid? MediaContentFK { get; set; }

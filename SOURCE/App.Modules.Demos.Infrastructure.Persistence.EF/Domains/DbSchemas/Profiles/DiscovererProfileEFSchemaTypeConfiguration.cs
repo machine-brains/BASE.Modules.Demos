@@ -1,4 +1,4 @@
-using App.Modules.Demos.Domain.Domains.Discoverers.Structures;
+using App.Modules.Demos.Domain.Domains.Discoverers.Structures.AtRest;
 using App.Modules.Demos.Infrastructure.Constants;
 using App.Modules.Sys.Infrastructure.Domains.Persistence.Relational.EF.Schema;
 using App.Modules.Sys.Shared.Domains.Persistence.Relational.Constants.Constants;
@@ -20,7 +20,6 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSchemas.Profiles
 
             builder.DefineTable(DbSchemaTableNameConstants.DiscovererProfile, DbSchemaSchemaNameConstants.Profiles);
             builder.DefineDefaultEntityBase(ref order);
-            builder.DefineRequiredAggregateId(x => x.PersonId, ref order);
             builder.DefineIHasTitle(ref order);
             builder.DefineIHasDescriptionNullable(ref order);
             builder.DefineIHasMediaReference(ref order);

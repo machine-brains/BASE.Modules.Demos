@@ -5,9 +5,6 @@ namespace App.Modules.Demos.Application.Domains.Creations.Structures.InTransit.D
     /// </summary>
     public class CreatorProfileWriteDto
     {
-        /// <summary>Boundary reference to the associated Person.</summary>
-        public Guid PersonId { get; set; }
-
         /// <summary>Display title.</summary>
         public string Title { get; set; } = string.Empty;
 

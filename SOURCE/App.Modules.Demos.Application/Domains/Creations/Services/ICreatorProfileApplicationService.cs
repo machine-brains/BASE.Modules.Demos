@@ -8,7 +8,5 @@ namespace App.Modules.Demos.Application.Domains.Creators.Services
     /// </summary>
     public interface ICreatorProfileApplicationService : ICrudStateAppService<CreatorProfileReadDto, CreatorProfileReadDto, CreatorProfileReadDto>
     {
-        /// <summary>Returns creator profiles for the given person.</summary>
-        IQueryable<CreatorProfileReadDto> QueryByPerson(Guid personId);
     }
 }

@@ -3,7 +3,6 @@ using App.Modules.Demos.Application.Domains.Creators.Services;
 using App.Modules.Demos.Interfaces.API.REST.Domains.Constants;
 using App.Modules.Sys.Interfaces.Controllers.Base;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.OData.Query;
 
 namespace App.Modules.Demos.Interfaces.API.REST.Domains.V1.Profiles
 {
@@ -24,21 +23,6 @@ namespace App.Modules.Demos.Interfaces.API.REST.Domains.V1.Profiles
         ICreatorProfileApplicationService service)
         : base(service)
         {
-        }
-
-        /// <summary>
-        /// Gets creator profiles for a specific person.
-        /// Supports OData query options: \\\, \\\, \\\, \\\, \\\.
-        /// </summary>
-        /// <param name="personId">The unique identifier of the person.</param>
-        /// <returns>Queryable of <see cref="CreatorProfileReadDto"/>.</returns>
-        /// <response code="200">Returns the matching creator profiles.</response>
-        [HttpGet(ApiRoutes.Rest.V1.CreatorProfiles.ByPerson)]
-        [EnableQuery]
-        [ProducesResponseType(200)]
-        public IQueryable<CreatorProfileReadDto> GetByPerson(Guid personId)
-        {
-            return ((ICreatorProfileApplicationService)this.Service).QueryByPerson(personId);
         }
     }
 }

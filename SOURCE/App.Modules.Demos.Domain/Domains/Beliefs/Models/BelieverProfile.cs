@@ -4,17 +4,20 @@ using App.Modules.Sys.Shared.Domains.Persistence.Models;
 using App.Modules.Sys.Substrate.Domains.Models;
 using App.Modules.Sys.Substrate.Domains.Models.Enums;
 
-namespace App.Modules.Demos.Shared.Domains.Profiles.Models
+namespace App.Modules.Demos.Domain.Domains.Beliefs.Models
 {
     /// <summary>
-    /// Believer profile (Boorstin Trilogy). About a Person; PersonId is the boundary FK.
+    /// Believer profile (Boorstin Trilogy): what a historical person believed or taught.
     /// </summary>
+    /// <remarks>
+    /// A profile is a bounded-context record about a historical person; it holds no person id.
+    /// The Personas it refers to are Sys <c>PersonaProfileLink</c> rows (record-type key
+    /// <c>demos.believer-profile</c>), so one profile can refer to several Personas and be listed from either end
+    /// (Persona Profile plan, owner decisions D1 and D3, 2026-11-28).
+    /// </remarks>
     // Global historical demo data has no workspace owner or per-principal grant.
     public class BelieverProfile : DefaultEntityBase, IHasTitle, IHasDescriptionNullable, IHasMediaReference, IShareFilterExemptEntity
     {
-        /// <summary>Opaque boundary reference to the Person in Social module.</summary>
-        public Guid PersonId { get; set; }
-
         public MediaReferenceKind MediaReferenceKind { get; set; } = MediaReferenceKind.None;
         public string? MediaFontKey { get; set; }
         public Guid? MediaContentFK { get; set; }

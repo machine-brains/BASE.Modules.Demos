@@ -1,8 +1,9 @@
-using App.Modules.Demos.Shared.Domains.Profiles.Models;
+using App.Modules.Demos.Shared.Domains.RecordTypes.Constants;
+using App.Modules.Demos.Domain.Domains.Beliefs.Models;
 using App.Modules.Demos.Domain.Domains.Creations.Structures.AtRest.Models;
 using App.Modules.Demos.Domain.Domains.Creations.Structures.AtRest.Enums;
 using App.Modules.Demos.Domain.Domains.Contributions.Structures.AtRest.Entities;
-using App.Modules.Demos.Domain.Domains.Discoverers.Structures;
+using App.Modules.Demos.Domain.Domains.Discoverers.Structures.AtRest;
 using App.Modules.Demos.Domain.Domains.Discoveries.Structures.AtRest.Entities;
 using App.Modules.Demos.Domain.Domains.Influences.Structures.Entities;
 using App.Modules.Demos.Domain.Domains.Influences.Structures.Enums;
@@ -21,52 +22,14 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
     /// </para>
     /// <para>
     /// All GUIDs are deterministic to ensure idempotent seeding across
-    /// environments. Cross-profile figures (e.g., Leonardo da Vinci as both
-    /// Discoverer and Creator) share a single <c>PersonId</c>.
+    /// environments. Profiles hold no person id: each refers to its historical person's Social
+    /// Persona through a Sys <c>PersonaProfileLink</c> (<see cref="GetPersonaProfileLinks"/>), so a
+    /// cross-profile figure (Leonardo da Vinci as both Discoverer and Creator) is one Persona with
+    /// two links.
     /// </para>
     /// </summary>
     internal static class DemoDataSeedData
     {
-        // ------------------------------------------------------------------
-        //  Person GUIDs — Discoverer-only persons
-        // ------------------------------------------------------------------
-
-        private static readonly Guid _personColumbus = Guid.Parse("20000001-0001-0001-0001-000000000001");
-        private static readonly Guid _personCopernicus = Guid.Parse("20000001-0001-0001-0001-000000000002");
-        private static readonly Guid _personGalileo = Guid.Parse("20000001-0001-0001-0001-000000000003");
-        private static readonly Guid _personNewton = Guid.Parse("20000001-0001-0001-0001-000000000004");
-        private static readonly Guid _personDarwin = Guid.Parse("20000001-0001-0001-0001-000000000005");
-        private static readonly Guid _personLeonardo = Guid.Parse("20000001-0001-0001-0001-000000000006");
-        private static readonly Guid _personAristotle = Guid.Parse("20000001-0001-0001-0001-000000000007");
-        private static readonly Guid _personLeeuwenhoek = Guid.Parse("20000001-0001-0001-0001-000000000008");
-        private static readonly Guid _personCurie = Guid.Parse("20000001-0001-0001-0001-000000000009");
-        private static readonly Guid _personWatt = Guid.Parse("20000001-0001-0001-0001-000000000010");
-
-        // ------------------------------------------------------------------
-        //  Person GUIDs — Creator-only persons
-        // ------------------------------------------------------------------
-
-        private static readonly Guid _personShakespeare = Guid.Parse("20000002-0002-0002-0002-000000000001");
-        private static readonly Guid _personMichelangelo = Guid.Parse("20000002-0002-0002-0002-000000000002");
-        private static readonly Guid _personBach = Guid.Parse("20000002-0002-0002-0002-000000000003");
-        // Leonardo: uses _personLeonardo (cross-profile)
-        private static readonly Guid _personGutenberg = Guid.Parse("20000002-0002-0002-0002-000000000005");
-        private static readonly Guid _personMozart = Guid.Parse("20000002-0002-0002-0002-000000000006");
-        // Newton: uses _personNewton (cross-profile)
-        // Watt: uses _personWatt (cross-profile)
-
-        // ------------------------------------------------------------------
-        //  Person GUIDs — Believer-only persons
-        // ------------------------------------------------------------------
-
-        private static readonly Guid _personAquinas = Guid.Parse("20000003-0003-0003-0003-000000000001");
-        private static readonly Guid _personLuther = Guid.Parse("20000003-0003-0003-0003-000000000002");
-        private static readonly Guid _personConfucius = Guid.Parse("20000003-0003-0003-0003-000000000003");
-        private static readonly Guid _personBuddha = Guid.Parse("20000003-0003-0003-0003-000000000004");
-        private static readonly Guid _personMaimonides = Guid.Parse("20000003-0003-0003-0003-000000000005");
-        // Aristotle: uses _personAristotle (cross-profile)
-        private static readonly Guid _personPlato = Guid.Parse("20000003-0003-0003-0003-000000000007");
-
         // ------------------------------------------------------------------
         //  Discoverer Profile GUIDs
         // ------------------------------------------------------------------
@@ -188,8 +151,51 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
         //  influence from Aristotle → Ptolemy has a valid target profile.
         // ------------------------------------------------------------------
 
-        private static readonly Guid _personPtolemy = Guid.Parse("20000001-0001-0001-0001-000000000011");
         private static readonly Guid _discovererPtolemy = Guid.Parse("10000001-0001-0001-0001-000000000011");
+
+        // ==================================================================
+        //  Persona links
+        // ==================================================================
+
+        /// <summary>
+        /// Links every seeded profile to its historical person's default Social Persona.
+        /// </summary>
+        /// <remarks>
+        /// Written to the Sys link table by <c>DemosPersonaProfileLinksDbSeederInitialiser</c>.
+        /// Leonardo, Newton and Watt have two profiles each, Aristotle two: one Persona, two links.
+        /// </remarks>
+        internal static IReadOnlyList<DemosPersonaProfileLinkSeed> GetPersonaProfileLinks()
+        {
+            return new DemosPersonaProfileLinkSeed[]
+            {
+                new(DemosRecordTypeKeyConstants.DiscovererProfile, _discovererColumbus, DemosHistoricalPersonaIds.Columbus),
+                new(DemosRecordTypeKeyConstants.DiscovererProfile, _discovererCopernicus, DemosHistoricalPersonaIds.Copernicus),
+                new(DemosRecordTypeKeyConstants.DiscovererProfile, _discovererGalileo, DemosHistoricalPersonaIds.Galileo),
+                new(DemosRecordTypeKeyConstants.DiscovererProfile, _discovererNewton, DemosHistoricalPersonaIds.Newton),
+                new(DemosRecordTypeKeyConstants.DiscovererProfile, _discovererDarwin, DemosHistoricalPersonaIds.Darwin),
+                new(DemosRecordTypeKeyConstants.DiscovererProfile, _discovererLeonardo, DemosHistoricalPersonaIds.Leonardo),
+                new(DemosRecordTypeKeyConstants.DiscovererProfile, _discovererAristotle, DemosHistoricalPersonaIds.Aristotle),
+                new(DemosRecordTypeKeyConstants.DiscovererProfile, _discovererLeeuwenhoek, DemosHistoricalPersonaIds.Leeuwenhoek),
+                new(DemosRecordTypeKeyConstants.DiscovererProfile, _discovererCurie, DemosHistoricalPersonaIds.Curie),
+                new(DemosRecordTypeKeyConstants.DiscovererProfile, _discovererWatt, DemosHistoricalPersonaIds.Watt),
+                new(DemosRecordTypeKeyConstants.DiscovererProfile, _discovererPtolemy, DemosHistoricalPersonaIds.Ptolemy),
+                new(DemosRecordTypeKeyConstants.CreatorProfile, _creatorShakespeare, DemosHistoricalPersonaIds.Shakespeare),
+                new(DemosRecordTypeKeyConstants.CreatorProfile, _creatorMichelangelo, DemosHistoricalPersonaIds.Michelangelo),
+                new(DemosRecordTypeKeyConstants.CreatorProfile, _creatorBach, DemosHistoricalPersonaIds.Bach),
+                new(DemosRecordTypeKeyConstants.CreatorProfile, _creatorLeonardo, DemosHistoricalPersonaIds.Leonardo),
+                new(DemosRecordTypeKeyConstants.CreatorProfile, _creatorGutenberg, DemosHistoricalPersonaIds.Gutenberg),
+                new(DemosRecordTypeKeyConstants.CreatorProfile, _creatorMozart, DemosHistoricalPersonaIds.Mozart),
+                new(DemosRecordTypeKeyConstants.CreatorProfile, _creatorNewton, DemosHistoricalPersonaIds.Newton),
+                new(DemosRecordTypeKeyConstants.CreatorProfile, _creatorWatt, DemosHistoricalPersonaIds.Watt),
+                new(DemosRecordTypeKeyConstants.BelieverProfile, _believerAquinas, DemosHistoricalPersonaIds.Aquinas),
+                new(DemosRecordTypeKeyConstants.BelieverProfile, _believerLuther, DemosHistoricalPersonaIds.Luther),
+                new(DemosRecordTypeKeyConstants.BelieverProfile, _believerConfucius, DemosHistoricalPersonaIds.Confucius),
+                new(DemosRecordTypeKeyConstants.BelieverProfile, _believerBuddha, DemosHistoricalPersonaIds.Buddha),
+                new(DemosRecordTypeKeyConstants.BelieverProfile, _believerMaimonides, DemosHistoricalPersonaIds.Maimonides),
+                new(DemosRecordTypeKeyConstants.BelieverProfile, _believerAristotle, DemosHistoricalPersonaIds.Aristotle),
+                new(DemosRecordTypeKeyConstants.BelieverProfile, _believerPlato, DemosHistoricalPersonaIds.Plato),
+            };
+        }
 
         // ==================================================================
         //  Discoverer Profiles
@@ -207,7 +213,6 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new DiscovererProfile
                 {
                     Id = _discovererColumbus,
-                    PersonId = _personColumbus,
                     Title = "Christopher Columbus",
                     Description = "Genoese navigator whose transatlantic voyages opened sustained European contact with the Americas.",
                     EraFrom = 1451,
@@ -218,7 +223,6 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new DiscovererProfile
                 {
                     Id = _discovererCopernicus,
-                    PersonId = _personCopernicus,
                     Title = "Nicolaus Copernicus",
                     Description = "Renaissance polymath who formulated the heliocentric model of the universe, displacing the Earth from the centre of the cosmos.",
                     EraFrom = 1473,
@@ -229,7 +233,6 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new DiscovererProfile
                 {
                     Id = _discovererGalileo,
-                    PersonId = _personGalileo,
                     Title = "Galileo Galilei",
                     Description = "Italian astronomer and physicist whose telescopic observations and experiments laid the groundwork for modern observational science.",
                     EraFrom = 1564,
@@ -240,7 +243,6 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new DiscovererProfile
                 {
                     Id = _discovererNewton,
-                    PersonId = _personNewton,
                     Title = "Isaac Newton",
                     Description = "English mathematician and natural philosopher who unified celestial and terrestrial mechanics through the laws of motion and universal gravitation.",
                     EraFrom = 1643,
@@ -251,7 +253,6 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new DiscovererProfile
                 {
                     Id = _discovererDarwin,
-                    PersonId = _personDarwin,
                     Title = "Charles Darwin",
                     Description = "English naturalist whose theory of evolution by natural selection transformed the understanding of biological diversity.",
                     EraFrom = 1809,
@@ -262,7 +263,6 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new DiscovererProfile
                 {
                     Id = _discovererLeonardo,
-                    PersonId = _personLeonardo,
                     Title = "Leonardo da Vinci",
                     Description = "Florentine polymath whose empirical investigations of anatomy, flight, and engineering anticipated modern scientific method.",
                     EraFrom = 1452,
@@ -273,7 +273,6 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new DiscovererProfile
                 {
                     Id = _discovererAristotle,
-                    PersonId = _personAristotle,
                     Title = "Aristotle",
                     Description = "Greek philosopher who established formal logic and pioneered the systematic classification of knowledge across natural philosophy, ethics, and politics.",
                     EraFrom = -384,
@@ -284,7 +283,6 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new DiscovererProfile
                 {
                     Id = _discovererLeeuwenhoek,
-                    PersonId = _personLeeuwenhoek,
                     Title = "Antonie van Leeuwenhoek",
                     Description = "Dutch tradesman and self-taught lens grinder who first observed microorganisms, founding the discipline of microbiology.",
                     EraFrom = 1632,
@@ -295,7 +293,6 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new DiscovererProfile
                 {
                     Id = _discovererCurie,
-                    PersonId = _personCurie,
                     Title = "Marie Curie",
                     Description = "Polish-French physicist and chemist who conducted pioneering research on radioactivity, discovering polonium and radium.",
                     EraFrom = 1867,
@@ -306,7 +303,6 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new DiscovererProfile
                 {
                     Id = _discovererWatt,
-                    PersonId = _personWatt,
                     Title = "James Watt",
                     Description = "Scottish inventor and mechanical engineer whose separate condenser transformed steam power and catalysed the Industrial Revolution.",
                     EraFrom = 1736,
@@ -317,7 +313,6 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new DiscovererProfile
                 {
                     Id = _discovererPtolemy,
-                    PersonId = _personPtolemy,
                     Title = "Claudius Ptolemy",
                     Description = "Greco-Egyptian astronomer and mathematician whose geocentric model dominated Western and Islamic astronomy for over a millennium.",
                     EraFrom = 100,
@@ -344,7 +339,6 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new CreatorProfile
                 {
                     Id = _creatorShakespeare,
-                    PersonId = _personShakespeare,
                     Title = "William Shakespeare",
                     Description = "English playwright and poet widely regarded as the greatest writer in the English language and the world's pre-eminent dramatist.",
                     EraFrom = 1564,
@@ -355,7 +349,6 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new CreatorProfile
                 {
                     Id = _creatorMichelangelo,
-                    PersonId = _personMichelangelo,
                     Title = "Michelangelo Buonarroti",
                     Description = "Italian sculptor, painter, and architect whose works in the Sistine Chapel and the statue of David epitomise Renaissance art.",
                     EraFrom = 1475,
@@ -366,7 +359,6 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new CreatorProfile
                 {
                     Id = _creatorBach,
-                    PersonId = _personBach,
                     Title = "Johann Sebastian Bach",
                     Description = "German composer and musician whose mastery of counterpoint and harmonic organisation profoundly shaped Western classical music.",
                     EraFrom = 1685,
@@ -377,7 +369,6 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new CreatorProfile
                 {
                     Id = _creatorLeonardo,
-                    PersonId = _personLeonardo,
                     Title = "Leonardo da Vinci",
                     Description = "Florentine polymath whose paintings, including the Mona Lisa and The Last Supper, set enduring standards for artistic achievement.",
                     EraFrom = 1452,
@@ -388,7 +379,6 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new CreatorProfile
                 {
                     Id = _creatorGutenberg,
-                    PersonId = _personGutenberg,
                     Title = "Johannes Gutenberg",
                     Description = "German blacksmith and inventor who introduced mechanical movable-type printing to Europe, revolutionising the dissemination of knowledge.",
                     EraFrom = 1400,
@@ -399,7 +389,6 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new CreatorProfile
                 {
                     Id = _creatorMozart,
-                    PersonId = _personMozart,
                     Title = "Wolfgang Amadeus Mozart",
                     Description = "Austrian composer and child prodigy whose prolific output in symphonies, operas, and chamber music epitomises the Classical era.",
                     EraFrom = 1756,
@@ -410,7 +399,6 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new CreatorProfile
                 {
                     Id = _creatorNewton,
-                    PersonId = _personNewton,
                     Title = "Isaac Newton",
                     Description = "English polymath whose Principia Mathematica and invention of calculus rank among the most influential intellectual creations in history.",
                     EraFrom = 1643,
@@ -421,7 +409,6 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new CreatorProfile
                 {
                     Id = _creatorWatt,
-                    PersonId = _personWatt,
                     Title = "James Watt",
                     Description = "Scottish inventor whose improved steam engine with a separate condenser was a decisive technological creation of the Industrial Revolution.",
                     EraFrom = 1736,
@@ -448,7 +435,6 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new BelieverProfile
                 {
                     Id = _believerAquinas,
-                    PersonId = _personAquinas,
                     Title = "Thomas Aquinas",
                     Description = "Italian Dominican friar and theologian who synthesised Aristotelian philosophy with Christian doctrine in the Summa Theologica.",
                     EraFrom = 1225,
@@ -459,7 +445,6 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new BelieverProfile
                 {
                     Id = _believerLuther,
-                    PersonId = _personLuther,
                     Title = "Martin Luther",
                     Description = "German theologian and reformer whose 95 Theses ignited the Protestant Reformation and reshaped Western Christianity.",
                     EraFrom = 1483,
@@ -470,7 +455,6 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new BelieverProfile
                 {
                     Id = _believerConfucius,
-                    PersonId = _personConfucius,
                     Title = "Confucius",
                     Description = "Chinese philosopher whose teachings on ethics, family loyalty, and governance became the foundation of East Asian moral and political thought.",
                     EraFrom = -551,
@@ -481,7 +465,6 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new BelieverProfile
                 {
                     Id = _believerBuddha,
-                    PersonId = _personBuddha,
                     Title = "Siddhartha Gautama (Buddha)",
                     Description = "Indian spiritual teacher whose Four Noble Truths and Eightfold Path founded Buddhism, one of the world's major wisdom traditions.",
                     EraFrom = -563,
@@ -492,7 +475,6 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new BelieverProfile
                 {
                     Id = _believerMaimonides,
-                    PersonId = _personMaimonides,
                     Title = "Moses Maimonides",
                     Description = "Medieval Sephardic Jewish philosopher and Torah scholar whose Guide for the Perplexed harmonised Aristotelian philosophy with Jewish theology.",
                     EraFrom = 1138,
@@ -503,7 +485,6 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new BelieverProfile
                 {
                     Id = _believerAristotle,
-                    PersonId = _personAristotle,
                     Title = "Aristotle",
                     Description = "Greek philosopher whose ethical and metaphysical writings shaped Western philosophy, Christian scholasticism, and Islamic thought for two millennia.",
                     EraFrom = -384,
@@ -514,7 +495,6 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new BelieverProfile
                 {
                     Id = _believerPlato,
-                    PersonId = _personPlato,
                     Title = "Plato",
                     Description = "Athenian philosopher and founder of the Academy whose theory of Forms and political philosophy profoundly influenced Western thought.",
                     EraFrom = -428,

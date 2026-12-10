@@ -5,9 +5,6 @@ namespace App.Modules.Demos.Application.Domains.Discoveries.Structures.InTransit
     /// </summary>
     public class DiscovererProfileWriteDto
     {
-        /// <summary>Boundary reference to the associated Person.</summary>
-        public Guid PersonId { get; set; }
-
         /// <summary>Display title.</summary>
         public string Title { get; set; } = string.Empty;
 

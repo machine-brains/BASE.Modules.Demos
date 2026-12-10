@@ -1,9 +1,9 @@
-using App.Modules.Demos.Domain.Domains.Discoverers.Repositories;
-using App.Modules.Demos.Domain.Domains.Discoverers.Structures;
+using App.Modules.Demos.Domain.Domains.Discoveries.Repositories;
+using App.Modules.Demos.Domain.Domains.Discoverers.Structures.AtRest;
 using App.Modules.Sys.Infrastructure.Domains.Persistence.Relational.EF.Repositories.Implementations.Base;
 using App.Modules.Sys.Shared.Domains.Diagnostics;
 
-namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.Repositories.Profiles
+namespace App.Modules.Demos.Infrastructure.Domains.Discoveries.Repositories.Implementations
 {
     /// <summary>
     /// EF Core CRUST repository for <see cref="DiscovererProfile"/>.

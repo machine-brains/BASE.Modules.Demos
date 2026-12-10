@@ -5,9 +5,6 @@ namespace App.Modules.Demos.Application.Domains.Beliefs.Structures.InTransit.Dto
     /// </summary>
     public class BelieverProfileWriteDto
     {
-        /// <summary>Boundary reference to the associated Person.</summary>
-        public Guid PersonId { get; set; }
-
         /// <summary>Display title.</summary>
         public string Title { get; set; } = string.Empty;
 

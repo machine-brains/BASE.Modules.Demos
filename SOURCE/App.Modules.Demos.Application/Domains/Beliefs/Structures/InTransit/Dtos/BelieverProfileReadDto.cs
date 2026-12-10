@@ -3,12 +3,36 @@ using App.Modules.Sys.Shared.Domains.Persistence.Models;
 namespace App.Modules.Demos.Application.Domains.Beliefs.Structures.InTransit.Dtos
 {
     /// <summary>
-    /// Read DTO for <c>BelieverProfile</c>. Returned by all GET endpoints and IQueryable projections.
+    /// Read DTO for <c>BelieverProfile</c>, returned by the API and used by the Read Player.
     /// </summary>
-    public class BelieverProfileReadDto : BelieverProfileWriteDto, IHasGuidId
+    /// <remarks>
+    /// A standalone type: it repeats the BelieverProfileWriteDto fields instead of inheriting
+    /// them, because a read shape that derives from a write shape breaks OData (Persona Profile
+    /// plan E3). The profile no longer carries a person id; the people it refers to are its
+    /// Persona links in Sys (<c>PersonaProfileLink</c>), listed from either end.
+    /// </remarks>
+    public class BelieverProfileReadDto : IHasGuidId
     {
-        /// <inheritdoc/>
+        /// <summary>Unique identifier.</summary>
         public Guid Id { get; set; }
+
+        /// <summary>Display title.</summary>
+        public string Title { get; set; } = string.Empty;
+
+        /// <summary>Optional description.</summary>
+        public string? Description { get; set; }
+
+        /// <summary>Approximate start year of active era. Negative = BCE.</summary>
+        public int? EraFrom { get; set; }
+
+        /// <summary>Approximate end year of active era. Negative = BCE.</summary>
+        public int? EraTo { get; set; }
+
+        /// <summary>FK to the TraditionReferenceData record.</summary>
+        public string? TraditionName { get; set; }
+
+        /// <summary>Nationality or cultural origin.</summary>
+        public string? Nationality { get; set; }
 
         /// <summary>Authorised MediaContent identity for the seeded portrait.</summary>
         public Guid? MediaContentId { get; set; }

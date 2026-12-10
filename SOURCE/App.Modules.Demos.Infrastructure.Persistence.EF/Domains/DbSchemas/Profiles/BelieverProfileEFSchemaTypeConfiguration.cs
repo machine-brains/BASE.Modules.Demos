@@ -1,5 +1,5 @@
 using App.Modules.Demos.Infrastructure.Constants;
-using App.Modules.Demos.Shared.Domains.Profiles.Models;
+using App.Modules.Demos.Domain.Domains.Beliefs.Models;
 using App.Modules.Sys.Infrastructure.Domains.Persistence.Relational.EF.Schema;
 using App.Modules.Sys.Shared.Domains.Persistence.Relational.Constants.Constants;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -20,7 +20,6 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSchemas.Profiles
 
             builder.DefineTable(DbSchemaTableNameConstants.BelieverProfile, DbSchemaSchemaNameConstants.Profiles);
             builder.DefineDefaultEntityBase(ref order);
-            builder.DefineRequiredAggregateId(x => x.PersonId, ref order);
             builder.DefineIHasTitle(ref order);
             builder.DefineIHasDescriptionNullable(ref order);
             builder.DefineIHasMediaReference(ref order);

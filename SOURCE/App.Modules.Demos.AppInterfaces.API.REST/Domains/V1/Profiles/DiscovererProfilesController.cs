@@ -28,7 +28,7 @@ namespace App.Modules.Demos.Interfaces.API.REST.Domains.V1.Profiles
 
         /// <summary>
         /// Gets all discoverer profiles.
-        /// Use OData <c>$filter</c> or the <c>by-person</c> route to narrow results.
+        /// Use OData <c>$filter</c> to narrow results.
         /// Supports OData query options: $filter, $orderby, $top, $skip, $count.
         /// </summary>
         /// <returns>Queryable of <see cref="DiscovererProfileReadDto"/>.</returns>
@@ -39,21 +39,6 @@ namespace App.Modules.Demos.Interfaces.API.REST.Domains.V1.Profiles
         public override IQueryable<DiscovererProfileReadDto> GetAll()
         {
             return this.Service.Query();
-        }
-
-        /// <summary>
-        /// Gets discoverer profiles for a specific person.
-        /// Supports OData query options: \\\, \\\, \\\, \\\, \\\.
-        /// </summary>
-        /// <param name="personId">The unique identifier of the person.</param>
-        /// <returns>Queryable of <see cref="DiscovererProfileReadDto"/>.</returns>
-        /// <response code="200">Returns the matching discoverer profiles.</response>
-        [HttpGet(ApiRoutes.Rest.V1.DiscovererProfiles.ByPerson)]
-        [EnableQuery]
-        [ProducesResponseType(200)]
-        public IQueryable<DiscovererProfileReadDto> GetByPerson(Guid personId)
-        {
-            return ((IDiscovererProfileApplicationService)this.Service).QueryByPerson(personId);
         }
     }
 }

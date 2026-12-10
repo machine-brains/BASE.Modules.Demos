@@ -8,7 +8,5 @@ namespace App.Modules.Demos.Application.Domains.Discoverers.Services
     /// </summary>
     public interface IDiscovererProfileApplicationService : ICrudStateAppService<DiscovererProfileReadDto, DiscovererProfileReadDto, DiscovererProfileReadDto>
     {
-        /// <summary>Returns discoverer profiles for the given person.</summary>
-        IQueryable<DiscovererProfileReadDto> QueryByPerson(Guid personId);
     }
 }

@@ -23,6 +23,168 @@ namespace App.Modules.Demos.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("App.Modules.Demos.Domain.Domains.Beliefs.Models.BelieverProfile", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(0)
+                        .HasComment("Gets or sets the identifier.");
+
+                    b.Property<string>("CreatedByPrincipalId")
+                        .IsRequired()
+                        .HasMaxLength(36)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(36)")
+                        .HasColumnOrder(5)
+                        .HasComment("Gets or sets the principal id who created the record.");
+
+                    b.Property<DateTimeOffset>("CreatedOnUtc")
+                        .HasColumnType("datetimeoffset")
+                        .HasColumnOrder(4)
+                        .HasComment("Gets or sets the UTC DateTime created on.");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(4000)
+                        .IsUnicode(true)
+                        .HasColumnType("nvarchar(4000)")
+                        .HasColumnOrder(11)
+                        .HasComment("The textual Description.");
+
+                    b.Property<int?>("EraFrom")
+                        .HasColumnType("int")
+                        .HasColumnOrder(17)
+                        .HasComment("Approximate start year of active era. Negative = BCE.");
+
+                    b.Property<int?>("EraTo")
+                        .HasColumnType("int")
+                        .HasColumnOrder(18)
+                        .HasComment("Approximate end year of active era. Negative = BCE.");
+
+                    b.Property<string>("LastModifiedByPrincipalId")
+                        .IsRequired()
+                        .HasMaxLength(36)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(36)")
+                        .HasColumnOrder(7)
+                        .HasComment("Gets or sets the principal id who last modified the record.");
+
+                    b.Property<DateTimeOffset>("LastModifiedOnUtc")
+                        .HasColumnType("datetimeoffset")
+                        .HasColumnOrder(6)
+                        .HasComment("Gets or sets the UTC DateTime when the record was last modified.");
+
+                    b.Property<Guid?>("MediaContentFK")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(14)
+                        .HasComment("FK to MediaContent when MediaReferenceKind is Media. Null otherwise.");
+
+                    b.Property<string>("MediaFontKey")
+                        .HasMaxLength(200)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(200)")
+                        .HasColumnOrder(13)
+                        .HasComment("Font/icon key media source. Should be set only when MediaReferenceKind is Font.");
+
+                    b.Property<int>("MediaReferenceKind")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(0)
+                        .HasColumnOrder(12)
+                        .HasComment("Discriminator that declares which media source field is active (None, Font, Media).");
+
+                    b.Property<string>("Nationality")
+                        .HasMaxLength(256)
+                        .IsUnicode(true)
+                        .HasColumnType("nvarchar(256)")
+                        .HasColumnOrder(16)
+                        .HasComment("Nationality or cultural origin.");
+
+                    b.Property<int>("RecordMutability")
+                        .HasColumnType("int")
+                        .HasColumnOrder(2)
+                        .HasComment("Who/what can mutate/change the record.");
+
+                    b.Property<int>("RecordState")
+                        .HasColumnType("int")
+                        .HasColumnOrder(3)
+                        .HasComment("The state of the Record in terms of persistence.");
+
+                    b.Property<string>("StateChangedByPrincipalId")
+                        .HasMaxLength(36)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(36)")
+                        .HasColumnOrder(9)
+                        .HasComment("Gets or sets the principal id who changed the state (nullable).");
+
+                    b.Property<DateTimeOffset?>("StateChangedOnDateTimeUtc")
+                        .HasColumnType("datetimeoffset")
+                        .HasColumnOrder(8)
+                        .HasComment("Gets or sets the date when record state changed (nullable for soft delete).");
+
+                    b.Property<DateTime>("SysEndTime")
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("datetime2")
+                        .HasColumnName("SysEndTime")
+                        .HasComment("Stores the Sys End Time value for the Believer Profile record.");
+
+                    b.Property<DateTime>("SysStartTime")
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("datetime2")
+                        .HasColumnName("SysStartTime")
+                        .HasComment("Stores the Sys Start Time value for the Believer Profile record.");
+
+                    b.Property<byte[]>("Timestamp")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion")
+                        .HasColumnOrder(1)
+                        .HasComment("Gets or sets the datastore concurrency check timestamp.");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .IsUnicode(true)
+                        .HasColumnType("nvarchar(128)")
+                        .HasColumnOrder(10)
+                        .HasComment("The (display) title.");
+
+                    b.Property<string>("TraditionName")
+                        .HasMaxLength(256)
+                        .IsUnicode(true)
+                        .HasColumnType("nvarchar(256)")
+                        .HasColumnOrder(15)
+                        .HasComment("Name of the religious, philosophical, or ideological tradition.");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Id")
+                        .IsUnique()
+                        .HasDatabaseName("IX_believer_profile_Id");
+
+                    b.HasIndex("MediaContentFK")
+                        .HasDatabaseName("IX_BelieverProfile_MediaContentFK");
+
+                    b.HasIndex("RecordState")
+                        .HasDatabaseName("IX_believer_profile_RecordState");
+
+                    b.ToTable("believer_profile", "demos_profiles", t =>
+                        {
+                            t.HasComment("Believer profile (Boorstin Trilogy): what a historical person believed or taught.");
+                        });
+
+                    b.ToTable(tb => tb.IsTemporal(ttb =>
+                            {
+                                ttb.UseHistoryTable("believer_profileHistory", "demos_profiles");
+                                ttb
+                                    .HasPeriodStart("SysStartTime")
+                                    .HasColumnName("SysStartTime");
+                                ttb
+                                    .HasPeriodEnd("SysEndTime")
+                                    .HasColumnName("SysEndTime");
+                            }));
+                });
+
             modelBuilder.Entity("App.Modules.Demos.Domain.Domains.Contributions.Structures.AtRest.Entities.Contribution", b =>
                 {
                     b.Property<Guid>("Id")
@@ -545,24 +707,24 @@ namespace App.Modules.Demos.Infrastructure.Migrations
 
                     b.Property<Guid>("CreativeMediumId")
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(16)
+                        .HasColumnOrder(15)
                         .HasComment("Opaque identifier for the related Creative Medium aggregate.");
 
                     b.Property<string>("Description")
                         .HasMaxLength(4000)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(4000)")
-                        .HasColumnOrder(12)
+                        .HasColumnOrder(11)
                         .HasComment("The textual Description.");
 
                     b.Property<int?>("EraFrom")
                         .HasColumnType("int")
-                        .HasColumnOrder(18)
+                        .HasColumnOrder(17)
                         .HasComment("Approximate start year of active era. Negative = BCE.");
 
                     b.Property<int?>("EraTo")
                         .HasColumnType("int")
-                        .HasColumnOrder(19)
+                        .HasColumnOrder(18)
                         .HasComment("Approximate end year of active era. Negative = BCE.");
 
                     b.Property<string>("LastModifiedByPrincipalId")
@@ -580,34 +742,29 @@ namespace App.Modules.Demos.Infrastructure.Migrations
 
                     b.Property<Guid?>("MediaContentFK")
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(15)
+                        .HasColumnOrder(14)
                         .HasComment("FK to MediaContent when MediaReferenceKind is Media. Null otherwise.");
 
                     b.Property<string>("MediaFontKey")
                         .HasMaxLength(200)
                         .IsUnicode(false)
                         .HasColumnType("varchar(200)")
-                        .HasColumnOrder(14)
+                        .HasColumnOrder(13)
                         .HasComment("Font/icon key media source. Should be set only when MediaReferenceKind is Font.");
 
                     b.Property<int>("MediaReferenceKind")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int")
                         .HasDefaultValue(0)
-                        .HasColumnOrder(13)
+                        .HasColumnOrder(12)
                         .HasComment("Discriminator that declares which media source field is active (None, Font, Media).");
 
                     b.Property<string>("Nationality")
                         .HasMaxLength(256)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(256)")
-                        .HasColumnOrder(17)
+                        .HasColumnOrder(16)
                         .HasComment("Nationality or cultural origin.");
-
-                    b.Property<Guid>("PersonId")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(10)
-                        .HasComment("Opaque identifier for the related Person aggregate.");
 
                     b.Property<int>("RecordMutability")
                         .HasColumnType("int")
@@ -656,7 +813,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(128)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(128)")
-                        .HasColumnOrder(11)
+                        .HasColumnOrder(10)
                         .HasComment("The (display) title.");
 
                     b.HasKey("Id");
@@ -671,15 +828,12 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                     b.HasIndex("MediaContentFK")
                         .HasDatabaseName("IX_CreatorProfile_MediaContentFK");
 
-                    b.HasIndex("PersonId")
-                        .HasDatabaseName("IX_CreatorProfile_PersonId");
-
                     b.HasIndex("RecordState")
                         .HasDatabaseName("IX_creator_profile_RecordState");
 
                     b.ToTable("creator_profile", "demos_profiles", t =>
                         {
-                            t.HasComment("Creator profile (Boorstin Trilogy). About a Person; PersonId is the boundary FK.");
+                            t.HasComment("Creator profile (Boorstin Trilogy): what a historical person made.");
                         });
 
                     b.ToTable(tb => tb.IsTemporal(ttb =>
@@ -694,7 +848,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                             }));
                 });
 
-            modelBuilder.Entity("App.Modules.Demos.Domain.Domains.Discoverers.Structures.DiscovererProfile", b =>
+            modelBuilder.Entity("App.Modules.Demos.Domain.Domains.Discoverers.Structures.AtRest.DiscovererProfile", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier")
@@ -718,24 +872,24 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(4000)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(4000)")
-                        .HasColumnOrder(12)
+                        .HasColumnOrder(11)
                         .HasComment("The textual Description.");
 
                     b.Property<int?>("EraFrom")
                         .HasColumnType("int")
-                        .HasColumnOrder(18)
+                        .HasColumnOrder(17)
                         .HasComment("Gets or sets the approximate start year of the era in which this person was active (negative for BCE).");
 
                     b.Property<int?>("EraTo")
                         .HasColumnType("int")
-                        .HasColumnOrder(19)
+                        .HasColumnOrder(18)
                         .HasComment("Gets or sets the approximate end year of the era in which this person was active (negative for BCE).");
 
                     b.Property<string>("FieldOfStudy")
                         .HasMaxLength(256)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(256)")
-                        .HasColumnOrder(16)
+                        .HasColumnOrder(15)
                         .HasComment("Gets or sets the primary field of study or area of discovery.");
 
                     b.Property<string>("LastModifiedByPrincipalId")
@@ -753,34 +907,29 @@ namespace App.Modules.Demos.Infrastructure.Migrations
 
                     b.Property<Guid?>("MediaContentFK")
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(15)
+                        .HasColumnOrder(14)
                         .HasComment("FK to MediaContent when MediaReferenceKind is Media. Null otherwise.");
 
                     b.Property<string>("MediaFontKey")
                         .HasMaxLength(200)
                         .IsUnicode(false)
                         .HasColumnType("varchar(200)")
-                        .HasColumnOrder(14)
+                        .HasColumnOrder(13)
                         .HasComment("Font/icon key media source. Should be set only when MediaReferenceKind is Font.");
 
                     b.Property<int>("MediaReferenceKind")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int")
                         .HasDefaultValue(0)
-                        .HasColumnOrder(13)
+                        .HasColumnOrder(12)
                         .HasComment("Discriminator that declares which media source field is active (None, Font, Media).");
 
                     b.Property<string>("Nationality")
                         .HasMaxLength(256)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(256)")
-                        .HasColumnOrder(17)
+                        .HasColumnOrder(16)
                         .HasComment("Gets or sets the nationality or cultural origin.");
-
-                    b.Property<Guid>("PersonId")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(10)
-                        .HasComment("Opaque identifier for the related Person aggregate.");
 
                     b.Property<int>("RecordMutability")
                         .HasColumnType("int")
@@ -829,7 +978,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(128)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(128)")
-                        .HasColumnOrder(11)
+                        .HasColumnOrder(10)
                         .HasComment("The (display) title.");
 
                     b.HasKey("Id");
@@ -840,9 +989,6 @@ namespace App.Modules.Demos.Infrastructure.Migrations
 
                     b.HasIndex("MediaContentFK")
                         .HasDatabaseName("IX_DiscovererProfile_MediaContentFK");
-
-                    b.HasIndex("PersonId")
-                        .HasDatabaseName("IX_DiscovererProfile_PersonId");
 
                     b.HasIndex("RecordState")
                         .HasDatabaseName("IX_discoverer_profile_RecordState");
@@ -2282,176 +2428,6 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                             }));
                 });
 
-            modelBuilder.Entity("App.Modules.Demos.Shared.Domains.Profiles.Models.BelieverProfile", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(0)
-                        .HasComment("Gets or sets the identifier.");
-
-                    b.Property<string>("CreatedByPrincipalId")
-                        .IsRequired()
-                        .HasMaxLength(36)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(36)")
-                        .HasColumnOrder(5)
-                        .HasComment("Gets or sets the principal id who created the record.");
-
-                    b.Property<DateTimeOffset>("CreatedOnUtc")
-                        .HasColumnType("datetimeoffset")
-                        .HasColumnOrder(4)
-                        .HasComment("Gets or sets the UTC DateTime created on.");
-
-                    b.Property<string>("Description")
-                        .HasMaxLength(4000)
-                        .IsUnicode(true)
-                        .HasColumnType("nvarchar(4000)")
-                        .HasColumnOrder(12)
-                        .HasComment("The textual Description.");
-
-                    b.Property<int?>("EraFrom")
-                        .HasColumnType("int")
-                        .HasColumnOrder(18)
-                        .HasComment("Approximate start year of active era. Negative = BCE.");
-
-                    b.Property<int?>("EraTo")
-                        .HasColumnType("int")
-                        .HasColumnOrder(19)
-                        .HasComment("Approximate end year of active era. Negative = BCE.");
-
-                    b.Property<string>("LastModifiedByPrincipalId")
-                        .IsRequired()
-                        .HasMaxLength(36)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(36)")
-                        .HasColumnOrder(7)
-                        .HasComment("Gets or sets the principal id who last modified the record.");
-
-                    b.Property<DateTimeOffset>("LastModifiedOnUtc")
-                        .HasColumnType("datetimeoffset")
-                        .HasColumnOrder(6)
-                        .HasComment("Gets or sets the UTC DateTime when the record was last modified.");
-
-                    b.Property<Guid?>("MediaContentFK")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(15)
-                        .HasComment("FK to MediaContent when MediaReferenceKind is Media. Null otherwise.");
-
-                    b.Property<string>("MediaFontKey")
-                        .HasMaxLength(200)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(200)")
-                        .HasColumnOrder(14)
-                        .HasComment("Font/icon key media source. Should be set only when MediaReferenceKind is Font.");
-
-                    b.Property<int>("MediaReferenceKind")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasDefaultValue(0)
-                        .HasColumnOrder(13)
-                        .HasComment("Discriminator that declares which media source field is active (None, Font, Media).");
-
-                    b.Property<string>("Nationality")
-                        .HasMaxLength(256)
-                        .IsUnicode(true)
-                        .HasColumnType("nvarchar(256)")
-                        .HasColumnOrder(17)
-                        .HasComment("Nationality or cultural origin.");
-
-                    b.Property<Guid>("PersonId")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(10)
-                        .HasComment("Opaque identifier for the related Person aggregate.");
-
-                    b.Property<int>("RecordMutability")
-                        .HasColumnType("int")
-                        .HasColumnOrder(2)
-                        .HasComment("Who/what can mutate/change the record.");
-
-                    b.Property<int>("RecordState")
-                        .HasColumnType("int")
-                        .HasColumnOrder(3)
-                        .HasComment("The state of the Record in terms of persistence.");
-
-                    b.Property<string>("StateChangedByPrincipalId")
-                        .HasMaxLength(36)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(36)")
-                        .HasColumnOrder(9)
-                        .HasComment("Gets or sets the principal id who changed the state (nullable).");
-
-                    b.Property<DateTimeOffset?>("StateChangedOnDateTimeUtc")
-                        .HasColumnType("datetimeoffset")
-                        .HasColumnOrder(8)
-                        .HasComment("Gets or sets the date when record state changed (nullable for soft delete).");
-
-                    b.Property<DateTime>("SysEndTime")
-                        .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("datetime2")
-                        .HasColumnName("SysEndTime")
-                        .HasComment("Stores the Sys End Time value for the Believer Profile record.");
-
-                    b.Property<DateTime>("SysStartTime")
-                        .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("datetime2")
-                        .HasColumnName("SysStartTime")
-                        .HasComment("Stores the Sys Start Time value for the Believer Profile record.");
-
-                    b.Property<byte[]>("Timestamp")
-                        .IsConcurrencyToken()
-                        .IsRequired()
-                        .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("rowversion")
-                        .HasColumnOrder(1)
-                        .HasComment("Gets or sets the datastore concurrency check timestamp.");
-
-                    b.Property<string>("Title")
-                        .IsRequired()
-                        .HasMaxLength(128)
-                        .IsUnicode(true)
-                        .HasColumnType("nvarchar(128)")
-                        .HasColumnOrder(11)
-                        .HasComment("The (display) title.");
-
-                    b.Property<string>("TraditionName")
-                        .HasMaxLength(256)
-                        .IsUnicode(true)
-                        .HasColumnType("nvarchar(256)")
-                        .HasColumnOrder(16)
-                        .HasComment("Name of the religious, philosophical, or ideological tradition.");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("Id")
-                        .IsUnique()
-                        .HasDatabaseName("IX_believer_profile_Id");
-
-                    b.HasIndex("MediaContentFK")
-                        .HasDatabaseName("IX_BelieverProfile_MediaContentFK");
-
-                    b.HasIndex("PersonId")
-                        .HasDatabaseName("IX_BelieverProfile_PersonId");
-
-                    b.HasIndex("RecordState")
-                        .HasDatabaseName("IX_believer_profile_RecordState");
-
-                    b.ToTable("believer_profile", "demos_profiles", t =>
-                        {
-                            t.HasComment("Believer profile (Boorstin Trilogy). About a Person; PersonId is the boundary FK.");
-                        });
-
-                    b.ToTable(tb => tb.IsTemporal(ttb =>
-                            {
-                                ttb.UseHistoryTable("believer_profileHistory", "demos_profiles");
-                                ttb
-                                    .HasPeriodStart("SysStartTime")
-                                    .HasColumnName("SysStartTime");
-                                ttb
-                                    .HasPeriodEnd("SysEndTime")
-                                    .HasColumnName("SysEndTime");
-                            }));
-                });
-
             modelBuilder.Entity("App.Modules.Sys.Shared.Domains.Infrastructure.Models.Implementations.MediaContent", b =>
                 {
                     b.Property<Guid>("Id")
@@ -2572,6 +2548,16 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                             }));
                 });
 
+            modelBuilder.Entity("App.Modules.Demos.Domain.Domains.Beliefs.Models.BelieverProfile", b =>
+                {
+                    b.HasOne("App.Modules.Sys.Shared.Domains.Infrastructure.Models.Implementations.MediaContent", "MediaContent")
+                        .WithMany()
+                        .HasForeignKey("MediaContentFK")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("MediaContent");
+                });
+
             modelBuilder.Entity("App.Modules.Demos.Domain.Domains.Creations.Structures.AtRest.Models.CreativeMediumReferenceData", b =>
                 {
                     b.HasOne("App.Modules.Sys.Shared.Domains.Infrastructure.Models.Implementations.MediaContent", "MediaContent")
@@ -2592,7 +2578,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                     b.Navigation("MediaContent");
                 });
 
-            modelBuilder.Entity("App.Modules.Demos.Domain.Domains.Discoverers.Structures.DiscovererProfile", b =>
+            modelBuilder.Entity("App.Modules.Demos.Domain.Domains.Discoverers.Structures.AtRest.DiscovererProfile", b =>
                 {
                     b.HasOne("App.Modules.Sys.Shared.Domains.Infrastructure.Models.Implementations.MediaContent", "MediaContent")
                         .WithMany()
@@ -2623,16 +2609,6 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                 });
 
             modelBuilder.Entity("App.Modules.Demos.Domain.Domains.Structures.ReferenceData.ProfileTypeReferenceData", b =>
-                {
-                    b.HasOne("App.Modules.Sys.Shared.Domains.Infrastructure.Models.Implementations.MediaContent", "MediaContent")
-                        .WithMany()
-                        .HasForeignKey("MediaContentFK")
-                        .OnDelete(DeleteBehavior.SetNull);
-
-                    b.Navigation("MediaContent");
-                });
-
-            modelBuilder.Entity("App.Modules.Demos.Shared.Domains.Profiles.Models.BelieverProfile", b =>
                 {
                     b.HasOne("App.Modules.Sys.Shared.Domains.Infrastructure.Models.Implementations.MediaContent", "MediaContent")
                         .WithMany()

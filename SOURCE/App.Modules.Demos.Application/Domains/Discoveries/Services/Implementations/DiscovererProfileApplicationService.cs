@@ -1,7 +1,7 @@
 using App.Modules.Demos.Application.Domains.Discoverers.Services;
 using App.Modules.Demos.Application.Domains.Discoveries.Structures.InTransit.Dtos;
-using App.Modules.Demos.Domain.Domains.Discoverers.Repositories;
-using App.Modules.Demos.Domain.Domains.Discoverers.Structures;
+using App.Modules.Demos.Domain.Domains.Discoveries.Repositories;
+using App.Modules.Demos.Domain.Domains.Discoverers.Structures.AtRest;
 using App.Modules.Sys.Application.Base;
 using App.Modules.Sys.Infrastructure.Services;
 using App.Modules.Sys.Shared.Domains.Diagnostics;
@@ -25,13 +25,6 @@ namespace App.Modules.Demos.Application.Domains.Discoverers.Services.Implementat
             IAppLogger loggingService)
             : base(repository, objectMappingService, loggingService)
         {
-        }
-
-        /// <inheritdoc/>
-        public IQueryable<DiscovererProfileReadDto> QueryByPerson(Guid personId)
-        {
-            return this.ObjectMappingService.ProjectTo<DiscovererProfile, DiscovererProfileReadDto>(
-                this.Repository.Query().Where(e => e.PersonId == personId));
         }
     }
 }

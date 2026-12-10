@@ -7,7 +7,7 @@ namespace App.Modules.Demos.Infrastructure.Constants
     public static class DbSchemaTableNameConstants
     {
         /// <summary>
-        /// Table name for <see cref="Domain.Domains.Discoverers.Structures.DiscovererProfile"/> entities.
+        /// Table name for <see cref="Domain.Domains.Discoverers.Structures.AtRest.DiscovererProfile"/> entities.
         /// </summary>
         public const string DiscovererProfile = "discoverer_profile";
 
@@ -17,7 +17,7 @@ namespace App.Modules.Demos.Infrastructure.Constants
         public const string CreatorProfile = "creator_profile";
 
         /// <summary>
-        /// Table name for <see cref="Shared.Domains.Profiles.Models.BelieverProfile"/> entities.
+        /// Table name for <see cref="Domain.Domains.Beliefs.Models.BelieverProfile"/> entities.
         /// </summary>
         public const string BelieverProfile = "believer_profile";
 
