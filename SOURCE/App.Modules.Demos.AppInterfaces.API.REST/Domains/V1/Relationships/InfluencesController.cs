@@ -11,7 +11,7 @@ namespace App.Modules.Demos.Interfaces.API.REST.Domains.V1.Relationships
     /// REST API controller for Influence relationship operations.
     /// Provides CRUST endpoints with OData queryability.
     /// This is the current Demos influence provider behind the shared client
-    /// Graph Data Agent (`universal.graph@1.0`); it is not a second public graph
+    /// Graph Data Agent (`dataSource!universal.graph@1.0`); it is not a second public graph
     /// agent. It currently resolves only Demos profile relationships. Future
     /// cross-domain graph traversal should use qualified source/type/id seeds
     /// through a dedicated graph application boundary rather than teaching this

@@ -19,13 +19,13 @@ namespace App.Modules.Demos.Application.Domains.Relationships.Services.Implement
 	public static class DemosInfluenceRelationshipTypes
 	{
 		/// <summary>The record-type key of a Discoverer profile.</summary>
-		public const string DiscovererKind = "demos.discoverer-profile";
+		public const string DiscovererKind = "dataSource!demos.discoverer-profile@1.0";
 
 		/// <summary>The record-type key of a Creator profile.</summary>
-		public const string CreatorKind = "demos.creator-profile";
+		public const string CreatorKind = "dataSource!demos.creator-profile@1.0";
 
 		/// <summary>The record-type key of a Believer profile.</summary>
-		public const string BelieverKind = "demos.believer-profile";
+		public const string BelieverKind = "dataSource!demos.believer-profile@1.0";
 
 		/// <summary>The three profile kinds an influence may join.</summary>
 		public static IReadOnlyList<string> ProfileKinds { get; } = [DiscovererKind, CreatorKind, BelieverKind];

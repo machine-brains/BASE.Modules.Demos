@@ -29,11 +29,11 @@ namespace App.Modules.Demos.Application.Domains.Relationships.Services.Implement
 	public sealed class DemosGraphNeighbourhoodProvider : IGraphNeighbourhoodProvider, IGraphNeighbourhoodProviderWarmUp
 	{
 		private const string ProviderIdentityKey = "demos.relational@1.0";
-		private const string DiscovererSourceKey = "demos.discoverer-profile";
-		private const string CreatorSourceKey = "demos.creator-profile";
-		private const string BelieverSourceKey = "demos.believer-profile";
-		private const string DiscoverySourceKey = "demos.discovery";
-		private const string CreationSourceKey = "demos.creation";
+		private const string DiscovererSourceKey = "dataSource!demos.discoverer-profile@1.0";
+		private const string CreatorSourceKey = "dataSource!demos.creator-profile@1.0";
+		private const string BelieverSourceKey = "dataSource!demos.believer-profile@1.0";
+		private const string DiscoverySourceKey = "dataSource!demos.discovery@1.0";
+		private const string CreationSourceKey = "dataSource!demos.creation@1.0";
 
 		private readonly IDiscovererProfileRepository discoverers;
 		private readonly ICreatorProfileRepository creators;

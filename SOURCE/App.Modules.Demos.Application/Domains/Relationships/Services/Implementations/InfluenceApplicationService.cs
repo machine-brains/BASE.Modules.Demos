@@ -11,7 +11,7 @@ namespace App.Modules.Demos.Application.Domains.Relationships.Services.Implement
     /// <summary>
     /// CRUST application service for <see cref="Influence"/>.
     /// This service remains the Demos-domain relationship provider behind the
-    /// shared `universal.graph@1.0` client agent. It is intentionally not a
+    /// shared `dataSource!universal.graph@1.0` client agent. It is intentionally not a
     /// cross-domain graph resolver; that future capability must preserve
     /// qualified node identities and authorization across participating LDMs.
     /// </summary>

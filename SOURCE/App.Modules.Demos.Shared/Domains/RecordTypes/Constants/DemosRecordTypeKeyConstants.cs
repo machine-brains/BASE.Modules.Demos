@@ -16,20 +16,20 @@ namespace App.Modules.Demos.Shared.Domains.RecordTypes.Constants
 	public static class DemosRecordTypeKeyConstants
 	{
 		/// <summary>A Creator Profile: what a person made.</summary>
-		public const string CreatorProfile = "demos.creator-profile";
+		public const string CreatorProfile = "dataSource!demos.creator-profile@1.0";
 
 		/// <summary>A Discoverer Profile: what a person discovered.</summary>
-		public const string DiscovererProfile = "demos.discoverer-profile";
+		public const string DiscovererProfile = "dataSource!demos.discoverer-profile@1.0";
 
 		/// <summary>A Believer Profile: what a person believed or taught.</summary>
-		public const string BelieverProfile = "demos.believer-profile";
+		public const string BelieverProfile = "dataSource!demos.believer-profile@1.0";
 
 		/// <summary>A Creation: one work a Creator Profile made.</summary>
 		/// <remarks>Not a Profile type: used only as the <c>EntityType</c> of its list rows, which the client routes by this key.</remarks>
-		public const string Creation = "demos.creation";
+		public const string Creation = "dataSource!demos.creation@1.0";
 
 		/// <summary>A Discovery: one finding a Discoverer Profile made.</summary>
 		/// <remarks>Not a Profile type: used only as the <c>EntityType</c> of its list rows, which the client routes by this key.</remarks>
-		public const string Discovery = "demos.discovery";
+		public const string Discovery = "dataSource!demos.discovery@1.0";
 	}
 }
