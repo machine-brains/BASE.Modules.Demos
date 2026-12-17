@@ -69,5 +69,14 @@ namespace App.Modules.Demos.Infrastructure.Constants
 
         /// <summary>Table name for explicit peer relationships between Demos operations.</summary>
         public const string DemosOperationRelationship = "operation_relationship";
+
+        /// <summary>Table name for Reputation Profile records.</summary>
+        public const string ReputationProfile = "reputation_profile";
+
+        /// <summary>Table name for the Reputation Tag tree.</summary>
+        public const string ReputationTag = "reputation_tag";
+
+        /// <summary>Table name for the join between a Reputation Profile and a Reputation Tag.</summary>
+        public const string ReputationProfileTag = "reputation_profile_tag";
     }
 }

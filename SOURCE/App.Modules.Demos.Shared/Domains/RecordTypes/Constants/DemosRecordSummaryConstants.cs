@@ -32,5 +32,11 @@ namespace App.Modules.Demos.Shared.Domains.RecordTypes.Constants
 
 		/// <summary>Data key: a Believer's tradition.</summary>
 		public const string TraditionNameDataKey = "traditionName";
+
+		/// <summary>Data key: the tag path a Reputation Tag sits at, such as "Seekers &gt; Believers".</summary>
+		public const string TagPathDataKey = "tagPath";
+
+		/// <summary>Data key: whether a Reputation Tag is private to the profile's owner until published.</summary>
+		public const string IsPrivateByDefaultDataKey = "isPrivateByDefault";
 	}
 }

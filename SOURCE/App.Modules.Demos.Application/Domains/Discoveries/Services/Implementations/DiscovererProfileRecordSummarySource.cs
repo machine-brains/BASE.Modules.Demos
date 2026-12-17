@@ -26,6 +26,9 @@ namespace App.Modules.Demos.Application.Domains.Discoveries.Services.Implementat
         public override string TypeKey => DemosRecordTypeKeyConstants.DiscovererProfile;
 
         /// <inheritdoc />
+        public override string SourceKey => DemosDataSourceKeyConstants.DiscovererProfiles;
+
+        /// <inheritdoc />
         public override string Title => DemosRecordTypeDisplayConstants.DiscovererProfileTitle;
 
         /// <inheritdoc />

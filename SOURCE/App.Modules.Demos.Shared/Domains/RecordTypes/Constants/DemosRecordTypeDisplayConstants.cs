@@ -25,5 +25,17 @@ namespace App.Modules.Demos.Shared.Domains.RecordTypes.Constants
 
 		/// <summary>Icon of the Believer Profile record type.</summary>
 		public const string BelieverProfileIconKey = "ri-hand-heart-line";
+
+		/// <summary>Title of the Reputation Profile record type.</summary>
+		public const string ReputationProfileTitle = "Reputation";
+
+		/// <summary>Icon of the Reputation Profile record type.</summary>
+		public const string ReputationProfileIconKey = "ri-medal-line";
+
+		/// <summary>Title of the Reputation Tag record type.</summary>
+		public const string ReputationTagTitle = "Reputation tag";
+
+		/// <summary>Icon of the Reputation Tag record type.</summary>
+		public const string ReputationTagIconKey = "ri-price-tag-3-line";
 	}
 }

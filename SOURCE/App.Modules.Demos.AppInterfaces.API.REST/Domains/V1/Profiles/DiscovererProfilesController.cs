@@ -3,7 +3,6 @@ using App.Modules.Demos.Application.Domains.Discoveries.Structures.InTransit.Dto
 using App.Modules.Demos.Interfaces.API.REST.Domains.Constants;
 using App.Modules.Sys.Interfaces.Controllers.Base;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.OData.Query;
 
 namespace App.Modules.Demos.Interfaces.API.REST.Domains.V1.Profiles
 {
@@ -24,21 +23,6 @@ namespace App.Modules.Demos.Interfaces.API.REST.Domains.V1.Profiles
         IDiscovererProfileApplicationService service)
         : base(service)
         {
-        }
-
-        /// <summary>
-        /// Gets all discoverer profiles.
-        /// Use OData <c>$filter</c> to narrow results.
-        /// Supports OData query options: $filter, $orderby, $top, $skip, $count.
-        /// </summary>
-        /// <returns>Queryable of <see cref="DiscovererProfileReadDto"/>.</returns>
-        /// <response code="200">Returns the matching discoverer profiles.</response>
-        [HttpGet]
-        [EnableQuery]
-        [ProducesResponseType(200)]
-        public override IQueryable<DiscovererProfileReadDto> GetAll()
-        {
-            return this.Service.Query();
         }
     }
 }

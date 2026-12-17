@@ -1,3 +1,4 @@
+using App.Modules.Sys.Substrate.Domains.RegisteredNames.Constants;
 using System.Collections;
 using System.Linq.Expressions;
 using System.Reflection;
@@ -61,7 +62,7 @@ namespace Tests.Modules.Demos.Dynamic
 			GraphNeighbourhoodResult result = await provider.ReadAsync(Request(seedId));
 
 			Assert.Contains(result.Nodes, node =>
-				node.Reference.SourceKey == "dataSource!demos.creator-profile@1.0"
+				node.Reference.SourceKey == RegisteredNameConstants.DataSourcePrefix + "demos.creator-profile@1.0"
 				&& node.Reference.Id == neighbourId.ToString());
 			Assert.Contains(result.Edges, edge =>
 				edge.RelationshipKind == "historical-influence"
@@ -317,8 +318,8 @@ namespace Tests.Modules.Demos.Dynamic
 		{
 			return new GraphLinkRequest
 			{
-				Source = new GraphRecordReference("dataSource!demos.discoverer-profile@1.0", "dataSource!demos.discoverer-profile@1.0", sourceId.ToString()),
-				Target = new GraphRecordReference("dataSource!demos.discoverer-profile@1.0", "dataSource!demos.discoverer-profile@1.0", targetId.ToString()),
+				Source = new GraphRecordReference(RegisteredNameConstants.DataSourcePrefix + "demos.discoverer-profile@1.0", RegisteredNameConstants.RecordTypePrefix + "demos.discoverer-profile@1.0", sourceId.ToString()),
+				Target = new GraphRecordReference(RegisteredNameConstants.DataSourcePrefix + "demos.discoverer-profile@1.0", RegisteredNameConstants.RecordTypePrefix + "demos.discoverer-profile@1.0", targetId.ToString()),
 				TypeKey = typeKey,
 			};
 		}
@@ -437,7 +438,7 @@ namespace Tests.Modules.Demos.Dynamic
 			{
 				Seeds =
 				[
-					new GraphRecordReference("dataSource!demos.discoverer-profile@1.0", "dataSource!demos.discoverer-profile@1.0", seedId.ToString())
+					new GraphRecordReference(RegisteredNameConstants.DataSourcePrefix + "demos.discoverer-profile@1.0", RegisteredNameConstants.RecordTypePrefix + "demos.discoverer-profile@1.0", seedId.ToString())
 				],
 				Direction = "both",
 				MaxDepth = 2,

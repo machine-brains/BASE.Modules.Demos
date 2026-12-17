@@ -26,6 +26,9 @@ namespace App.Modules.Demos.Application.Domains.Creations.Services.Implementatio
         public override string TypeKey => DemosRecordTypeKeyConstants.CreatorProfile;
 
         /// <inheritdoc />
+        public override string SourceKey => DemosDataSourceKeyConstants.CreatorProfiles;
+
+        /// <inheritdoc />
         public override string Title => DemosRecordTypeDisplayConstants.CreatorProfileTitle;
 
         /// <inheritdoc />

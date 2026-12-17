@@ -35,6 +35,11 @@ namespace App.Modules.Demos.Infrastructure.Constants
         /// </summary>
         public const string ReferenceData = Root + "_ref";
 
+        /// <summary>
+        /// Schema name for the Reputation tables (profile, tag and the join between them).
+        /// </summary>
+        public const string Reputations = Root + "_reputations";
+
         /// <summary>Schema for the host-loaded Examples capability.</summary>
         public const string Examples = Root + "_examples";
     }

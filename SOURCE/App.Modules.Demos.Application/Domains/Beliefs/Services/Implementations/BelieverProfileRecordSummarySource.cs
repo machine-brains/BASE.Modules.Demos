@@ -26,6 +26,9 @@ namespace App.Modules.Demos.Application.Domains.Beliefs.Services.Implementations
         public override string TypeKey => DemosRecordTypeKeyConstants.BelieverProfile;
 
         /// <inheritdoc />
+        public override string SourceKey => DemosDataSourceKeyConstants.BelieverProfiles;
+
+        /// <inheritdoc />
         public override string Title => DemosRecordTypeDisplayConstants.BelieverProfileTitle;
 
         /// <inheritdoc />

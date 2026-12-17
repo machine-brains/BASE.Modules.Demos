@@ -1,3 +1,4 @@
+using App.Modules.Demos.Shared.Domains.RecordTypes.Constants;
 using App.Modules.Demos.Constants;
 using App.Modules.Demos.Domain.Domains.Beliefs.Repositories;
 using App.Modules.Demos.Domain.Domains.Creations.Repositories;
@@ -40,12 +41,12 @@ namespace App.Modules.Demos.Application.Domains.Relationships.Services.Implement
 	{
 		private const string ProviderIdentityKey = "demos.relational@1.0";
 
-		private readonly IInfluenceRepository influences;
-		private readonly IDiscovererProfileRepository discoverers;
-		private readonly ICreatorProfileRepository creators;
-		private readonly IBelieverProfileRepository believers;
-		private readonly IPermissionEvaluationService permissionEvaluation;
-		private readonly IUserContextService userContext;
+		private readonly IInfluenceRepository _influences;
+		private readonly IDiscovererProfileRepository _discoverers;
+		private readonly ICreatorProfileRepository _creators;
+		private readonly IBelieverProfileRepository _believers;
+		private readonly IPermissionEvaluationService _permissionEvaluation;
+		private readonly IUserContextService _userContext;
 
 		/// <summary>Initializes the Demos graph link provider.</summary>
 		/// <param name="influences">The influence repository.</param>
@@ -62,12 +63,12 @@ namespace App.Modules.Demos.Application.Domains.Relationships.Services.Implement
 			IPermissionEvaluationService permissionEvaluation,
 			IUserContextService userContext)
 		{
-			this.influences = influences ?? throw new ArgumentNullException(nameof(influences));
-			this.discoverers = discoverers ?? throw new ArgumentNullException(nameof(discoverers));
-			this.creators = creators ?? throw new ArgumentNullException(nameof(creators));
-			this.believers = believers ?? throw new ArgumentNullException(nameof(believers));
-			this.permissionEvaluation = permissionEvaluation ?? throw new ArgumentNullException(nameof(permissionEvaluation));
-			this.userContext = userContext ?? throw new ArgumentNullException(nameof(userContext));
+			this._influences = influences ?? throw new ArgumentNullException(nameof(influences));
+			this._discoverers = discoverers ?? throw new ArgumentNullException(nameof(discoverers));
+			this._creators = creators ?? throw new ArgumentNullException(nameof(creators));
+			this._believers = believers ?? throw new ArgumentNullException(nameof(believers));
+			this._permissionEvaluation = permissionEvaluation ?? throw new ArgumentNullException(nameof(permissionEvaluation));
+			this._userContext = userContext ?? throw new ArgumentNullException(nameof(userContext));
 		}
 
 		/// <inheritdoc />
@@ -102,7 +103,7 @@ namespace App.Modules.Demos.Application.Domains.Relationships.Services.Implement
 			}
 
 			Guid influenceTypeId = DeterministicGuid.FromEnum(influenceType);
-			Influence? existing = await this.influences.Query()
+			Influence? existing = await this._influences.Query()
 				.FirstOrDefaultAsync(
 					row => row.InfluencerProfileId == sourceId
 						&& row.InfluencedProfileId == targetId
@@ -114,7 +115,7 @@ namespace App.Modules.Demos.Application.Domains.Relationships.Services.Implement
 				return Result(request, typeKey, existing.Id, alreadyLinked: true);
 			}
 
-			Influence created = await this.influences.CreateAsync(
+			Influence created = await this._influences.CreateAsync(
 				new Influence
 				{
 					InfluencerProfileId = sourceId,
@@ -140,21 +141,21 @@ namespace App.Modules.Demos.Application.Domains.Relationships.Services.Implement
 			}
 
 			// Only an influence row is removable here: a discovery or creation edge has a different id and is not found.
-			Influence influence = await this.influences.GetForUpdateAsync(influenceId, cancellationToken).ConfigureAwait(false)
+			Influence influence = await this._influences.GetForUpdateAsync(influenceId, cancellationToken).ConfigureAwait(false)
 				?? throw new GraphLinkRefusedException(GraphLinkRefusal.NotFound, "The link to remove was not found.");
 			influence.RecordState = RecordPersistenceState.ToDispose;
-			await this.influences.UpdateAsync(influence, cancellationToken).ConfigureAwait(false);
+			await this._influences.UpdateAsync(influence, cancellationToken).ConfigureAwait(false);
 		}
 
 		private async Task RequireAsync(string writePermission, IReadOnlyList<string> endKinds, CancellationToken cancellationToken)
 		{
-			if (!this.userContext.IsAuthenticated)
+			if (!this._userContext.IsAuthenticated)
 			{
 				throw new UnauthorizedAccessException("The caller is not authenticated.");
 			}
 
-			IReadOnlySet<string> granted = await this.permissionEvaluation.GetEffectivePermissionsAsync(
-				this.userContext.CurrentUserId,
+			IReadOnlySet<string> granted = await this._permissionEvaluation.GetEffectivePermissionsAsync(
+				this._userContext.CurrentUserId,
 				RoleScope.Platform,
 				null,
 				cancellationToken).ConfigureAwait(false);
@@ -170,9 +171,9 @@ namespace App.Modules.Demos.Application.Domains.Relationships.Services.Implement
 		{
 			return kind switch
 			{
-				DemosInfluenceRelationshipTypes.DiscovererKind => await this.discoverers.Query().AnyAsync(row => row.Id == id, cancellationToken).ConfigureAwait(false),
-				DemosInfluenceRelationshipTypes.CreatorKind => await this.creators.Query().AnyAsync(row => row.Id == id, cancellationToken).ConfigureAwait(false),
-				DemosInfluenceRelationshipTypes.BelieverKind => await this.believers.Query().AnyAsync(row => row.Id == id, cancellationToken).ConfigureAwait(false),
+				DemosRecordTypeKeyConstants.DiscovererProfile => await this._discoverers.Query().AnyAsync(row => row.Id == id, cancellationToken).ConfigureAwait(false),
+				DemosRecordTypeKeyConstants.CreatorProfile => await this._creators.Query().AnyAsync(row => row.Id == id, cancellationToken).ConfigureAwait(false),
+				DemosRecordTypeKeyConstants.BelieverProfile => await this._believers.Query().AnyAsync(row => row.Id == id, cancellationToken).ConfigureAwait(false),
 				_ => false,
 			};
 		}
@@ -181,9 +182,9 @@ namespace App.Modules.Demos.Application.Domains.Relationships.Services.Implement
 		{
 			return kind switch
 			{
-				DemosInfluenceRelationshipTypes.DiscovererKind => DemosPermissionConstants.DiscovererProfilesRead,
-				DemosInfluenceRelationshipTypes.CreatorKind => DemosPermissionConstants.CreatorProfilesRead,
-				DemosInfluenceRelationshipTypes.BelieverKind => DemosPermissionConstants.BelieverProfilesRead,
+				DemosRecordTypeKeyConstants.DiscovererProfile => DemosPermissionConstants.DiscovererProfilesRead,
+				DemosRecordTypeKeyConstants.CreatorProfile => DemosPermissionConstants.CreatorProfilesRead,
+				DemosRecordTypeKeyConstants.BelieverProfile => DemosPermissionConstants.BelieverProfilesRead,
 				_ => throw new GraphLinkRefusedException(GraphLinkRefusal.NotSupported, $"Demos does not link records of kind '{kind}'."),
 			};
 		}
@@ -192,9 +193,9 @@ namespace App.Modules.Demos.Application.Domains.Relationships.Services.Implement
 		{
 			return kind switch
 			{
-				DemosInfluenceRelationshipTypes.DiscovererKind => DeterministicGuid.FromEnum(ProfileType.Discoverer),
-				DemosInfluenceRelationshipTypes.CreatorKind => DeterministicGuid.FromEnum(ProfileType.Creator),
-				DemosInfluenceRelationshipTypes.BelieverKind => DeterministicGuid.FromEnum(ProfileType.Believer),
+				DemosRecordTypeKeyConstants.DiscovererProfile => DeterministicGuid.FromEnum(ProfileType.Discoverer),
+				DemosRecordTypeKeyConstants.CreatorProfile => DeterministicGuid.FromEnum(ProfileType.Creator),
+				DemosRecordTypeKeyConstants.BelieverProfile => DeterministicGuid.FromEnum(ProfileType.Believer),
 				_ => throw new GraphLinkRefusedException(GraphLinkRefusal.NotSupported, $"Demos does not link records of kind '{kind}'."),
 			};
 		}

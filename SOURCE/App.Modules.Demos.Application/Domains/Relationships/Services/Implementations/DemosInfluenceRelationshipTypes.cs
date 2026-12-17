@@ -1,3 +1,5 @@
+using App.Modules.Demos.Shared.Domains.RecordTypes.Constants;
+using App.Modules.Sys.Substrate.Domains.RegisteredNames.Constants;
 using App.Modules.Demos.Domain.Domains.Influences.Structures.Enums;
 using App.Modules.Sys.Substrate.Domains.Graphs.Models;
 using App.Modules.Sys.Substrate.Domains.Indexes;
@@ -18,17 +20,8 @@ namespace App.Modules.Demos.Application.Domains.Relationships.Services.Implement
 	/// </remarks>
 	public static class DemosInfluenceRelationshipTypes
 	{
-		/// <summary>The record-type key of a Discoverer profile.</summary>
-		public const string DiscovererKind = "dataSource!demos.discoverer-profile@1.0";
-
-		/// <summary>The record-type key of a Creator profile.</summary>
-		public const string CreatorKind = "dataSource!demos.creator-profile@1.0";
-
-		/// <summary>The record-type key of a Believer profile.</summary>
-		public const string BelieverKind = "dataSource!demos.believer-profile@1.0";
-
 		/// <summary>The three profile kinds an influence may join.</summary>
-		public static IReadOnlyList<string> ProfileKinds { get; } = [DiscovererKind, CreatorKind, BelieverKind];
+		public static IReadOnlyList<string> ProfileKinds { get; } = [DemosRecordTypeKeyConstants.DiscovererProfile, DemosRecordTypeKeyConstants.CreatorProfile, DemosRecordTypeKeyConstants.BelieverProfile];
 
 		/// <summary>Gets the declared types, each with the influence type it stores.</summary>
 		public static IReadOnlyList<(GraphRelationshipTypeDeclaration Declaration, InfluenceType InfluenceType)> Entries { get; } =

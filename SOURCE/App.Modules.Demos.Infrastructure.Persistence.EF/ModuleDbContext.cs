@@ -4,6 +4,7 @@ using App.Modules.Demos.Domain.Domains.Discoverers.Structures.AtRest;
 using App.Modules.Demos.Domain.Domains.Discoveries.Structures.AtRest.Entities;
 using App.Modules.Demos.Domain.Domains.Influences.Structures.Entities;
 using App.Modules.Demos.Domain.Domains.Relationships.Structures.Entities;
+using App.Modules.Demos.Domain.Domains.Reputations.Structures.AtRest.Entities.Implementations;
 using App.Modules.Demos.Domain.Domains.Examples.Structures.AtRest.Entities;
 using App.Modules.Demos.Domain.Domains.Structures.ReferenceData;
 using App.Modules.Demos.Domain.Domains.Beliefs.Models;
@@ -95,6 +96,15 @@ namespace App.Modules.Demos.Infrastructure.Persistence.EF
 
         /// <summary>Gets or sets explicit peer relationships between Demos operations.</summary>
         public DbSet<DemosOperationRelationship> OperationRelationships { get; set; } = null!;
+
+        /// <summary>Gets or sets the Reputation Profile records.</summary>
+        public DbSet<ReputationProfile> ReputationProfiles { get; set; } = null!;
+
+        /// <summary>Gets or sets the Reputation Tag tree.</summary>
+        public DbSet<ReputationTag> ReputationTags { get; set; } = null!;
+
+        /// <summary>Gets or sets the joins between Reputation Profiles and Reputation Tags.</summary>
+        public DbSet<ReputationProfileTag> ReputationProfileTags { get; set; } = null!;
 
         /// <inheritdoc/>
         protected override void OnModelCreating(ModelBuilder modelBuilder)

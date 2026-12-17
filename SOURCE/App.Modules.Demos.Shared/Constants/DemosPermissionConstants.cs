@@ -13,6 +13,8 @@ namespace App.Modules.Demos.Constants
         private const string ContributionsPrefix = ModuleConstants.Name + "/Contributions/";
         private const string InfluencesPrefix = ModuleConstants.Name + "/Influences/";
         private const string ExamplesPrefix = ModuleConstants.Name + "/Examples/";
+        private const string ReputationProfilesPrefix = ModuleConstants.Name + "/ReputationProfiles/";
+        private const string ReputationTagsPrefix = ModuleConstants.Name + "/ReputationTags/";
 
         /// <summary>Permission grouping for the Demos discoverer domain.</summary>
         public const string DiscoveriesGrouping = ModuleConstants.Key + ";Discoverers";
@@ -142,6 +144,24 @@ namespace App.Modules.Demos.Constants
 
         /// <summary>Delete discoverer profile records.</summary>
         public const string DiscovererProfilesDelete = DiscovererProfilesPrefix + "Delete";
+
+        /// <summary>Permission grouping for the Reputation capability.</summary>
+        public const string ReputationsGrouping = ModuleConstants.Key + ";Reputations";
+
+        /// <summary>Permission grouping for Reputation Profiles.</summary>
+        public const string ReputationProfilesGrouping = ReputationsGrouping + ";ReputationProfiles";
+
+        /// <summary>Permission grouping for the Reputation Tag tree.</summary>
+        public const string ReputationTagsGrouping = ReputationsGrouping + ";ReputationTags";
+
+        /// <summary>Add a Reputation Profile.</summary>
+        public const string ReputationProfilesAdd = ReputationProfilesPrefix + "Add";
+
+        /// <summary>Edit any Reputation Profile, not only one linked to the caller's Persona.</summary>
+        public const string ReputationProfilesEdit = ReputationProfilesPrefix + "Edit";
+
+        /// <summary>Rename, move or remove a Reputation Tag. Adding a sub-tag needs only the right to edit a profile.</summary>
+        public const string ReputationTagsAdminister = ReputationTagsPrefix + "Administer";
 
         /// <summary>Read discovery records.</summary>
         public const string DiscoveriesRead = DiscoveriesPrefix + "Read";
