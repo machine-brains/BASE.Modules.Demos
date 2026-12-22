@@ -23,9 +23,6 @@ namespace App.Modules.Demos.Application.Domains.Examples.Permissions
         /// <summary>Permission to delete ExampleA and ExampleB records.</summary>
         [PermissionDescription("Delete Examples", "Allow deleting Demos example records.", Grouping = DemosPermissionConstants.ExamplesPermissionGrouping)]
         public const string Delete = DemosPermissionConstants.ExamplesDelete;
-        
-            /// <summary>Transition ExampleA domain lifecycle state.</summary>
-            [PermissionDescription("Transition Examples", "Publish or withdraw Demos parent examples.", Grouping = DemosPermissionConstants.ExamplesPermissionGrouping)]
-            public const string Transition = DemosPermissionConstants.ExamplesTransition;
+
     }
 }

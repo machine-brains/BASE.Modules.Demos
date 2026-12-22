@@ -1,3 +1,4 @@
+using App.Modules.Sys.Substrate.Domains.Records.Models;
 using App.Modules.Sys.Shared.Domains.Persistence.Models;
 
 namespace App.Modules.Demos.Application.Domains.Reputations.Structures.InTransit.Dtos
@@ -10,8 +11,11 @@ namespace App.Modules.Demos.Application.Domains.Reputations.Structures.InTransit
     /// created through this DTO; the six top tags are seeded.
     /// </para>
     /// </remarks>
-    public class ReputationTagWriteDto : IHasGuidId
+    public class ReputationTagWriteDto : IHasGuidId, IAggregateRootDto
     {
+        /// <summary>The classification level; when adding, none means the default of the record type.</summary>
+        public Guid? ClassificationLevelFK { get; set; }
+
         /// <summary>Gets or sets the unique identifier; empty on create.</summary>
         public Guid Id { get; set; }
 

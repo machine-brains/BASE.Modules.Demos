@@ -1,10 +1,8 @@
 ﻿using System.Reflection;
 using System.Security.Cryptography;
 using App.Modules.Demos.Infrastructure.Domains.Media.Licenses;
-using App.Modules.Demos.Domain.Domains.Creations.Structures.AtRest.Models;
-using App.Modules.Demos.Domain.Domains.Discoverers.Structures.AtRest;
+using App.Modules.Demos.Domain.Domains.Reputations.Structures.AtRest.Entities.Implementations;
 using DemosModuleDbContext = App.Modules.Demos.Infrastructure.Persistence.EF.ModuleDbContext;
-using App.Modules.Demos.Domain.Domains.Beliefs.Models;
 using App.Modules.Sys.Infrastructure.Domains.Persistence.Relational.EF.DbContexts.Implementations;
 using App.Modules.Sys.Infrastructure.Media.Domains.Media.Models;
 using App.Modules.Sys.Infrastructure.Media.Domains.Media.Services;
@@ -59,12 +57,9 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.Media
 
             DemosModuleDbContext dbContext = serviceProvider.GetRequiredService<DemosModuleDbContext>();
             SysModuleDbContext sysDbContext = serviceProvider.GetRequiredService<SysModuleDbContext>();
-            List<DiscovererProfile> discovererProfiles = await dbContext.DiscovererProfiles.ToListAsync().ConfigureAwait(false);
-            List<CreatorProfile> creatorProfiles = await dbContext.CreatorProfiles.ToListAsync().ConfigureAwait(false);
-            List<BelieverProfile> believerProfiles = await dbContext.BelieverProfiles.ToListAsync().ConfigureAwait(false);
-            await this.SeedProfilesAsync(dbContext, sysDbContext, storage, imageManipulationService, logger, discovererProfiles).ConfigureAwait(false);
-            await this.SeedProfilesAsync(dbContext, sysDbContext, storage, imageManipulationService, logger, creatorProfiles).ConfigureAwait(false);
-            await this.SeedProfilesAsync(dbContext, sysDbContext, storage, imageManipulationService, logger, believerProfiles).ConfigureAwait(false);
+            // One table now holds every profile; the portrait catalogue is keyed by the person's title, which the merged profiles keep.
+            List<ReputationProfile> reputationProfiles = await dbContext.ReputationProfiles.ToListAsync().ConfigureAwait(false);
+            await this.SeedProfilesAsync(dbContext, sysDbContext, storage, imageManipulationService, logger, reputationProfiles).ConfigureAwait(false);
         }
 
         private async Task SeedProfilesAsync<TEntity>(DemosModuleDbContext dbContext, SysModuleDbContext sysDbContext, IObjectStorageService storage, IImageManipulationService imageManipulationService, IAppLogger logger, IReadOnlyCollection<TEntity> profiles)

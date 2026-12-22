@@ -15,7 +15,7 @@ namespace App.Modules.Demos.Domain.Domains.Relationships.Structures.Entities
     /// repository path.
     /// </remarks>
     #pragma warning disable BASE0001
-    public class DemosOperationRelationship : DefaultEntityBase, IHasDescriptionNullable, IHasWorkspaceFK
+    public class DemosOperationRelationship : DefaultEntityBase, IHasDescriptionNullable, IHasWorkspaceFK, IAssociationEntity
     {
         /// <summary>Gets or sets the workspace that owns this relationship.</summary>
         public Guid WorkspaceFK { get; set; }

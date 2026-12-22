@@ -23,7 +23,8 @@ namespace App.Modules.Demos.Application.Domains.Reputations.Maps
                 .MapFrom(dest => dest.EraTo, src => src.EraTo)
                 .MapFrom(dest => dest.Nationality, src => src.Nationality)
                 .MapFrom(dest => dest.MediaContentId, src => src.MediaContentFK)
-                .MapFrom(dest => dest.Tags, src => new List<ReputationProfileTagSummaryDto>());
+                .MapFrom(dest => dest.Tags, src => new List<ReputationProfileTagSummaryDto>())
+                .MapFrom(destination => destination.ClassificationLevelFK, source => source.ClassificationLevelFK);
         }
     }
 }

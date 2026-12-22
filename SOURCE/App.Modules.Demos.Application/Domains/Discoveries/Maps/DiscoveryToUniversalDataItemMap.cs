@@ -26,7 +26,7 @@ namespace App.Modules.Demos.Application.Domains.Discoveries.Maps
     /// <para>
     /// Invariant: no <c>Data</c> facts. The client's former rows offered field of study,
     /// nationality, tradition and creative medium, none of which a Discovery has;
-    /// <c>DiscovererProfileId</c> is a foreign key, machine data (Social plan 6.9).
+    /// <c>ReputationProfileId</c> is a foreign key, machine data (Social plan 6.9).
     /// <c>ImageUrl</c> stays null: a Discovery carries no media reference.
     /// </para>
     /// </remarks>

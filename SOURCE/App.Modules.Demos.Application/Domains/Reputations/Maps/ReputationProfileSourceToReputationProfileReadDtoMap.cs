@@ -36,6 +36,7 @@ namespace App.Modules.Demos.Application.Domains.Reputations.Maps
                         Title = assignment.ReputationTag != null ? assignment.ReputationTag.Title : string.Empty,
                         Path = assignment.ReputationTag != null ? assignment.ReputationTag.DisplayPath : string.Empty,
                         IsPublished = assignment.IsPublished,
+                        IsPrivateByDefault = assignment.ReputationTag != null && assignment.ReputationTag.IsPrivateByDefault,
                     })
                     .ToList());
         }

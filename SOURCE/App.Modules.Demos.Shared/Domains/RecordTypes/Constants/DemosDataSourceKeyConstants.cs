@@ -6,15 +6,6 @@ namespace App.Modules.Demos.Shared.Domains.RecordTypes.Constants
 	/// <remarks>Where each record is read; what it is lives in the record type constants beside this file.</remarks>
 	public static class DemosDataSourceKeyConstants
 	{
-		/// <summary>Discoverer profiles.</summary>
-		public const string DiscovererProfiles = RegisteredNameConstants.DataSourcePrefix + "demos.discoverer-profile@1.0";
-
-		/// <summary>Creator profiles.</summary>
-		public const string CreatorProfiles = RegisteredNameConstants.DataSourcePrefix + "demos.creator-profile@1.0";
-
-		/// <summary>Believer profiles.</summary>
-		public const string BelieverProfiles = RegisteredNameConstants.DataSourcePrefix + "demos.believer-profile@1.0";
-
 		/// <summary>Discoveries.</summary>
 		public const string Discoveries = RegisteredNameConstants.DataSourcePrefix + "demos.discovery@1.0";
 

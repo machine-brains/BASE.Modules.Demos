@@ -1,17 +1,20 @@
+using App.Modules.Sys.Shared.Domains.AccessControl.Constants;
+using App.Modules.Sys.Shared.Domains.Persistence.Models;
 using App.Modules.Sys.Shared.Domains.Persistence.Models.Implementations.Base;
 using App.Modules.Sys.Substrate.Domains.Models;
 
 namespace App.Modules.Demos.Domain.Domains.Contributions.Structures.AtRest.Entities
 {
     /// <summary>
-    /// A specific contribution made by a BelieverProfile.
+    /// A specific contribution made by a Reputation Profile.
     /// Captures the act of faith, philosophical insight,
     /// or ideological initiative and its significance.
     /// </summary>
-    public class Contribution : DefaultEntityBase, IHasTitle, IHasDescriptionNullable
+    [ClassifiedByDefault(ClassificationLevelKeys.Confidential, "A business record; its creator and the cleared read it.")]
+    public class Contribution : DefaultAggregateRootBase, IHasTitle, IHasDescriptionNullable
     {
-        /// <summary>Boundary FK to the BelieverProfile that made this contribution.</summary>
-        public Guid BelieverProfileId { get; set; }
+        /// <summary>Boundary id of the Reputation Profile (the same module) that made this contribution.</summary>
+        public Guid ReputationProfileId { get; set; }
 
         /// <inheritdoc/>
         public string Title { get; set; } = string.Empty;

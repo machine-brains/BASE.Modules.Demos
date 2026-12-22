@@ -40,39 +40,6 @@ namespace App.Modules.Demos.Interfaces.API.REST.Domains.Constants
                 public const string ControllerRoute = VersionBase + "/{controller}";
 
                 /// <summary>
-                /// DiscovererProfile endpoint routes.
-                /// </summary>
-                public static class DiscovererProfiles
-                {
-                    /// <summary>
-                    /// Base path: <c>api/rest/demos/v1/discoverer-profiles</c>.
-                    /// </summary>
-                    public const string Base = VersionBase + "/discoverer-profiles";
-                }
-
-                /// <summary>
-                /// CreatorProfile endpoint routes.
-                /// </summary>
-                public static class CreatorProfiles
-                {
-                    /// <summary>
-                    /// Base path: <c>api/rest/demos/v1/creator-profiles</c>.
-                    /// </summary>
-                    public const string Base = VersionBase + "/creator-profiles";
-                }
-
-                /// <summary>
-                /// BelieverProfile endpoint routes.
-                /// </summary>
-                public static class BelieverProfiles
-                {
-                    /// <summary>
-                    /// Base path: <c>api/rest/demos/v1/believer-profiles</c>.
-                    /// </summary>
-                    public const string Base = VersionBase + "/believer-profiles";
-                }
-
-                /// <summary>
                 /// Discovery endpoint routes.
                 /// </summary>
                 public static class Discoveries
@@ -102,6 +69,45 @@ namespace App.Modules.Demos.Interfaces.API.REST.Domains.Constants
                     /// Gets the relative route for creations belonging to a profile.
                     /// </summary>
                     public const string ByProfile = "by-profile/{profileId:guid}";
+                }
+
+                /// <summary>
+                /// Reputation Profile endpoint routes.
+                /// </summary>
+                public static class ReputationProfiles
+                {
+                    /// <summary>
+                    /// Base path: <c>api/rest/demos/v1/reputation-profiles</c>.
+                    /// </summary>
+                    public const string Base = VersionBase + "/reputation-profiles";
+
+                    /// <summary>The query parameter that narrows the list to a tag and every tag beneath it.</summary>
+                    public const string TagQueryParameter = "tag";
+                }
+
+                /// <summary>
+                /// Reputation Tag endpoint routes.
+                /// </summary>
+                public static class ReputationTags
+                {
+                    /// <summary>
+                    /// Base path: <c>api/rest/demos/v1/reputation-tags</c>.
+                    /// </summary>
+                    public const string Base = VersionBase + "/reputation-tags";
+
+                    /// <summary>Relative route of the tree read: <c>reputation-tags/tree?of=roots|children|matches|ancestors</c>.</summary>
+                    public const string Tree = "tree";
+                }
+
+                /// <summary>
+                /// Reputation Profile tag (the join between a profile and a tag) endpoint routes.
+                /// </summary>
+                public static class ReputationProfileTags
+                {
+                    /// <summary>
+                    /// Base path: <c>api/rest/demos/v1/reputation-profile-tags</c>.
+                    /// </summary>
+                    public const string Base = VersionBase + "/reputation-profile-tags";
                 }
 
                 /// <summary>

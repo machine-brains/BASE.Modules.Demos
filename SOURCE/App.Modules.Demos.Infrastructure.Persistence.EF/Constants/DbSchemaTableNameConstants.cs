@@ -7,21 +7,6 @@ namespace App.Modules.Demos.Infrastructure.Constants
     public static class DbSchemaTableNameConstants
     {
         /// <summary>
-        /// Table name for <see cref="Domain.Domains.Discoverers.Structures.AtRest.DiscovererProfile"/> entities.
-        /// </summary>
-        public const string DiscovererProfile = "discoverer_profile";
-
-        /// <summary>
-        /// Table name for <see cref="Domain.Domains.Creations.Structures.AtRest.Models.CreatorProfile"/> entities.
-        /// </summary>
-        public const string CreatorProfile = "creator_profile";
-
-        /// <summary>
-        /// Table name for <see cref="Domain.Domains.Beliefs.Models.BelieverProfile"/> entities.
-        /// </summary>
-        public const string BelieverProfile = "believer_profile";
-
-        /// <summary>
         /// Table name for <see cref="Domain.Domains.Discoveries.Structures.AtRest.Entities.Discovery"/> entities.
         /// </summary>
         public const string Discovery = "discovery";
@@ -42,11 +27,6 @@ namespace App.Modules.Demos.Infrastructure.Constants
         public const string Influence = "influence";
 
         /// <summary>
-        /// Table name for <see cref="Domain.Domains.Structures.ReferenceData.ProfileTypeReferenceData"/> reference data.
-        /// </summary>
-        public const string ProfileTypeReferenceData = "profile_type";
-
-        /// <summary>
         /// Table name for <see cref="Domain.Domains.Influences.Structures.Entities.InfluenceTypeReferenceData"/> reference data.
         /// </summary>
         public const string InfluenceTypeReferenceData = "influence_type";
@@ -63,6 +43,9 @@ namespace App.Modules.Demos.Infrastructure.Constants
 
         /// <summary>Table name for Demos ExampleA parent records.</summary>
         public const string ExampleA = "example_a";
+
+        /// <summary>The example register.</summary>
+        public const string RegisteredPupils = "registered_pupils";
 
         /// <summary>Table name for Demos ExampleB child records.</summary>
         public const string ExampleB = "example_b";

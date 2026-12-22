@@ -9,6 +9,6 @@ namespace App.Modules.Demos.Application.Domains.Contributions.Services
     public interface IContributionApplicationService : ICrudStateAppService<ContributionReadDto, ContributionReadDto, ContributionReadDto>
     {
         /// <summary>Returns contributions for the given believer profile.</summary>
-        IQueryable<ContributionReadDto> QueryByProfile(Guid believerProfileId);
+        IQueryable<ContributionReadDto> QueryByProfile(Guid reputationProfileId);
     }
 }

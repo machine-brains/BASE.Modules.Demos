@@ -24,9 +24,11 @@ namespace App.Modules.Demos.Application.Domains.Examples.Permissions
             new DefaultRolePermissionGrant(SystemRoleKeys.Platform.Administrator, DemosPermissionConstants.ExamplesCreate),
             new DefaultRolePermissionGrant(SystemRoleKeys.Platform.Administrator, DemosPermissionConstants.ExamplesUpdate),
             new DefaultRolePermissionGrant(SystemRoleKeys.Platform.Administrator, DemosPermissionConstants.ExamplesDelete),
-            new DefaultRolePermissionGrant(SystemRoleKeys.Platform.Administrator, DemosPermissionConstants.ExamplesTransition),
+            new DefaultRolePermissionGrant(SystemRoleKeys.Platform.Administrator, ExampleTransitionPermissionKeys.Publish),
+            new DefaultRolePermissionGrant(SystemRoleKeys.Platform.Administrator, ExampleTransitionPermissionKeys.Withdraw),
             new DefaultRolePermissionGrant(SystemRoleKeys.Platform.Developer, DemosPermissionConstants.ExamplesRead),
-            new DefaultRolePermissionGrant(SystemRoleKeys.Platform.Developer, DemosPermissionConstants.ExamplesTransition),
+            new DefaultRolePermissionGrant(SystemRoleKeys.Platform.Developer, ExampleTransitionPermissionKeys.Publish),
+            new DefaultRolePermissionGrant(SystemRoleKeys.Platform.Developer, ExampleTransitionPermissionKeys.Withdraw),
         ];
     }
 }

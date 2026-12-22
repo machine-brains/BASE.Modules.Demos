@@ -24,7 +24,8 @@ namespace App.Modules.Demos.Application.Domains.Reputations.Maps
                 .MapFrom(dest => dest.Path, src => src.Path)
                 .MapFrom(dest => dest.DisplayPath, src => src.DisplayPath)
                 .MapFrom(dest => dest.IsPrivateByDefault, src => src.IsPrivateByDefault)
-                .MapFrom(dest => dest.Enabled, src => src.Enabled);
+                .MapFrom(dest => dest.Enabled, src => src.Enabled)
+                .MapFrom(destination => destination.ClassificationLevelFK, source => source.ClassificationLevelFK);
         }
     }
 }

@@ -1,3 +1,4 @@
+using App.Modules.Demos.Application.Domains.Examples.Permissions;
 using App.Modules.Demos.Application.Domains.Examples.Structures.InTransit.Dtos;
 using App.Modules.Demos.Domain.Domains.Examples.Repositories;
 using App.Modules.Demos.Domain.Domains.Examples.Structures.AtRest.Entities;
@@ -282,14 +283,14 @@ namespace App.Modules.Demos.Application.Domains.Examples.Services.Implementation
         protected override FrozenDictionary<string, StateTransitionDefinition>? AllowedTransitions =>
             CoreStateTransitions.BuildDomainOnlyTransitions(
                 new StateTransitionDefinition(
-                    "Publish",
+                    ExampleTransitionPermissionKeys.PublishTransition,
                     "Active",
-                    DemosPermissionConstants.ExamplesTransition,
+                    ExampleTransitionPermissionKeys.Publish,
                     "Publish an inactive Demos parent for Browse and child composition."),
                 new StateTransitionDefinition(
-                    "Withdraw",
+                    ExampleTransitionPermissionKeys.WithdrawTransition,
                     "Inactive",
-                    DemosPermissionConstants.ExamplesTransition,
+                    ExampleTransitionPermissionKeys.Withdraw,
                     "Withdraw an active Demos parent from Browse while retaining its history."));
 
         /// <summary>Enforces the declared transition permission in the current workspace scope.</summary>
@@ -323,13 +324,10 @@ namespace App.Modules.Demos.Application.Domains.Examples.Services.Implementation
         /// <inheritdoc />
         public async Task<IReadOnlyList<ExampleAReadDto>> GetDeveloperDemoAsync(CancellationToken cancellationToken = default)
         {
-            // Deliberate exception: this route is guarded by ForDemoOnly and the
-            // controller's Development check. It reads only deterministic demo rows
-            // so visual validation can proceed while the normal authorization seed
-            // migration is repaired; it is never a production data path.
+            // Guarded by ForDemoOnly and the controller's Development check; it reads only deterministic demo rows, and like every
+            // read it is narrowed to what the caller may see.
             return await this.ObjectMappingService.ProjectTo<ExampleA, ExampleAReadDto>(
                 this._dbContext.ExampleAs
-                    .IgnoreQueryFilters()
                     .AsNoTracking()
                     .Where(example => example.IsActive)
                     .Where(example => example.Id >= CurrentFixtureFirstId && example.Id <= CurrentFixtureLastId)

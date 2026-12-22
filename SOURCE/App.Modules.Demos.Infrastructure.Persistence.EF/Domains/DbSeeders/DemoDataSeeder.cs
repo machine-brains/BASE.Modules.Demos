@@ -1,13 +1,9 @@
-using App.Modules.Demos.Shared.Domains.RecordTypes.Constants;
-using App.Modules.Demos.Domain.Domains.Beliefs.Models;
 using App.Modules.Demos.Domain.Domains.Creations.Structures.AtRest.Models;
 using App.Modules.Demos.Domain.Domains.Creations.Structures.AtRest.Enums;
 using App.Modules.Demos.Domain.Domains.Contributions.Structures.AtRest.Entities;
-using App.Modules.Demos.Domain.Domains.Discoverers.Structures.AtRest;
 using App.Modules.Demos.Domain.Domains.Discoveries.Structures.AtRest.Entities;
 using App.Modules.Demos.Domain.Domains.Influences.Structures.Entities;
 using App.Modules.Demos.Domain.Domains.Influences.Structures.Enums;
-using App.Modules.Demos.Domain.Domains.Structures.ReferenceData;
 using App.Modules.Sys.Substrate.Domains.Indexes;
 
 namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
@@ -15,17 +11,17 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
     /// <summary>
     /// Seeds the Demos module with rich historical data from the Boorstin Trilogy.
     /// <para>
-    /// Populates Discoverer, Creator, and Believer profiles with their
-    /// contributions (discoveries, creations, and belief-system contributions)
-    /// and a network of influence chains demonstrating how ideas propagate
-    /// across disciplines and centuries.
+    /// Populates the discoveries, creations and belief-system contributions of the Reputation Profiles
+    /// (one per historical person, declared in <see cref="ReputationSeedData"/>) and a network of influence chains
+    /// demonstrating how ideas propagate across disciplines and centuries.
     /// </para>
     /// <para>
     /// All GUIDs are deterministic to ensure idempotent seeding across
     /// environments. Profiles hold no person id: each refers to its historical person's Social
     /// Persona through a Sys <c>PersonaProfileLink</c> (<see cref="GetPersonaProfileLinks"/>), so a
-    /// cross-profile figure (Leonardo da Vinci as both Discoverer and Creator) is one Persona with
-    /// two links.
+    /// cross-kind figure (Leonardo da Vinci as both Discoverer and Creator) is one profile with one
+    /// link. The private fields below are the person each child row belongs to: every one is the same
+    /// person's merged Reputation Profile id, whichever kind of child it hangs off.
     /// </para>
     /// </summary>
     internal static class DemoDataSeedData
@@ -34,41 +30,41 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
         //  Discoverer Profile GUIDs
         // ------------------------------------------------------------------
 
-        private static readonly Guid _discovererColumbus = Guid.Parse("10000001-0001-0001-0001-000000000001");
-        private static readonly Guid _discovererCopernicus = Guid.Parse("10000001-0001-0001-0001-000000000002");
-        private static readonly Guid _discovererGalileo = Guid.Parse("10000001-0001-0001-0001-000000000003");
-        private static readonly Guid _discovererNewton = Guid.Parse("10000001-0001-0001-0001-000000000004");
-        private static readonly Guid _discovererDarwin = Guid.Parse("10000001-0001-0001-0001-000000000005");
-        private static readonly Guid _discovererLeonardo = Guid.Parse("10000001-0001-0001-0001-000000000006");
-        private static readonly Guid _discovererAristotle = Guid.Parse("10000001-0001-0001-0001-000000000007");
-        private static readonly Guid _discovererLeeuwenhoek = Guid.Parse("10000001-0001-0001-0001-000000000008");
-        private static readonly Guid _discovererCurie = Guid.Parse("10000001-0001-0001-0001-000000000009");
-        private static readonly Guid _discovererWatt = Guid.Parse("10000001-0001-0001-0001-000000000010");
+        private static readonly Guid _discovererColumbus = ReputationProfileSeedIds.Columbus;
+        private static readonly Guid _discovererCopernicus = ReputationProfileSeedIds.Copernicus;
+        private static readonly Guid _discovererGalileo = ReputationProfileSeedIds.Galileo;
+        private static readonly Guid _discovererNewton = ReputationProfileSeedIds.Newton;
+        private static readonly Guid _discovererDarwin = ReputationProfileSeedIds.Darwin;
+        private static readonly Guid _discovererLeonardo = ReputationProfileSeedIds.Leonardo;
+        private static readonly Guid _discovererAristotle = ReputationProfileSeedIds.Aristotle;
+        private static readonly Guid _discovererLeeuwenhoek = ReputationProfileSeedIds.Leeuwenhoek;
+        private static readonly Guid _discovererCurie = ReputationProfileSeedIds.Curie;
+        private static readonly Guid _discovererWatt = ReputationProfileSeedIds.Watt;
 
         // ------------------------------------------------------------------
         //  Creator Profile GUIDs
         // ------------------------------------------------------------------
 
-        private static readonly Guid _creatorShakespeare = Guid.Parse("10000002-0002-0002-0002-000000000001");
-        private static readonly Guid _creatorMichelangelo = Guid.Parse("10000002-0002-0002-0002-000000000002");
-        private static readonly Guid _creatorBach = Guid.Parse("10000002-0002-0002-0002-000000000003");
-        private static readonly Guid _creatorLeonardo = Guid.Parse("10000002-0002-0002-0002-000000000004");
-        private static readonly Guid _creatorGutenberg = Guid.Parse("10000002-0002-0002-0002-000000000005");
-        private static readonly Guid _creatorMozart = Guid.Parse("10000002-0002-0002-0002-000000000006");
-        private static readonly Guid _creatorNewton = Guid.Parse("10000002-0002-0002-0002-000000000007");
-        private static readonly Guid _creatorWatt = Guid.Parse("10000002-0002-0002-0002-000000000008");
+        private static readonly Guid _creatorShakespeare = ReputationProfileSeedIds.Shakespeare;
+        private static readonly Guid _creatorMichelangelo = ReputationProfileSeedIds.Michelangelo;
+        private static readonly Guid _creatorBach = ReputationProfileSeedIds.Bach;
+        private static readonly Guid _creatorLeonardo = ReputationProfileSeedIds.Leonardo;
+        private static readonly Guid _creatorGutenberg = ReputationProfileSeedIds.Gutenberg;
+        private static readonly Guid _creatorMozart = ReputationProfileSeedIds.Mozart;
+        private static readonly Guid _creatorNewton = ReputationProfileSeedIds.Newton;
+        private static readonly Guid _creatorWatt = ReputationProfileSeedIds.Watt;
 
         // ------------------------------------------------------------------
         //  Believer Profile GUIDs
         // ------------------------------------------------------------------
 
-        private static readonly Guid _believerAquinas = Guid.Parse("10000003-0003-0003-0003-000000000001");
-        private static readonly Guid _believerLuther = Guid.Parse("10000003-0003-0003-0003-000000000002");
-        private static readonly Guid _believerConfucius = Guid.Parse("10000003-0003-0003-0003-000000000003");
-        private static readonly Guid _believerBuddha = Guid.Parse("10000003-0003-0003-0003-000000000004");
-        private static readonly Guid _believerMaimonides = Guid.Parse("10000003-0003-0003-0003-000000000005");
-        private static readonly Guid _believerAristotle = Guid.Parse("10000003-0003-0003-0003-000000000006");
-        private static readonly Guid _believerPlato = Guid.Parse("10000003-0003-0003-0003-000000000007");
+        private static readonly Guid _believerAquinas = ReputationProfileSeedIds.Aquinas;
+        private static readonly Guid _believerLuther = ReputationProfileSeedIds.Luther;
+        private static readonly Guid _believerConfucius = ReputationProfileSeedIds.Confucius;
+        private static readonly Guid _believerBuddha = ReputationProfileSeedIds.Buddha;
+        private static readonly Guid _believerMaimonides = ReputationProfileSeedIds.Maimonides;
+        private static readonly Guid _believerAristotle = ReputationProfileSeedIds.Aristotle;
+        private static readonly Guid _believerPlato = ReputationProfileSeedIds.Plato;
 
         // ------------------------------------------------------------------
         //  Discovery GUIDs
@@ -151,358 +147,23 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
         //  influence from Aristotle → Ptolemy has a valid target profile.
         // ------------------------------------------------------------------
 
-        private static readonly Guid _discovererPtolemy = Guid.Parse("10000001-0001-0001-0001-000000000011");
+        private static readonly Guid _discovererPtolemy = ReputationProfileSeedIds.Ptolemy;
 
         // ==================================================================
         //  Persona links
         // ==================================================================
 
         /// <summary>
-        /// Links every seeded profile to its historical person's default Social Persona.
+        /// Links every seeded Reputation Profile to its historical person's default Social Persona.
         /// </summary>
         /// <remarks>
-        /// Written to the Sys link table by <c>DemosPersonaProfileLinksDbSeederInitialiser</c>.
-        /// Leonardo, Newton and Watt have two profiles each, Aristotle two: one Persona, two links.
+        /// Written to the Sys link table by <c>DemosPersonaProfileLinksDbSeederInitialiser</c>. Each person has one profile and so
+        /// one link, however many kinds they were (Leonardo, Newton and Watt used to have two, Aristotle two). The list itself is
+        /// <see cref="ReputationSeedData.PersonaLinks"/>.
         /// </remarks>
         internal static IReadOnlyList<DemosPersonaProfileLinkSeed> GetPersonaProfileLinks()
         {
-            return new DemosPersonaProfileLinkSeed[]
-            {
-                new(DemosRecordTypeKeyConstants.DiscovererProfile, _discovererColumbus, DemosHistoricalPersonaIds.Columbus),
-                new(DemosRecordTypeKeyConstants.DiscovererProfile, _discovererCopernicus, DemosHistoricalPersonaIds.Copernicus),
-                new(DemosRecordTypeKeyConstants.DiscovererProfile, _discovererGalileo, DemosHistoricalPersonaIds.Galileo),
-                new(DemosRecordTypeKeyConstants.DiscovererProfile, _discovererNewton, DemosHistoricalPersonaIds.Newton),
-                new(DemosRecordTypeKeyConstants.DiscovererProfile, _discovererDarwin, DemosHistoricalPersonaIds.Darwin),
-                new(DemosRecordTypeKeyConstants.DiscovererProfile, _discovererLeonardo, DemosHistoricalPersonaIds.Leonardo),
-                new(DemosRecordTypeKeyConstants.DiscovererProfile, _discovererAristotle, DemosHistoricalPersonaIds.Aristotle),
-                new(DemosRecordTypeKeyConstants.DiscovererProfile, _discovererLeeuwenhoek, DemosHistoricalPersonaIds.Leeuwenhoek),
-                new(DemosRecordTypeKeyConstants.DiscovererProfile, _discovererCurie, DemosHistoricalPersonaIds.Curie),
-                new(DemosRecordTypeKeyConstants.DiscovererProfile, _discovererWatt, DemosHistoricalPersonaIds.Watt),
-                new(DemosRecordTypeKeyConstants.DiscovererProfile, _discovererPtolemy, DemosHistoricalPersonaIds.Ptolemy),
-                new(DemosRecordTypeKeyConstants.CreatorProfile, _creatorShakespeare, DemosHistoricalPersonaIds.Shakespeare),
-                new(DemosRecordTypeKeyConstants.CreatorProfile, _creatorMichelangelo, DemosHistoricalPersonaIds.Michelangelo),
-                new(DemosRecordTypeKeyConstants.CreatorProfile, _creatorBach, DemosHistoricalPersonaIds.Bach),
-                new(DemosRecordTypeKeyConstants.CreatorProfile, _creatorLeonardo, DemosHistoricalPersonaIds.Leonardo),
-                new(DemosRecordTypeKeyConstants.CreatorProfile, _creatorGutenberg, DemosHistoricalPersonaIds.Gutenberg),
-                new(DemosRecordTypeKeyConstants.CreatorProfile, _creatorMozart, DemosHistoricalPersonaIds.Mozart),
-                new(DemosRecordTypeKeyConstants.CreatorProfile, _creatorNewton, DemosHistoricalPersonaIds.Newton),
-                new(DemosRecordTypeKeyConstants.CreatorProfile, _creatorWatt, DemosHistoricalPersonaIds.Watt),
-                new(DemosRecordTypeKeyConstants.BelieverProfile, _believerAquinas, DemosHistoricalPersonaIds.Aquinas),
-                new(DemosRecordTypeKeyConstants.BelieverProfile, _believerLuther, DemosHistoricalPersonaIds.Luther),
-                new(DemosRecordTypeKeyConstants.BelieverProfile, _believerConfucius, DemosHistoricalPersonaIds.Confucius),
-                new(DemosRecordTypeKeyConstants.BelieverProfile, _believerBuddha, DemosHistoricalPersonaIds.Buddha),
-                new(DemosRecordTypeKeyConstants.BelieverProfile, _believerMaimonides, DemosHistoricalPersonaIds.Maimonides),
-                new(DemosRecordTypeKeyConstants.BelieverProfile, _believerAristotle, DemosHistoricalPersonaIds.Aristotle),
-                new(DemosRecordTypeKeyConstants.BelieverProfile, _believerPlato, DemosHistoricalPersonaIds.Plato),
-            };
-        }
-
-        // ==================================================================
-        //  Discoverer Profiles
-        // ==================================================================
-
-        /// <summary>
-        /// Seeds <see cref="DiscovererProfile"/> entities representing
-        /// historical figures whose primary contribution was the
-        /// expansion of knowledge through exploration and inquiry.
-        /// </summary>
-        internal static IEnumerable<DiscovererProfile> GetDiscovererProfiles()
-        {
-            return new[]
-            {
-                new DiscovererProfile
-                {
-                    Id = _discovererColumbus,
-                    Title = "Christopher Columbus",
-                    Description = "Genoese navigator whose transatlantic voyages opened sustained European contact with the Americas.",
-                    EraFrom = 1451,
-                    EraTo = 1506,
-                    FieldOfStudy = "Navigation and Exploration",
-                    Nationality = "Genoese"
-                },
-                new DiscovererProfile
-                {
-                    Id = _discovererCopernicus,
-                    Title = "Nicolaus Copernicus",
-                    Description = "Renaissance polymath who formulated the heliocentric model of the universe, displacing the Earth from the centre of the cosmos.",
-                    EraFrom = 1473,
-                    EraTo = 1543,
-                    FieldOfStudy = "Astronomy and Mathematics",
-                    Nationality = "Polish"
-                },
-                new DiscovererProfile
-                {
-                    Id = _discovererGalileo,
-                    Title = "Galileo Galilei",
-                    Description = "Italian astronomer and physicist whose telescopic observations and experiments laid the groundwork for modern observational science.",
-                    EraFrom = 1564,
-                    EraTo = 1642,
-                    FieldOfStudy = "Astronomy and Physics",
-                    Nationality = "Italian"
-                },
-                new DiscovererProfile
-                {
-                    Id = _discovererNewton,
-                    Title = "Isaac Newton",
-                    Description = "English mathematician and natural philosopher who unified celestial and terrestrial mechanics through the laws of motion and universal gravitation.",
-                    EraFrom = 1643,
-                    EraTo = 1727,
-                    FieldOfStudy = "Physics, Mathematics, and Optics",
-                    Nationality = "English"
-                },
-                new DiscovererProfile
-                {
-                    Id = _discovererDarwin,
-                    Title = "Charles Darwin",
-                    Description = "English naturalist whose theory of evolution by natural selection transformed the understanding of biological diversity.",
-                    EraFrom = 1809,
-                    EraTo = 1882,
-                    FieldOfStudy = "Natural History and Biology",
-                    Nationality = "English"
-                },
-                new DiscovererProfile
-                {
-                    Id = _discovererLeonardo,
-                    Title = "Leonardo da Vinci",
-                    Description = "Florentine polymath whose empirical investigations of anatomy, flight, and engineering anticipated modern scientific method.",
-                    EraFrom = 1452,
-                    EraTo = 1519,
-                    FieldOfStudy = "Anatomy, Engineering, and Natural Philosophy",
-                    Nationality = "Italian"
-                },
-                new DiscovererProfile
-                {
-                    Id = _discovererAristotle,
-                    Title = "Aristotle",
-                    Description = "Greek philosopher who established formal logic and pioneered the systematic classification of knowledge across natural philosophy, ethics, and politics.",
-                    EraFrom = -384,
-                    EraTo = -322,
-                    FieldOfStudy = "Logic, Natural Philosophy, and Biology",
-                    Nationality = "Greek"
-                },
-                new DiscovererProfile
-                {
-                    Id = _discovererLeeuwenhoek,
-                    Title = "Antonie van Leeuwenhoek",
-                    Description = "Dutch tradesman and self-taught lens grinder who first observed microorganisms, founding the discipline of microbiology.",
-                    EraFrom = 1632,
-                    EraTo = 1723,
-                    FieldOfStudy = "Microscopy and Microbiology",
-                    Nationality = "Dutch"
-                },
-                new DiscovererProfile
-                {
-                    Id = _discovererCurie,
-                    Title = "Marie Curie",
-                    Description = "Polish-French physicist and chemist who conducted pioneering research on radioactivity, discovering polonium and radium.",
-                    EraFrom = 1867,
-                    EraTo = 1934,
-                    FieldOfStudy = "Physics and Chemistry",
-                    Nationality = "Polish-French"
-                },
-                new DiscovererProfile
-                {
-                    Id = _discovererWatt,
-                    Title = "James Watt",
-                    Description = "Scottish inventor and mechanical engineer whose separate condenser transformed steam power and catalysed the Industrial Revolution.",
-                    EraFrom = 1736,
-                    EraTo = 1819,
-                    FieldOfStudy = "Mechanical Engineering and Thermodynamics",
-                    Nationality = "Scottish"
-                },
-                new DiscovererProfile
-                {
-                    Id = _discovererPtolemy,
-                    Title = "Claudius Ptolemy",
-                    Description = "Greco-Egyptian astronomer and mathematician whose geocentric model dominated Western and Islamic astronomy for over a millennium.",
-                    EraFrom = 100,
-                    EraTo = 170,
-                    FieldOfStudy = "Astronomy, Geography, and Mathematics",
-                    Nationality = "Greco-Egyptian"
-                }
-            };
-        }
-
-        // ==================================================================
-        //  Creator Profiles
-        // ==================================================================
-
-        /// <summary>
-        /// Seeds <see cref="CreatorProfile"/> entities representing
-        /// historical figures whose primary contribution was the
-        /// production of enduring creative or intellectual works.
-        /// </summary>
-        internal static IEnumerable<CreatorProfile> GetCreatorProfiles()
-        {
-            return new[]
-            {
-                new CreatorProfile
-                {
-                    Id = _creatorShakespeare,
-                    Title = "William Shakespeare",
-                    Description = "English playwright and poet widely regarded as the greatest writer in the English language and the world's pre-eminent dramatist.",
-                    EraFrom = 1564,
-                    EraTo = 1616,
-                    CreativeMediumId = DeterministicGuid.FromEnum(CreativeMedium.Literature),
-                    Nationality = "English"
-                },
-                new CreatorProfile
-                {
-                    Id = _creatorMichelangelo,
-                    Title = "Michelangelo Buonarroti",
-                    Description = "Italian sculptor, painter, and architect whose works in the Sistine Chapel and the statue of David epitomise Renaissance art.",
-                    EraFrom = 1475,
-                    EraTo = 1564,
-                    CreativeMediumId = DeterministicGuid.FromEnum(CreativeMedium.VisualArt),
-                    Nationality = "Italian"
-                },
-                new CreatorProfile
-                {
-                    Id = _creatorBach,
-                    Title = "Johann Sebastian Bach",
-                    Description = "German composer and musician whose mastery of counterpoint and harmonic organisation profoundly shaped Western classical music.",
-                    EraFrom = 1685,
-                    EraTo = 1750,
-                    CreativeMediumId = DeterministicGuid.FromEnum(CreativeMedium.Music),
-                    Nationality = "German"
-                },
-                new CreatorProfile
-                {
-                    Id = _creatorLeonardo,
-                    Title = "Leonardo da Vinci",
-                    Description = "Florentine polymath whose paintings, including the Mona Lisa and The Last Supper, set enduring standards for artistic achievement.",
-                    EraFrom = 1452,
-                    EraTo = 1519,
-                    CreativeMediumId = DeterministicGuid.FromEnum(CreativeMedium.VisualArt),
-                    Nationality = "Italian"
-                },
-                new CreatorProfile
-                {
-                    Id = _creatorGutenberg,
-                    Title = "Johannes Gutenberg",
-                    Description = "German blacksmith and inventor who introduced mechanical movable-type printing to Europe, revolutionising the dissemination of knowledge.",
-                    EraFrom = 1400,
-                    EraTo = 1468,
-                    CreativeMediumId = DeterministicGuid.FromEnum(CreativeMedium.Technology),
-                    Nationality = "German"
-                },
-                new CreatorProfile
-                {
-                    Id = _creatorMozart,
-                    Title = "Wolfgang Amadeus Mozart",
-                    Description = "Austrian composer and child prodigy whose prolific output in symphonies, operas, and chamber music epitomises the Classical era.",
-                    EraFrom = 1756,
-                    EraTo = 1791,
-                    CreativeMediumId = DeterministicGuid.FromEnum(CreativeMedium.Music),
-                    Nationality = "Austrian"
-                },
-                new CreatorProfile
-                {
-                    Id = _creatorNewton,
-                    Title = "Isaac Newton",
-                    Description = "English polymath whose Principia Mathematica and invention of calculus rank among the most influential intellectual creations in history.",
-                    EraFrom = 1643,
-                    EraTo = 1727,
-                    CreativeMediumId = DeterministicGuid.FromEnum(CreativeMedium.Science),
-                    Nationality = "English"
-                },
-                new CreatorProfile
-                {
-                    Id = _creatorWatt,
-                    Title = "James Watt",
-                    Description = "Scottish inventor whose improved steam engine with a separate condenser was a decisive technological creation of the Industrial Revolution.",
-                    EraFrom = 1736,
-                    EraTo = 1819,
-                    CreativeMediumId = DeterministicGuid.FromEnum(CreativeMedium.Technology),
-                    Nationality = "Scottish"
-                }
-            };
-        }
-
-        // ==================================================================
-        //  Believer Profiles
-        // ==================================================================
-
-        /// <summary>
-        /// Seeds <see cref="BelieverProfile"/> entities representing
-        /// historical figures whose primary contribution was shaping
-        /// civilisation through faith, philosophy, or ideological vision.
-        /// </summary>
-        internal static IEnumerable<BelieverProfile> GetBelieverProfiles()
-        {
-            return new[]
-            {
-                new BelieverProfile
-                {
-                    Id = _believerAquinas,
-                    Title = "Thomas Aquinas",
-                    Description = "Italian Dominican friar and theologian who synthesised Aristotelian philosophy with Christian doctrine in the Summa Theologica.",
-                    EraFrom = 1225,
-                    EraTo = 1274,
-                    TraditionName = "Christianity / Scholasticism",
-                    Nationality = "Italian"
-                },
-                new BelieverProfile
-                {
-                    Id = _believerLuther,
-                    Title = "Martin Luther",
-                    Description = "German theologian and reformer whose 95 Theses ignited the Protestant Reformation and reshaped Western Christianity.",
-                    EraFrom = 1483,
-                    EraTo = 1546,
-                    TraditionName = "Protestantism",
-                    Nationality = "German"
-                },
-                new BelieverProfile
-                {
-                    Id = _believerConfucius,
-                    Title = "Confucius",
-                    Description = "Chinese philosopher whose teachings on ethics, family loyalty, and governance became the foundation of East Asian moral and political thought.",
-                    EraFrom = -551,
-                    EraTo = -479,
-                    TraditionName = "Confucianism",
-                    Nationality = "Chinese"
-                },
-                new BelieverProfile
-                {
-                    Id = _believerBuddha,
-                    Title = "Siddhartha Gautama (Buddha)",
-                    Description = "Indian spiritual teacher whose Four Noble Truths and Eightfold Path founded Buddhism, one of the world's major wisdom traditions.",
-                    EraFrom = -563,
-                    EraTo = -483,
-                    TraditionName = "Buddhism",
-                    Nationality = "Indian"
-                },
-                new BelieverProfile
-                {
-                    Id = _believerMaimonides,
-                    Title = "Moses Maimonides",
-                    Description = "Medieval Sephardic Jewish philosopher and Torah scholar whose Guide for the Perplexed harmonised Aristotelian philosophy with Jewish theology.",
-                    EraFrom = 1138,
-                    EraTo = 1204,
-                    TraditionName = "Judaism",
-                    Nationality = "Andalusian"
-                },
-                new BelieverProfile
-                {
-                    Id = _believerAristotle,
-                    Title = "Aristotle",
-                    Description = "Greek philosopher whose ethical and metaphysical writings shaped Western philosophy, Christian scholasticism, and Islamic thought for two millennia.",
-                    EraFrom = -384,
-                    EraTo = -322,
-                    TraditionName = "Aristotelian Philosophy",
-                    Nationality = "Greek"
-                },
-                new BelieverProfile
-                {
-                    Id = _believerPlato,
-                    Title = "Plato",
-                    Description = "Athenian philosopher and founder of the Academy whose theory of Forms and political philosophy profoundly influenced Western thought.",
-                    EraFrom = -428,
-                    EraTo = -348,
-                    TraditionName = "Platonism",
-                    Nationality = "Greek"
-                }
-            };
+            return ReputationSeedData.PersonaLinks;
         }
 
         // ==================================================================
@@ -520,7 +181,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Discovery
                 {
                     Id = _discoveryNewWorld,
-                    DiscovererProfileId = _discovererColumbus,
+                    ReputationProfileId = _discovererColumbus,
                     Title = "New World",
                     Description = "First sustained European contact with the American continents following the transatlantic voyage of 1492.",
                     Year = 1492,
@@ -532,7 +193,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Discovery
                 {
                     Id = _discoveryHeliocentrism,
-                    DiscovererProfileId = _discovererCopernicus,
+                    ReputationProfileId = _discovererCopernicus,
                     Title = "Heliocentrism",
                     Description = "The model placing the Sun rather than the Earth at the centre of the universe, published in De Revolutionibus Orbium Coelestium.",
                     Year = 1543,
@@ -544,7 +205,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Discovery
                 {
                     Id = _discoveryMoonsOfJupiter,
-                    DiscovererProfileId = _discovererGalileo,
+                    ReputationProfileId = _discovererGalileo,
                     Title = "Moons of Jupiter",
                     Description = "Telescopic observation of four moons orbiting Jupiter, demonstrating that not all celestial bodies revolve around the Earth.",
                     Year = 1610,
@@ -556,7 +217,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Discovery
                 {
                     Id = _discoveryPhasesOfVenus,
-                    DiscovererProfileId = _discovererGalileo,
+                    ReputationProfileId = _discovererGalileo,
                     Title = "Phases of Venus",
                     Description = "Telescopic observation that Venus exhibits a full set of phases, consistent only with an orbit around the Sun.",
                     Year = 1610,
@@ -568,7 +229,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Discovery
                 {
                     Id = _discoveryLawsOfMotion,
-                    DiscovererProfileId = _discovererNewton,
+                    ReputationProfileId = _discovererNewton,
                     Title = "Laws of Motion and Universal Gravitation",
                     Description = "Three laws of motion and the inverse-square law of gravitational attraction, unifying terrestrial and celestial mechanics.",
                     Year = 1687,
@@ -580,7 +241,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Discovery
                 {
                     Id = _discoveryWhiteLight,
-                    DiscovererProfileId = _discovererNewton,
+                    ReputationProfileId = _discovererNewton,
                     Title = "Composition of White Light",
                     Description = "Prism experiments demonstrating that white light is composed of a spectrum of colours that can be separated and recombined.",
                     Year = 1672,
@@ -592,7 +253,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Discovery
                 {
                     Id = _discoveryNaturalSelection,
-                    DiscovererProfileId = _discovererDarwin,
+                    ReputationProfileId = _discovererDarwin,
                     Title = "Natural Selection",
                     Description = "The mechanism by which organisms with favourable traits are more likely to survive and reproduce, driving evolutionary change.",
                     Year = 1859,
@@ -604,7 +265,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Discovery
                 {
                     Id = _discoveryHumanAnatomy,
-                    DiscovererProfileId = _discovererLeonardo,
+                    ReputationProfileId = _discovererLeonardo,
                     Title = "Human Anatomy Studies",
                     Description = "Detailed dissections and anatomical drawings revealing the structure of the human body with unprecedented accuracy.",
                     Year = 1489,
@@ -616,7 +277,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Discovery
                 {
                     Id = _discoveryPrinciplesOfFlight,
-                    DiscovererProfileId = _discovererLeonardo,
+                    ReputationProfileId = _discovererLeonardo,
                     Title = "Principles of Flight",
                     Description = "Studies of bird flight and designs for flying machines based on empirical observation of aerodynamic principles.",
                     Year = 1505,
@@ -628,7 +289,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Discovery
                 {
                     Id = _discoveryFormalLogic,
-                    DiscovererProfileId = _discovererAristotle,
+                    ReputationProfileId = _discovererAristotle,
                     Title = "Formal Logic and Syllogism",
                     Description = "The system of deductive reasoning through syllogisms, establishing logic as a formal discipline.",
                     Year = -340,
@@ -640,7 +301,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Discovery
                 {
                     Id = _discoveryClassificationOfLiving,
-                    DiscovererProfileId = _discovererAristotle,
+                    ReputationProfileId = _discovererAristotle,
                     Title = "Classification of Living Things",
                     Description = "Systematic observation and categorisation of animal species, distinguishing genera and species by shared characteristics.",
                     Year = -340,
@@ -652,7 +313,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Discovery
                 {
                     Id = _discoveryMicroorganisms,
-                    DiscovererProfileId = _discovererLeeuwenhoek,
+                    ReputationProfileId = _discovererLeeuwenhoek,
                     Title = "Microorganisms",
                     Description = "First observation of single-celled organisms through hand-crafted high-powered microscope lenses.",
                     Year = 1676,
@@ -664,7 +325,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Discovery
                 {
                     Id = _discoveryRadioactivity,
-                    DiscovererProfileId = _discovererCurie,
+                    ReputationProfileId = _discovererCurie,
                     Title = "Radioactivity / Polonium and Radium",
                     Description = "Isolation of two new radioactive elements and pioneering research into the nature of radioactive decay.",
                     Year = 1898,
@@ -676,7 +337,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Discovery
                 {
                     Id = _discoverySeparateCondenser,
-                    DiscovererProfileId = _discovererWatt,
+                    ReputationProfileId = _discovererWatt,
                     Title = "Separate Condenser Principle",
                     Description = "The insight that condensing steam in a separate vessel dramatically improves the efficiency of the steam engine.",
                     Year = 1765,
@@ -703,7 +364,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Creation
                 {
                     Id = _creationHamlet,
-                    CreatorProfileId = _creatorShakespeare,
+                    ReputationProfileId = _creatorShakespeare,
                     Title = "Hamlet",
                     Description = "Tragedy exploring the moral complexities of revenge, madness, and mortality through the Prince of Denmark.",
                     Year = 1601,
@@ -714,7 +375,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Creation
                 {
                     Id = _creationTempest,
-                    CreatorProfileId = _creatorShakespeare,
+                    ReputationProfileId = _creatorShakespeare,
                     Title = "The Tempest",
                     Description = "Romance exploring themes of power, magic, forgiveness, and colonial encounter on an enchanted island.",
                     Year = 1611,
@@ -725,7 +386,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Creation
                 {
                     Id = _creationSistineChapel,
-                    CreatorProfileId = _creatorMichelangelo,
+                    ReputationProfileId = _creatorMichelangelo,
                     Title = "Sistine Chapel Ceiling",
                     Description = "Monumental fresco cycle depicting scenes from Genesis, painted on the vault of the Sistine Chapel in Vatican City.",
                     Year = 1512,
@@ -736,7 +397,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Creation
                 {
                     Id = _creationDavid,
-                    CreatorProfileId = _creatorMichelangelo,
+                    ReputationProfileId = _creatorMichelangelo,
                     Title = "David",
                     Description = "Monumental marble sculpture of the biblical hero David, embodying the Renaissance ideal of human beauty and civic virtue.",
                     Year = 1504,
@@ -747,7 +408,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Creation
                 {
                     Id = _creationWellTemperedClavier,
-                    CreatorProfileId = _creatorBach,
+                    ReputationProfileId = _creatorBach,
                     Title = "Well-Tempered Clavier",
                     Description = "Collection of preludes and fugues in all 24 major and minor keys, demonstrating the viability of well temperament.",
                     Year = 1722,
@@ -758,7 +419,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Creation
                 {
                     Id = _creationMassInBMinor,
-                    CreatorProfileId = _creatorBach,
+                    ReputationProfileId = _creatorBach,
                     Title = "Mass in B Minor",
                     Description = "Monumental choral setting of the Latin Mass regarded as one of the greatest compositions in the history of music.",
                     Year = 1749,
@@ -769,7 +430,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Creation
                 {
                     Id = _creationMonaLisa,
-                    CreatorProfileId = _creatorLeonardo,
+                    ReputationProfileId = _creatorLeonardo,
                     Title = "Mona Lisa",
                     Description = "Half-length portrait renowned for its sfumato technique, enigmatic expression, and atmospheric landscape.",
                     Year = 1503,
@@ -780,7 +441,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Creation
                 {
                     Id = _creationLastSupper,
-                    CreatorProfileId = _creatorLeonardo,
+                    ReputationProfileId = _creatorLeonardo,
                     Title = "The Last Supper",
                     Description = "Mural depicting the moment Christ announces one of his disciples will betray him, painted in the refectory of Santa Maria delle Grazie.",
                     Year = 1498,
@@ -791,7 +452,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Creation
                 {
                     Id = _creationPrintingPress,
-                    CreatorProfileId = _creatorGutenberg,
+                    ReputationProfileId = _creatorGutenberg,
                     Title = "Printing Press",
                     Description = "Mechanical movable-type printing system that enabled the mass production of books and printed material.",
                     Year = 1440,
@@ -802,7 +463,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Creation
                 {
                     Id = _creationGutenbergBible,
-                    CreatorProfileId = _creatorGutenberg,
+                    ReputationProfileId = _creatorGutenberg,
                     Title = "Gutenberg Bible",
                     Description = "The first major book printed using movable type in the West, a Latin Vulgate Bible of extraordinary craftsmanship.",
                     Year = 1455,
@@ -813,7 +474,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Creation
                 {
                     Id = _creationMarriageOfFigaro,
-                    CreatorProfileId = _creatorMozart,
+                    ReputationProfileId = _creatorMozart,
                     Title = "The Marriage of Figaro",
                     Description = "Comic opera in four acts based on Beaumarchais's play, blending wit, emotional depth, and social commentary.",
                     Year = 1786,
@@ -824,7 +485,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Creation
                 {
                     Id = _creationRequiem,
-                    CreatorProfileId = _creatorMozart,
+                    ReputationProfileId = _creatorMozart,
                     Title = "Requiem",
                     Description = "Unfinished Requiem Mass in D minor composed in the final weeks of Mozart's life, completed posthumously.",
                     Year = 1791,
@@ -835,7 +496,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Creation
                 {
                     Id = _creationPrincipia,
-                    CreatorProfileId = _creatorNewton,
+                    ReputationProfileId = _creatorNewton,
                     Title = "Principia Mathematica",
                     Description = "Philosophiæ Naturalis Principia Mathematica, laying out the laws of motion and universal gravitation in mathematical form.",
                     Year = 1687,
@@ -846,7 +507,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Creation
                 {
                     Id = _creationFluxions,
-                    CreatorProfileId = _creatorNewton,
+                    ReputationProfileId = _creatorNewton,
                     Title = "Method of Fluxions (Calculus)",
                     Description = "Development of the mathematical method of fluxions, Newton's formulation of infinitesimal calculus.",
                     Year = 1671,
@@ -857,7 +518,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Creation
                 {
                     Id = _creationSteamEngine,
-                    CreatorProfileId = _creatorWatt,
+                    ReputationProfileId = _creatorWatt,
                     Title = "Steam Engine (Improved)",
                     Description = "Watt's improved steam engine with a separate condenser, dramatically increasing thermal efficiency.",
                     Year = 1776,
@@ -883,7 +544,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Contribution
                 {
                     Id = _contributionSummaTheologica,
-                    BelieverProfileId = _believerAquinas,
+                    ReputationProfileId = _believerAquinas,
                     Title = "Summa Theologica",
                     Description = "Comprehensive theological treatise synthesising Aristotelian philosophy with Christian doctrine across five volumes.",
                     Year = 1274,
@@ -893,7 +554,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Contribution
                 {
                     Id = _contribution95Theses,
-                    BelieverProfileId = _believerLuther,
+                    ReputationProfileId = _believerLuther,
                     Title = "95 Theses",
                     Description = "List of propositions challenging the sale of indulgences and papal authority, posted at Wittenberg in 1517.",
                     Year = 1517,
@@ -903,7 +564,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Contribution
                 {
                     Id = _contributionGermanBible,
-                    BelieverProfileId = _believerLuther,
+                    ReputationProfileId = _believerLuther,
                     Title = "German Translation of Bible",
                     Description = "Luther's translation of the Bible into vernacular German, making scripture accessible to ordinary readers.",
                     Year = 1534,
@@ -913,7 +574,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Contribution
                 {
                     Id = _contributionAnalects,
-                    BelieverProfileId = _believerConfucius,
+                    ReputationProfileId = _believerConfucius,
                     Title = "Analects",
                     Description = "Collection of sayings and ideas attributed to Confucius, covering ethics, governance, and personal cultivation.",
                     Year = -500,
@@ -923,7 +584,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Contribution
                 {
                     Id = _contributionFourNobleTruths,
-                    BelieverProfileId = _believerBuddha,
+                    ReputationProfileId = _believerBuddha,
                     Title = "Four Noble Truths",
                     Description = "The core teaching of Buddhism: the truth of suffering, its origin, its cessation, and the path leading to cessation.",
                     Year = -500,
@@ -933,7 +594,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Contribution
                 {
                     Id = _contributionGuidePerplexed,
-                    BelieverProfileId = _believerMaimonides,
+                    ReputationProfileId = _believerMaimonides,
                     Title = "Guide for the Perplexed",
                     Description = "Philosophical work harmonising Aristotelian rationalism with Jewish theology for intellectually troubled believers.",
                     Year = 1190,
@@ -943,7 +604,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Contribution
                 {
                     Id = _contributionNicomacheanEthics,
-                    BelieverProfileId = _believerAristotle,
+                    ReputationProfileId = _believerAristotle,
                     Title = "Nicomachean Ethics",
                     Description = "Treatise on the nature of the good life, virtue, and human flourishing through rational activity of the soul.",
                     Year = -340,
@@ -953,7 +614,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Contribution
                 {
                     Id = _contributionMetaphysics,
-                    BelieverProfileId = _believerAristotle,
+                    ReputationProfileId = _believerAristotle,
                     Title = "Metaphysics",
                     Description = "Investigation into the nature of being, substance, causation, and the first principles of reality.",
                     Year = -340,
@@ -963,7 +624,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 new Contribution
                 {
                     Id = _contributionRepublic,
-                    BelieverProfileId = _believerPlato,
+                    ReputationProfileId = _believerPlato,
                     Title = "The Republic",
                     Description = "Dialogue exploring justice, the ideal state, and the philosopher-king, centred on the Allegory of the Cave.",
                     Year = -375,
@@ -1003,9 +664,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 {
                     Id = _influenceAristotleToPtolemy,
                     InfluencerProfileId = _discovererAristotle,
-                    InfluencerProfileTypeId = DeterministicGuid.FromEnum(ProfileType.Discoverer),
                     InfluencedProfileId = _discovererPtolemy,
-                    InfluencedProfileTypeId = DeterministicGuid.FromEnum(ProfileType.Discoverer),
                     Description = "Aristotle's cosmological and logical framework provided the philosophical scaffolding for Ptolemy's geocentric astronomical model.",
                     InfluenceTypeId = DeterministicGuid.FromEnum(InfluenceType.Intellectual),
                     InfluenceStrengthId = DeterministicGuid.FromEnum(InfluenceStrength.Major)
@@ -1016,9 +675,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 {
                     Id = _influenceAristotleToAquinas,
                     InfluencerProfileId = _believerAristotle,
-                    InfluencerProfileTypeId = DeterministicGuid.FromEnum(ProfileType.Believer),
                     InfluencedProfileId = _believerAquinas,
-                    InfluencedProfileTypeId = DeterministicGuid.FromEnum(ProfileType.Believer),
                     Description = "Aristotle's metaphysics and ethics were the intellectual bedrock on which Aquinas constructed the Summa Theologica.",
                     InfluenceTypeId = DeterministicGuid.FromEnum(InfluenceType.Intellectual),
                     InfluenceStrengthId = DeterministicGuid.FromEnum(InfluenceStrength.Transformative)
@@ -1029,9 +686,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 {
                     Id = _influencePlatoToAristotle,
                     InfluencerProfileId = _believerPlato,
-                    InfluencerProfileTypeId = DeterministicGuid.FromEnum(ProfileType.Believer),
                     InfluencedProfileId = _believerAristotle,
-                    InfluencedProfileTypeId = DeterministicGuid.FromEnum(ProfileType.Believer),
                     Description = "Plato's Academy shaped Aristotle's formative intellectual development; Aristotle's philosophy arose partly in critical dialogue with Plato's theory of Forms.",
                     InfluenceTypeId = DeterministicGuid.FromEnum(InfluenceType.Direct),
                     InfluenceStrengthId = DeterministicGuid.FromEnum(InfluenceStrength.Transformative)
@@ -1042,9 +697,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 {
                     Id = _influenceCopernicusToGalileo,
                     InfluencerProfileId = _discovererCopernicus,
-                    InfluencerProfileTypeId = DeterministicGuid.FromEnum(ProfileType.Discoverer),
                     InfluencedProfileId = _discovererGalileo,
-                    InfluencedProfileTypeId = DeterministicGuid.FromEnum(ProfileType.Discoverer),
                     Description = "Copernicus's heliocentric model motivated Galileo's telescopic observations that provided the first empirical confirmation.",
                     InfluenceTypeId = DeterministicGuid.FromEnum(InfluenceType.Direct),
                     InfluenceStrengthId = DeterministicGuid.FromEnum(InfluenceStrength.Transformative)
@@ -1055,9 +708,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 {
                     Id = _influenceGalileoToNewton,
                     InfluencerProfileId = _discovererGalileo,
-                    InfluencerProfileTypeId = DeterministicGuid.FromEnum(ProfileType.Discoverer),
                     InfluencedProfileId = _discovererNewton,
-                    InfluencedProfileTypeId = DeterministicGuid.FromEnum(ProfileType.Discoverer),
                     Description = "Galileo's kinematics and experimental methodology laid the groundwork on which Newton built his three laws of motion.",
                     InfluenceTypeId = DeterministicGuid.FromEnum(InfluenceType.Direct),
                     InfluenceStrengthId = DeterministicGuid.FromEnum(InfluenceStrength.Major)
@@ -1068,9 +719,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 {
                     Id = _influenceNewtonToDarwin,
                     InfluencerProfileId = _discovererNewton,
-                    InfluencerProfileTypeId = DeterministicGuid.FromEnum(ProfileType.Discoverer),
                     InfluencedProfileId = _discovererDarwin,
-                    InfluencedProfileTypeId = DeterministicGuid.FromEnum(ProfileType.Discoverer),
                     Description = "Newton's example of explaining natural phenomena through universal laws inspired Darwin's ambition to find a comparable law for biology.",
                     InfluenceTypeId = DeterministicGuid.FromEnum(InfluenceType.Indirect),
                     InfluenceStrengthId = DeterministicGuid.FromEnum(InfluenceStrength.Moderate)
@@ -1085,9 +734,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 {
                     Id = _influenceGutenbergToLuther,
                     InfluencerProfileId = _creatorGutenberg,
-                    InfluencerProfileTypeId = DeterministicGuid.FromEnum(ProfileType.Creator),
                     InfluencedProfileId = _believerLuther,
-                    InfluencedProfileTypeId = DeterministicGuid.FromEnum(ProfileType.Believer),
                     Description = "Gutenberg's printing press enabled the rapid mass reproduction of Luther's 95 Theses, amplifying the Reformation across Europe.",
                     InfluenceTypeId = DeterministicGuid.FromEnum(InfluenceType.Indirect),
                     InfluenceStrengthId = DeterministicGuid.FromEnum(InfluenceStrength.Transformative)
@@ -1098,9 +745,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 {
                     Id = _influenceGutenbergToShakespeare,
                     InfluencerProfileId = _creatorGutenberg,
-                    InfluencerProfileTypeId = DeterministicGuid.FromEnum(ProfileType.Creator),
                     InfluencedProfileId = _creatorShakespeare,
-                    InfluencedProfileTypeId = DeterministicGuid.FromEnum(ProfileType.Creator),
                     Description = "The print revolution expanded literacy and created the reading public that sustained Elizabethan theatre and Shakespeare's audience.",
                     InfluenceTypeId = DeterministicGuid.FromEnum(InfluenceType.Indirect),
                     InfluenceStrengthId = DeterministicGuid.FromEnum(InfluenceStrength.Major)
@@ -1111,9 +756,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 {
                     Id = _influenceGutenbergToCopernicus,
                     InfluencerProfileId = _creatorGutenberg,
-                    InfluencerProfileTypeId = DeterministicGuid.FromEnum(ProfileType.Creator),
                     InfluencedProfileId = _discovererCopernicus,
-                    InfluencedProfileTypeId = DeterministicGuid.FromEnum(ProfileType.Discoverer),
                     Description = "Gutenberg's press enabled the wide dissemination of De Revolutionibus, ensuring Copernicus's heliocentric theory reached scholars across Europe.",
                     InfluenceTypeId = DeterministicGuid.FromEnum(InfluenceType.Indirect),
                     InfluenceStrengthId = DeterministicGuid.FromEnum(InfluenceStrength.Major)
@@ -1128,9 +771,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 {
                     Id = _influenceLeonardoToGalileo,
                     InfluencerProfileId = _discovererLeonardo,
-                    InfluencerProfileTypeId = DeterministicGuid.FromEnum(ProfileType.Discoverer),
                     InfluencedProfileId = _discovererGalileo,
-                    InfluencedProfileTypeId = DeterministicGuid.FromEnum(ProfileType.Discoverer),
                     Description = "Leonardo's insistence on empirical observation and systematic experimentation foreshadowed and influenced Galileo's scientific method.",
                     InfluenceTypeId = DeterministicGuid.FromEnum(InfluenceType.Direct),
                     InfluenceStrengthId = DeterministicGuid.FromEnum(InfluenceStrength.Major)
@@ -1141,9 +782,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 {
                     Id = _influenceLeonardoToMichelangelo,
                     InfluencerProfileId = _creatorLeonardo,
-                    InfluencerProfileTypeId = DeterministicGuid.FromEnum(ProfileType.Creator),
                     InfluencedProfileId = _creatorMichelangelo,
-                    InfluencedProfileTypeId = DeterministicGuid.FromEnum(ProfileType.Creator),
                     Description = "Leonardo's anatomical studies and mastery of human proportion influenced Michelangelo's sculptural and painted depiction of the human form.",
                     InfluenceTypeId = DeterministicGuid.FromEnum(InfluenceType.Indirect),
                     InfluenceStrengthId = DeterministicGuid.FromEnum(InfluenceStrength.Moderate)
@@ -1158,9 +797,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 {
                     Id = _influenceBachToMozart,
                     InfluencerProfileId = _creatorBach,
-                    InfluencerProfileTypeId = DeterministicGuid.FromEnum(ProfileType.Creator),
                     InfluencedProfileId = _creatorMozart,
-                    InfluencedProfileTypeId = DeterministicGuid.FromEnum(ProfileType.Creator),
                     Description = "Bach's contrapuntal mastery deeply influenced Mozart's later works, particularly his integration of fugal techniques into the Classical style.",
                     InfluenceTypeId = DeterministicGuid.FromEnum(InfluenceType.Direct),
                     InfluenceStrengthId = DeterministicGuid.FromEnum(InfluenceStrength.Major)
@@ -1175,9 +812,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 {
                     Id = _influenceWattToDarwin,
                     InfluencerProfileId = _discovererWatt,
-                    InfluencerProfileTypeId = DeterministicGuid.FromEnum(ProfileType.Discoverer),
                     InfluencedProfileId = _discovererDarwin,
-                    InfluencedProfileTypeId = DeterministicGuid.FromEnum(ProfileType.Discoverer),
                     Description = "Watt's steam engine powered the global shipping networks that enabled Darwin's Voyage of the Beagle and his collection of worldwide specimens.",
                     InfluenceTypeId = DeterministicGuid.FromEnum(InfluenceType.Indirect),
                     InfluenceStrengthId = DeterministicGuid.FromEnum(InfluenceStrength.Major)
@@ -1188,9 +823,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 {
                     Id = _influenceLeeuwenhoekToCurie,
                     InfluencerProfileId = _discovererLeeuwenhoek,
-                    InfluencerProfileTypeId = DeterministicGuid.FromEnum(ProfileType.Discoverer),
                     InfluencedProfileId = _discovererCurie,
-                    InfluencedProfileTypeId = DeterministicGuid.FromEnum(ProfileType.Discoverer),
                     Description = "Leeuwenhoek's pioneering use of precision instruments to reveal invisible phenomena established the tradition of instrument-driven discovery that Curie continued.",
                     InfluenceTypeId = DeterministicGuid.FromEnum(InfluenceType.Indirect),
                     InfluenceStrengthId = DeterministicGuid.FromEnum(InfluenceStrength.Moderate)
@@ -1205,9 +838,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 {
                     Id = _influenceConfuciusToBuddha,
                     InfluencerProfileId = _believerConfucius,
-                    InfluencerProfileTypeId = DeterministicGuid.FromEnum(ProfileType.Believer),
                     InfluencedProfileId = _believerBuddha,
-                    InfluencedProfileTypeId = DeterministicGuid.FromEnum(ProfileType.Believer),
                     Description = "Confucius and Buddha developed parallel Eastern wisdom traditions; their shared cultural milieu fostered complementary ethical frameworks.",
                     InfluenceTypeId = DeterministicGuid.FromEnum(InfluenceType.Indirect),
                     InfluenceStrengthId = DeterministicGuid.FromEnum(InfluenceStrength.Minor)
@@ -1218,9 +849,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 {
                     Id = _influenceAristotleToMaimonides,
                     InfluencerProfileId = _believerAristotle,
-                    InfluencerProfileTypeId = DeterministicGuid.FromEnum(ProfileType.Believer),
                     InfluencedProfileId = _believerMaimonides,
-                    InfluencedProfileTypeId = DeterministicGuid.FromEnum(ProfileType.Believer),
                     Description = "Aristotle's rational philosophy was the primary intellectual source for Maimonides's Guide for the Perplexed.",
                     InfluenceTypeId = DeterministicGuid.FromEnum(InfluenceType.Intellectual),
                     InfluenceStrengthId = DeterministicGuid.FromEnum(InfluenceStrength.Major)
@@ -1231,9 +860,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 {
                     Id = _influenceMaimonidesToAquinas,
                     InfluencerProfileId = _believerMaimonides,
-                    InfluencerProfileTypeId = DeterministicGuid.FromEnum(ProfileType.Believer),
                     InfluencedProfileId = _believerAquinas,
-                    InfluencedProfileTypeId = DeterministicGuid.FromEnum(ProfileType.Believer),
                     Description = "Maimonides's synthesis of Aristotelian philosophy with monotheistic theology directly informed Aquinas's own scholastic project.",
                     InfluenceTypeId = DeterministicGuid.FromEnum(InfluenceType.Intellectual),
                     InfluenceStrengthId = DeterministicGuid.FromEnum(InfluenceStrength.Major)

@@ -14,7 +14,7 @@ namespace App.Modules.Demos.Application.Domains.Reputations.Maps
     /// <remarks>
     /// Objective: one row says what a page needs to name a tag: the title is the collection wording (never empty), the
     /// description is the place in the tree ("Seekers &gt; Believers"), and the stored path travels in <c>Data</c> so a
-    /// client can tell a branch from a leaf without a second request. Invariant: nothing here is private, because the
+    /// client can tell a branch from a leaf without a second request. The tag's own description travels as <c>Data["description"]</c>, which a page uses to word its header when it is addressed by this tag's key. Invariant: nothing here is private, because the
     /// tree is shared vocabulary; whether a profile uses a tag privately is a property of the join.
     /// </remarks>
     [SummaryMap(entityKey: DemosRecordTypeKeyConstants.ReputationTag, mapKey: RecordSummaryConstants.DefaultSummaryMapKey)]
@@ -33,6 +33,7 @@ namespace App.Modules.Demos.Application.Domains.Reputations.Maps
                 {
                     { DemosRecordSummaryConstants.TagPathDataKey, source.Path },
                     { DemosRecordSummaryConstants.IsPrivateByDefaultDataKey, source.IsPrivateByDefault },
+                    { DemosRecordSummaryConstants.DescriptionDataKey, source.Description },
                 },
                 Tags = new List<UniversalTagDto>(),
             };

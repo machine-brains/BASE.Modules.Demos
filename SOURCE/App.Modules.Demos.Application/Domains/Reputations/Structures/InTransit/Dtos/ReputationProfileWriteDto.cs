@@ -1,3 +1,4 @@
+using App.Modules.Sys.Substrate.Domains.Records.Models;
 using App.Modules.Sys.Shared.Domains.Persistence.Models;
 
 namespace App.Modules.Demos.Application.Domains.Reputations.Structures.InTransit.Dtos
@@ -9,12 +10,16 @@ namespace App.Modules.Demos.Application.Domains.Reputations.Structures.InTransit
     /// </para>
     /// <para>
     /// Invariant: <see cref="TagIds"/> is the whole set the profile should carry. <c>null</c> leaves the tags as they are
-    /// (an update that only changes the story); an empty list removes them all. Whether a tag is published is not set
-    /// here: a new assignment starts private, and the person publishes it through the join resource.
+    /// (an update that only changes the story); an empty list removes them all. <see cref="PublishedTagIds"/> says which of those
+    /// tags the person shows to everyone: <c>null</c> leaves every assignment as it is (a new one starts private), a list sets each
+    /// carried tag shown or private to match it.
     /// </para>
     /// </remarks>
-    public class ReputationProfileWriteDto : IHasGuidId
+    public class ReputationProfileWriteDto : IHasGuidId, IAggregateRootDto
     {
+        /// <summary>The classification level; when adding, none means the default of the record type.</summary>
+        public Guid? ClassificationLevelFK { get; set; }
+
         /// <summary>Gets or sets the unique identifier; empty on create unless the caller supplies one.</summary>
         public Guid Id { get; set; }
 
@@ -35,5 +40,8 @@ namespace App.Modules.Demos.Application.Domains.Reputations.Structures.InTransit
 
         /// <summary>Gets or sets the ids of the tags the profile should carry; <c>null</c> leaves them unchanged.</summary>
         public IReadOnlyList<Guid>? TagIds { get; set; }
+
+        /// <summary>Gets or sets the ids of the carried tags shown to everyone; <c>null</c> leaves every assignment as it is.</summary>
+        public IReadOnlyList<Guid>? PublishedTagIds { get; set; }
     }
 }

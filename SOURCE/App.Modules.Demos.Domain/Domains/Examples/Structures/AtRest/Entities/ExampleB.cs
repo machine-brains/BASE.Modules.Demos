@@ -1,3 +1,4 @@
+using App.Modules.Sys.Shared.Domains.AccessControl.Constants;
 using App.Modules.Sys.Shared.Domains.Persistence.Models.Implementations.Base;
 using App.Modules.Sys.Shared.Domains.Persistence.Models;
 using App.Modules.Sys.Substrate.Domains.Models;
@@ -7,7 +8,8 @@ namespace App.Modules.Demos.Domain.Domains.Examples.Structures.AtRest.Entities
     /// <summary>Ordered child example belonging to an ExampleA parent.</summary>
     /// <remarks>ExampleAId remains an explicit identity-only cross-aggregate reference for the REST hierarchy.</remarks>
 #pragma warning disable BASE0001
-    public class ExampleB : DefaultEntityBase, IHasName, IHasDescriptionNullable, IHasWorkspaceFK, IHasFromToUtcNullable
+    [ClassifiedByDefault(ClassificationLevelKeys.Confidential, "A business record; its creator and the cleared read it.")]
+    public class ExampleB : DefaultAggregateRootBase, IHasName, IHasDescriptionNullable, IHasWorkspaceFK, IHasFromToUtcNullable
     {
         /// <summary>Gets or sets the legacy compatibility workspace scope for this pilot row.</summary>
         /// <remarks>The child scope is enforced independently of <see cref="ExampleAId"/> by the governed repository filter.</remarks>

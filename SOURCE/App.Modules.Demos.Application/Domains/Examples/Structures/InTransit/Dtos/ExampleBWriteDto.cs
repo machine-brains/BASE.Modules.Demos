@@ -1,3 +1,4 @@
+using App.Modules.Sys.Substrate.Domains.Records.Models;
 using App.Modules.Sys.Shared.Domains.Persistence.Models;
 using App.Modules.Sys.Substrate.Domains.Models;
 
@@ -5,8 +6,11 @@ namespace App.Modules.Demos.Application.Domains.Examples.Structures.InTransit.Dt
 {
     /// <summary>Writable ExampleB contract for create and update operations.</summary>
     /// <remarks>ExampleAId is an identity-only parent reference; no parent navigation DTO crosses this boundary.</remarks>
-    public class ExampleBWriteDto : IHasGuidId, IHasName, IHasDescriptionNullable
+    public class ExampleBWriteDto : IHasGuidId, IHasName, IHasDescriptionNullable, IAggregateRootDto
     {
+        /// <summary>The classification level; when adding, none means the default of the record type.</summary>
+        public Guid? ClassificationLevelFK { get; set; }
+
         /// <inheritdoc/>
         public Guid Id { get; set; }
 

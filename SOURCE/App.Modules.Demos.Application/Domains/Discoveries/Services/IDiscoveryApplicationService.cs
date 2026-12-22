@@ -9,6 +9,6 @@ namespace App.Modules.Demos.Application.Domains.Discoverers.Services
     public interface IDiscoveryApplicationService : ICrudStateAppService<DiscoveryReadDto, DiscoveryReadDto, DiscoveryReadDto>
     {
         /// <summary>Returns discoveries for the given discoverer profile.</summary>
-        IQueryable<DiscoveryReadDto> QueryByProfile(Guid discovererProfileId);
+        IQueryable<DiscoveryReadDto> QueryByProfile(Guid reputationProfileId);
     }
 }

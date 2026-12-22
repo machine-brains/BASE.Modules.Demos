@@ -1,15 +1,18 @@
+using App.Modules.Sys.Shared.Domains.AccessControl.Constants;
+using App.Modules.Sys.Shared.Domains.Persistence.Models;
 using App.Modules.Sys.Shared.Domains.Persistence.Models.Implementations.Base;
 using App.Modules.Sys.Substrate.Domains.Models;
 
 namespace App.Modules.Demos.Domain.Domains.Creations.Structures.AtRest.Models
 {
     /// <summary>
-    /// A specific creative work produced by a CreatorProfile.
+    /// A specific creative work produced by a Reputation Profile.
     /// </summary>
-    public class Creation : DefaultEntityBase, IHasTitle, IHasDescriptionNullable
+    [ClassifiedByDefault(ClassificationLevelKeys.Confidential, "A business record; its creator and the cleared read it.")]
+    public class Creation : DefaultAggregateRootBase, IHasTitle, IHasDescriptionNullable
     {
-        /// <summary>Boundary FK to the CreatorProfile that produced this work.</summary>
-        public Guid CreatorProfileId { get; set; }
+        /// <summary>Boundary id of the Reputation Profile (the same module) that produced this work.</summary>
+        public Guid ReputationProfileId { get; set; }
 
         /// <inheritdoc/>
         public string Title { get; set; } = string.Empty;

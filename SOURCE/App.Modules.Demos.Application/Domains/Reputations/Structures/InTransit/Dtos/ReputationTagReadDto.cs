@@ -1,3 +1,4 @@
+using App.Modules.Sys.Substrate.Domains.Records.Models;
 using App.Modules.Sys.Shared.Domains.Persistence.Models;
 
 namespace App.Modules.Demos.Application.Domains.Reputations.Structures.InTransit.Dtos
@@ -8,8 +9,11 @@ namespace App.Modules.Demos.Application.Domains.Reputations.Structures.InTransit
     /// built from it always has words. <see cref="Path"/> is the stored key path used for branch filtering;
     /// <see cref="DisplayPath"/> is the same place written in titles for people.
     /// </remarks>
-    public class ReputationTagReadDto : IHasGuidId
+    public class ReputationTagReadDto : IHasGuidId, IAggregateRootDto
     {
+        /// <summary>The classification level; when adding, none means the default of the record type.</summary>
+        public Guid? ClassificationLevelFK { get; set; }
+
         /// <summary>Gets or sets the unique identifier.</summary>
         public Guid Id { get; set; }
 

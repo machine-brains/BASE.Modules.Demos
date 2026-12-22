@@ -1,15 +1,18 @@
+using App.Modules.Sys.Shared.Domains.AccessControl.Constants;
+using App.Modules.Sys.Shared.Domains.Persistence.Models;
 using App.Modules.Sys.Shared.Domains.Persistence.Models.Implementations.Base;
 using App.Modules.Sys.Substrate.Domains.Models;
 
 namespace App.Modules.Demos.Domain.Domains.Discoveries.Structures.AtRest.Entities
 {
     /// <summary>
-    /// A specific discovery made by a DiscovererProfile.
+    /// A specific discovery made by a Reputation Profile.
     /// </summary>
-    public class Discovery : DefaultEntityBase, IHasTitle, IHasDescriptionNullable
+    [ClassifiedByDefault(ClassificationLevelKeys.Confidential, "A business record; its creator and the cleared read it.")]
+    public class Discovery : DefaultAggregateRootBase, IHasTitle, IHasDescriptionNullable
     {
-        /// <summary>Boundary FK to the DiscovererProfile that made this discovery.</summary>
-        public Guid DiscovererProfileId { get; set; }
+        /// <summary>Boundary id of the Reputation Profile (the same module) that made this discovery.</summary>
+        public Guid ReputationProfileId { get; set; }
         /// <inheritdoc/>
         public string Title { get; set; } = string.Empty;
         /// <inheritdoc/>

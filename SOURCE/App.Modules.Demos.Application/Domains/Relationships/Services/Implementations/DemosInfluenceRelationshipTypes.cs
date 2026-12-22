@@ -21,7 +21,7 @@ namespace App.Modules.Demos.Application.Domains.Relationships.Services.Implement
 	public static class DemosInfluenceRelationshipTypes
 	{
 		/// <summary>The three profile kinds an influence may join.</summary>
-		public static IReadOnlyList<string> ProfileKinds { get; } = [DemosRecordTypeKeyConstants.DiscovererProfile, DemosRecordTypeKeyConstants.CreatorProfile, DemosRecordTypeKeyConstants.BelieverProfile];
+		public static IReadOnlyList<string> ProfileKinds { get; } = [DemosRecordTypeKeyConstants.ReputationProfile];
 
 		/// <summary>Gets the declared types, each with the influence type it stores.</summary>
 		public static IReadOnlyList<(GraphRelationshipTypeDeclaration Declaration, InfluenceType InfluenceType)> Entries { get; } =

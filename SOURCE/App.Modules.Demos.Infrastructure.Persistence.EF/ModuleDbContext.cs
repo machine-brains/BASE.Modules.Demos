@@ -1,13 +1,11 @@
+using App.Modules.Sys.Infrastructure.Domains.Persistence.Relational.EF.Services;
 using App.Modules.Demos.Domain.Domains.Contributions.Structures.AtRest.Entities;
 using App.Modules.Demos.Domain.Domains.Creations.Structures.AtRest.Models;
-using App.Modules.Demos.Domain.Domains.Discoverers.Structures.AtRest;
 using App.Modules.Demos.Domain.Domains.Discoveries.Structures.AtRest.Entities;
 using App.Modules.Demos.Domain.Domains.Influences.Structures.Entities;
 using App.Modules.Demos.Domain.Domains.Relationships.Structures.Entities;
 using App.Modules.Demos.Domain.Domains.Reputations.Structures.AtRest.Entities.Implementations;
 using App.Modules.Demos.Domain.Domains.Examples.Structures.AtRest.Entities;
-using App.Modules.Demos.Domain.Domains.Structures.ReferenceData;
-using App.Modules.Demos.Domain.Domains.Beliefs.Models;
 using App.Modules.Sys.Infrastructure.Domains.Persistence.Relational.EF.DbContexts.Implementations.Base;
 using Microsoft.EntityFrameworkCore;
 
@@ -26,27 +24,13 @@ namespace App.Modules.Demos.Infrastructure.Persistence.EF
         /// Initializes a new instance of the <see cref="ModuleDbContext"/> class.
         /// </summary>
         /// <param name="options">
+        /// <param name="dbContextPreCommitService">The save step (audit fields, creator, classification level). Absent at design time.</param>
         /// The <see cref="DbContextOptions{TContext}"/> for this context.
         /// </param>
-        public ModuleDbContext(DbContextOptions<ModuleDbContext> options)
-            : base(options)
+        public ModuleDbContext(DbContextOptions<ModuleDbContext> options, IDbContextPreCommitService? dbContextPreCommitService = null)
+            : base(options, dbContextPreCommitService: dbContextPreCommitService)
         {
         }
-
-        /// <summary>
-        /// Gets or sets the set of <see cref="DiscovererProfile"/> entities.
-        /// </summary>
-        public DbSet<DiscovererProfile> DiscovererProfiles { get; set; } = null!;
-
-        /// <summary>
-        /// Gets or sets the set of <see cref="CreatorProfile"/> entities.
-        /// </summary>
-        public DbSet<CreatorProfile> CreatorProfiles { get; set; } = null!;
-
-        /// <summary>
-        /// Gets or sets the set of <see cref="BelieverProfile"/> entities.
-        /// </summary>
-        public DbSet<BelieverProfile> BelieverProfiles { get; set; } = null!;
 
         /// <summary>
         /// Gets or sets the set of <see cref="Discovery"/> entities.
@@ -69,11 +53,6 @@ namespace App.Modules.Demos.Infrastructure.Persistence.EF
         public DbSet<Influence> Influences { get; set; } = null!;
 
         /// <summary>
-        /// Gets or sets the set of <see cref="ProfileTypeReferenceData"/> reference data.
-        /// </summary>
-        public DbSet<ProfileTypeReferenceData> ProfileTypes { get; set; } = null!;
-
-        /// <summary>
         /// Gets or sets the set of <see cref="InfluenceTypeReferenceData"/> reference data.
         /// </summary>
         public DbSet<InfluenceTypeReferenceData> InfluenceTypes { get; set; } = null!;
@@ -87,6 +66,9 @@ namespace App.Modules.Demos.Infrastructure.Persistence.EF
         /// Gets or sets the set of <see cref="CreativeMediumReferenceData"/> reference data.
         /// </summary>
         public DbSet<CreativeMediumReferenceData> CreativeMedia { get; set; } = null!;
+
+        /// <summary>Gets or sets the example register of pupils.</summary>
+        public DbSet<App.Modules.Demos.Domain.Domains.Registers.Models.RegisteredPupil> RegisteredPupils { get; set; } = null!;
 
         /// <summary>Gets or sets the Demos ExampleA parent records.</summary>
         public DbSet<ExampleA> ExampleAs { get; set; } = null!;

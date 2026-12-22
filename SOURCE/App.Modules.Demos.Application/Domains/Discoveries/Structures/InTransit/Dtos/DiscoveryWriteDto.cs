@@ -5,8 +5,8 @@ namespace App.Modules.Demos.Application.Domains.Discoveries.Structures.InTransit
     /// </summary>
     public class DiscoveryWriteDto
     {
-        /// <summary>FK to the associated DiscovererProfile.</summary>
-        public Guid DiscovererProfileId { get; set; }
+        /// <summary>Id of the Reputation Profile that this belongs to.</summary>
+        public Guid ReputationProfileId { get; set; }
 
         /// <summary>Display title.</summary>
         public string Title { get; set; } = string.Empty;

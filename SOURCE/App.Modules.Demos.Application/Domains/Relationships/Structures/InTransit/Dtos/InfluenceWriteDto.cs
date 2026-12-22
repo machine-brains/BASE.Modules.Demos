@@ -8,14 +8,8 @@ namespace App.Modules.Demos.Application.Domains.Relationships.Structures.InTrans
         /// <summary>FK of the influencing profile.</summary>
         public Guid InfluencerProfileId { get; set; }
 
-        /// <summary>FK to the ProfileTypeReferenceData record for the influencer.</summary>
-        public Guid InfluencerProfileTypeId { get; set; }
-
         /// <summary>FK of the influenced profile.</summary>
         public Guid InfluencedProfileId { get; set; }
-
-        /// <summary>FK to the ProfileTypeReferenceData record for the influenced figure.</summary>
-        public Guid InfluencedProfileTypeId { get; set; }
 
         /// <summary>Optional description of the relationship.</summary>
         public string? Description { get; set; }

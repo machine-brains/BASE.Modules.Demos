@@ -60,5 +60,34 @@ namespace App.Modules.Demos.Shared.Domains.Reputations.Constants
             /// <summary>Conquerors.</summary>
             public const string Conquerors = "conquerors";
         }
+
+        /// <summary>The keys of the first sub-tags the seeders create beneath the top tags.</summary>
+        /// <remarks>
+        /// A sub-tag key is one word that never contains <see cref="PathSeparator"/>. Anyone who may edit a profile may add more
+        /// sub-tags at run time; these are only the starting set, so the demonstration profiles can say Painter or Believer.
+        /// </remarks>
+        public static class SeedSubKeys
+        {
+            /// <summary>Painters, beneath Creators.</summary>
+            public const string Painters = "painters";
+
+            /// <summary>Writers, beneath Creators.</summary>
+            public const string Writers = "writers";
+
+            /// <summary>Composers, beneath Creators.</summary>
+            public const string Composers = "composers";
+
+            /// <summary>Astronomers, beneath Discoverers.</summary>
+            public const string Astronomers = "astronomers";
+
+            /// <summary>Explorers, beneath Discoverers.</summary>
+            public const string Explorers = "explorers";
+
+            /// <summary>Believers, beneath Seekers.</summary>
+            public const string Believers = "believers";
+
+            /// <summary>Philosophers, beneath Seekers.</summary>
+            public const string Philosophers = "philosophers";
+        }
     }
 }

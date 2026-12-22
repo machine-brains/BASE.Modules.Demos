@@ -1,3 +1,4 @@
+using App.Modules.Sys.Shared.Domains.AccessControl.Constants;
 using App.Modules.Sys.Shared.Domains.Persistence.Models.Implementations.Base;
 using App.Modules.Sys.Shared.Domains.Persistence.Models;
 using App.Modules.Sys.Substrate.Domains.Models;
@@ -7,7 +8,9 @@ namespace App.Modules.Demos.Domain.Domains.Examples.Structures.AtRest.Entities
     /// <summary>Stable parent example used by Demos and consumed by Spike.</summary>
     /// <remarks>ExampleB stores this identity without a navigation to preserve the cross-aggregate boundary.</remarks>
 #pragma warning disable BASE0001
-    public class ExampleA : DefaultEntityBase, IHasTitleAndDescription, IHasWorkspaceFK, IHasFromToUtcNullable
+    [ClassifiedByDefault(ClassificationLevelKeys.Confidential, "A business record; its creator and the cleared read it.")]
+    [App.Modules.Sys.Shared.Domains.Access.Declarations.LogReads]
+    public class ExampleA : DefaultAggregateRootBase, IHasTitleAndDescription, IHasWorkspaceFK, IHasFromToUtcNullable
     {
         /// <summary>Gets or sets the legacy compatibility workspace scope for this pilot row.</summary>
         /// <remarks>The current CRUST visibility path uses this field; migration to share-only edges remains a later platform task.</remarks>

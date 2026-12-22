@@ -1,3 +1,4 @@
+using App.Modules.Sys.Shared.Domains.AccessControl.Constants;
 using App.Modules.Sys.Shared.Domains.Persistence.Models;
 using App.Modules.Sys.Shared.Domains.Persistence.Models.Implementations.Base;
 using App.Modules.Sys.Shared.Domains.Infrastructure.Models.Implementations;
@@ -30,7 +31,8 @@ namespace App.Modules.Demos.Domain.Domains.Reputations.Structures.AtRest.Entitie
     /// </para>
     /// <para>Invariant: the story is Markdown the person owns; nothing here is a per-kind column.</para>
     /// </remarks>
-    public class ReputationProfile : DefaultEntityBase, IHasTitle, IHasDescriptionNullable, IHasMediaReference, IShareFilterExemptEntity
+    [ClassifiedByDefault(ClassificationLevelKeys.PersonallyIdentifiable, "Identifies a person.")]
+    public class ReputationProfile : DefaultAggregateRootBase, IHasTitle, IHasDescriptionNullable, IHasMediaReference
     {
         /// <inheritdoc/>
         public MediaReferenceKind MediaReferenceKind { get; set; } = MediaReferenceKind.None;

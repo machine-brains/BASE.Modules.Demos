@@ -1,3 +1,4 @@
+using App.Modules.Sys.Substrate.Domains.Records.Models;
 namespace App.Modules.Demos.Application.Domains.Reputations.Structures.InTransit.Dtos
 {
     /// <summary>One tag a Reputation Profile carries, as the profile's own read shows it.</summary>
@@ -11,7 +12,7 @@ namespace App.Modules.Demos.Application.Domains.Reputations.Structures.InTransit
     /// Invariant: <see cref="Id"/> is the tag's id, not the join's; the join is edited through its own resource.
     /// </para>
     /// </remarks>
-    public class ReputationProfileTagSummaryDto
+    public class ReputationProfileTagSummaryDto : IRecordLinkDto
     {
         /// <summary>Gets or sets the tag's id.</summary>
         public Guid Id { get; set; }
@@ -24,5 +25,8 @@ namespace App.Modules.Demos.Application.Domains.Reputations.Structures.InTransit
 
         /// <summary>Gets or sets whether the person chose to show this tag to everyone.</summary>
         public bool IsPublished { get; set; }
+
+        /// <summary>Gets or sets whether the tag starts private, so a client can tell a private assignment from a public tag.</summary>
+        public bool IsPrivateByDefault { get; set; }
     }
 }

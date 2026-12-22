@@ -1,3 +1,5 @@
+using App.Modules.Sys.Shared.Domains.Access.Declarations;
+using App.Modules.Sys.Shared.Domains.Access.Models.Enums;
 using App.Modules.Sys.Shared.Domains.Persistence.Models;
 using App.Modules.Sys.Shared.Domains.Persistence.Models.Implementations.Base;
 using App.Modules.Sys.Substrate.Domains.Models;
@@ -24,7 +26,8 @@ namespace App.Modules.Demos.Domain.Domains.Reputations.Structures.AtRest.Entitie
     /// </para>
     /// <para>Foreign keys use the <c>FK</c> suffix because both relationships are navigable.</para>
     /// </remarks>
-    public class ReputationProfileTag : DefaultEntityBase, IAssociationEntity, IShareFilterExemptEntity
+    [AccessRule(AccessRuleKind.LabelOpen, "A join to a tag vocabulary.")]
+    public class ReputationProfileTag : DefaultEntityBase, IAssociationEntity
     {
         /// <summary>Gets or sets the <see cref="ReputationProfile"/> foreign key.</summary>
         public Guid ReputationProfileFK { get; set; }

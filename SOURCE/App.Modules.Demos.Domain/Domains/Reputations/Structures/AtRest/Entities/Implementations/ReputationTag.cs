@@ -1,3 +1,6 @@
+using App.Modules.Sys.Shared.Domains.Access.Declarations;
+using App.Modules.Sys.Shared.Domains.Access.Models.Enums;
+using App.Modules.Sys.Shared.Domains.AccessControl.Constants;
 using App.Modules.Sys.Shared.Domains.Persistence.Models;
 using App.Modules.Sys.Shared.Domains.Persistence.Models.Implementations.Base;
 using App.Modules.Sys.Substrate.Domains.Models;
@@ -30,7 +33,9 @@ namespace App.Modules.Demos.Domain.Domains.Reputations.Structures.AtRest.Entitie
     /// the path separator; the tree is shared vocabulary, so the tag rows themselves are share-filter exempt.
     /// </para>
     /// </remarks>
-    public class ReputationTag : DefaultEntityBase, IHasKey, IHasTitle, IHasDescriptionNullable, IHasEnabled, IHasParentNullable<ReputationTag>, IShareFilterExemptEntity
+    [ClassifiedByDefault(ClassificationLevelKeys.Public, "Published content, or read by the signed-out shell.")]
+    [AccessRule(AccessRuleKind.LabelOpen, "A tag vocabulary.")]
+    public class ReputationTag : DefaultAggregateRootBase, IHasKey, IHasTitle, IHasDescriptionNullable, IHasEnabled, IHasParentNullable<ReputationTag>
     {
         /// <inheritdoc/>
         public string Key { get; set; } = string.Empty;
@@ -41,7 +46,7 @@ namespace App.Modules.Demos.Domain.Domains.Reputations.Structures.AtRest.Entitie
         /// <inheritdoc/>
         public string? Description { get; set; }
 
-        /// <summary>Gets or sets the plural wording used as a page title (for example "Seekers"); null means use <see cref="Title"/>.</summary>
+        /// <summary>Gets or sets the plural wording used as a page title (for example "Seekers"); null means the tag's own title is used instead.</summary>
         public string? CollectionTitle { get; set; }
 
         /// <inheritdoc/>

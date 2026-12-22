@@ -6,7 +6,7 @@ namespace App.Modules.Demos.Shared.Domains.RecordTypes.Constants
 	/// <para>
 	/// One key per record type, shared by the summary rows' <c>EntityType</c>, the record
 	/// summary source's <c>TypeKey</c> and the Persona Profile link table. The client
-	/// declares the same values (<c>demos.creator-profile</c> and the rest), which is how a
+	/// declares the same values (<c>demos.reputation-profile</c> and the rest), which is how a
 	/// click on a Profile row opens the right Read Player.
 	/// </para>
 	/// <para>
@@ -16,20 +16,11 @@ namespace App.Modules.Demos.Shared.Domains.RecordTypes.Constants
 	/// </remarks>
 	public static class DemosRecordTypeKeyConstants
 	{
-		/// <summary>A Creator Profile: what a person made.</summary>
-		public const string CreatorProfile = RegisteredNameConstants.RecordTypePrefix + "demos.creator-profile@1.0";
-
-		/// <summary>A Discoverer Profile: what a person discovered.</summary>
-		public const string DiscovererProfile = RegisteredNameConstants.RecordTypePrefix + "demos.discoverer-profile@1.0";
-
-		/// <summary>A Believer Profile: what a person believed or taught.</summary>
-		public const string BelieverProfile = RegisteredNameConstants.RecordTypePrefix + "demos.believer-profile@1.0";
-
-		/// <summary>A Creation: one work a Creator Profile made.</summary>
+		/// <summary>A Creation: one work a Reputation Profile made.</summary>
 		/// <remarks>Not a Profile type: used only as the <c>EntityType</c> of its list rows, which the client routes by this key.</remarks>
 		public const string Creation = RegisteredNameConstants.RecordTypePrefix + "demos.creation@1.0";
 
-		/// <summary>A Discovery: one finding a Discoverer Profile made.</summary>
+		/// <summary>A Discovery: one finding a Reputation Profile made.</summary>
 		/// <remarks>Not a Profile type: used only as the <c>EntityType</c> of its list rows, which the client routes by this key.</remarks>
 		public const string Discovery = RegisteredNameConstants.RecordTypePrefix + "demos.discovery@1.0";
 
@@ -39,5 +30,11 @@ namespace App.Modules.Demos.Shared.Domains.RecordTypes.Constants
 
 		/// <summary>A Reputation Tag: one node of the tree a Reputation Profile is tagged from (Creators, Seekers, Stoics).</summary>
 		public const string ReputationTag = RegisteredNameConstants.RecordTypePrefix + "demos.reputation-tag@1.0";
+
+		/// <summary>The fact that a Reputation Profile carries a Reputation Tag, and whether the person shows it.</summary>
+		public const string ReputationProfileTag = RegisteredNameConstants.RecordTypePrefix + "demos.reputation-profile-tag@1.0";
+
+		/// <summary>A pupil of the example register.</summary>
+		public const string RegisteredPupil = RegisteredNameConstants.RecordTypePrefix + "demos.registered-pupil@1.0";
 	}
 }

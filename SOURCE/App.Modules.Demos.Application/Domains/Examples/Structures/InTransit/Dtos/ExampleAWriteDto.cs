@@ -1,3 +1,4 @@
+using App.Modules.Sys.Substrate.Domains.Records.Models;
 using App.Modules.Sys.Shared.Domains.Persistence.Models;
 using App.Modules.Sys.Substrate.Domains.Models;
 
@@ -5,8 +6,11 @@ namespace App.Modules.Demos.Application.Domains.Examples.Structures.InTransit.Dt
 {
     /// <summary>Writable ExampleA contract for create and update operations.</summary>
     /// <remarks>The read DTO derives from this type so infrastructure-managed fields never become input.</remarks>
-    public class ExampleAWriteDto : IHasGuidId, IHasTitleAndDescription
+    public class ExampleAWriteDto : IHasGuidId, IHasTitleAndDescription, IAggregateRootDto
     {
+        /// <summary>The classification level; when adding, none means the default of the record type.</summary>
+        public Guid? ClassificationLevelFK { get; set; }
+
         /// <inheritdoc/>
         public Guid Id { get; set; }
 

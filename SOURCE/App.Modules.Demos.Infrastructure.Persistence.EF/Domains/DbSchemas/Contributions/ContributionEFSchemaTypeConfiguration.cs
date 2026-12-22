@@ -20,7 +20,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSchemas.Contributions
 
             builder.DefineTable(DbSchemaTableNameConstants.Contribution, DbSchemaSchemaNameConstants.Contributions);
             builder.DefineDefaultEntityBase(ref order);
-            builder.DefineRequiredAggregateId(x => x.BelieverProfileId, ref order);
+            builder.DefineRequiredAggregateId(x => x.ReputationProfileId, ref order);
             builder.DefineIHasTitle(ref order);
             builder.DefineIHasDescriptionNullable(ref order);
             builder.DefineInt(x => x.Year, ref order);

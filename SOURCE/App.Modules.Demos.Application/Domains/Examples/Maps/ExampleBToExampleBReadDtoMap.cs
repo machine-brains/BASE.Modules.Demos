@@ -16,11 +16,12 @@ namespace App.Modules.Demos.Application.Domains.Examples.Maps
                 .MapFrom(dest => dest.Name, src => src.Name)
                 .MapFrom(dest => dest.Description, src => src.Description)
                 .MapFrom(dest => dest.SortOrder, src => src.SortOrder)
-                .MapFrom(dest => dest.CreatedUtc, src => src.CreatedOnUtc)
+                .MapFrom(dest => dest.CreatedUtc, src => src.CreatedOnUtc.UtcDateTime)
                 .MapFrom(dest => dest.FromUtc, src => src.FromUtc)
                 .MapFrom(dest => dest.ToUtc, src => src.ToUtc)
                 .MapFrom(dest => dest.Latitude, src => src.Latitude)
-                .MapFrom(dest => dest.Longitude, src => src.Longitude);
+                .MapFrom(dest => dest.Longitude, src => src.Longitude)
+                .MapFrom(destination => destination.ClassificationLevelFK, source => source.ClassificationLevelFK);
         }
     }
 }

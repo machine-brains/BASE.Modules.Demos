@@ -5,8 +5,8 @@ namespace App.Modules.Demos.Application.Domains.Creations.Structures.InTransit.D
     /// </summary>
     public class CreationWriteDto
     {
-        /// <summary>FK to the associated CreatorProfile.</summary>
-        public Guid CreatorProfileId { get; set; }
+        /// <summary>Id of the Reputation Profile that this belongs to.</summary>
+        public Guid ReputationProfileId { get; set; }
 
         /// <summary>Display title.</summary>
         public string Title { get; set; } = string.Empty;

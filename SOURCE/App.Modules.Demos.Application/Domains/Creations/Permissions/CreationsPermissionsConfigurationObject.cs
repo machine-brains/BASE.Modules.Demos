@@ -12,15 +12,6 @@ namespace App.Modules.Demos.Application.Domains.Creations.Permissions
     {
         private const string Grouping = DemosPermissionConstants.CreationsGrouping;
 
-        [PermissionDescription("Read Creator Profiles", "Allow listing and reading Creator profile records.", Grouping = DemosPermissionConstants.CreatorProfilesGrouping)]
-        public const string CreatorProfilesRead = DemosPermissionConstants.CreatorProfilesRead;
-        [PermissionDescription("Create Creator Profiles", "Allow creating new Creator profile records.", Grouping = DemosPermissionConstants.CreatorProfilesGrouping)]
-        public const string CreatorProfilesCreate = DemosPermissionConstants.CreatorProfilesCreate;
-        [PermissionDescription("Update Creator Profiles", "Allow editing existing Creator profile records.", Grouping = DemosPermissionConstants.CreatorProfilesGrouping)]
-        public const string CreatorProfilesUpdate = DemosPermissionConstants.CreatorProfilesUpdate;
-        [PermissionDescription("Delete Creator Profiles", "Allow deleting Creator profile records.", Grouping = DemosPermissionConstants.CreatorProfilesGrouping)]
-        public const string CreatorProfilesDelete = DemosPermissionConstants.CreatorProfilesDelete;
-
         [PermissionDescription("Read Creations", "Allow listing and reading Creation records.", Grouping = DemosPermissionConstants.CreationsPermissionGrouping)]
         public const string CreationsRead = DemosPermissionConstants.CreationsRead;
         [PermissionDescription("Create Creations", "Allow creating new Creation records.", Grouping = DemosPermissionConstants.CreationsPermissionGrouping)]

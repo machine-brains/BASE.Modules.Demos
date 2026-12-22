@@ -129,7 +129,6 @@ namespace App.Modules.Demos.Application.Domains.Examples.Services.Implementation
         {
             return await this.ObjectMappingService.ProjectTo<ExampleB, ExampleBReadDto>(
                 this._dbContext.ExampleBs
-                    .IgnoreQueryFilters()
                     .AsNoTracking()
                     .OrderBy(example => example.ExampleAId)
                     .ThenBy(example => example.SortOrder))
@@ -141,7 +140,6 @@ namespace App.Modules.Demos.Application.Domains.Examples.Services.Implementation
         {
             return await this.ObjectMappingService.ProjectTo<ExampleB, ExampleBReadDto>(
                 this._dbContext.ExampleBs
-                    .IgnoreQueryFilters()
                     .Where(example => example.ExampleAId == exampleAId)
                     .AsNoTracking()
                     .OrderBy(example => example.SortOrder))

@@ -5,14 +5,11 @@ namespace App.Modules.Demos.Application.Domains.Knowledge.Structures.InTransit.D
 	/// </summary>
 	public sealed class DemosKnowledgeFacts
 	{
-		/// <summary>Number of Discoverer profiles.</summary>
-		public int DiscovererCount { get; init; }
+		/// <summary>Number of Reputation Profiles the caller may see.</summary>
+		public int ProfileCount { get; init; }
 
-		/// <summary>Number of Creator profiles.</summary>
-		public int CreatorCount { get; init; }
-
-		/// <summary>Number of Believer profiles.</summary>
-		public int BelieverCount { get; init; }
+		/// <summary>The number of those profiles under each top collection (Creators, Discoverers, Seekers and so on), by collection title; a profile with several tags under one collection is counted once there.</summary>
+		public IReadOnlyDictionary<string, int> ProfilesByCollection { get; init; } = new Dictionary<string, int>();
 
 		/// <summary>Distinct people connected to the requested subject.</summary>
 		public IReadOnlyList<string> ConnectedPeople { get; init; } = Array.Empty<string>();

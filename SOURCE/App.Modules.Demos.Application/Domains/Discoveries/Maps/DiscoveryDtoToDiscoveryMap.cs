@@ -12,14 +12,15 @@ namespace App.Modules.Demos.Application.Domains.Discoverers.Maps
         {
             this.CreateMap()
                 .MapFrom(dest => dest.Id, src => src.Id)
-                .MapFrom(dest => dest.DiscovererProfileId, src => src.DiscovererProfileId)
+                .MapFrom(dest => dest.ReputationProfileId, src => src.ReputationProfileId)
                 .MapFrom(dest => dest.Title, src => src.Title)
                 .MapFrom(dest => dest.Description, src => src.Description)
                 .MapFrom(dest => dest.Year, src => src.Year)
                 .MapFrom(dest => dest.LocationName, src => src.LocationName)
                 .MapFrom(dest => dest.Latitude, src => src.Latitude)
                 .MapFrom(dest => dest.Longitude, src => src.Longitude)
-                .MapFrom(dest => dest.Significance, src => src.Significance);
+                .MapFrom(dest => dest.Significance, src => src.Significance)
+                .MapFrom(destination => destination.ClassificationLevelFK, source => source.ClassificationLevelFK);
         }
     }
 }

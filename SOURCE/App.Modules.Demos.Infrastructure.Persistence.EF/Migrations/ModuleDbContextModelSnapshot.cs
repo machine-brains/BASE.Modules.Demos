@@ -18,172 +18,10 @@ namespace App.Modules.Demos.Infrastructure.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasDefaultSchema("demos")
-                .HasAnnotation("ProductVersion", "10.0.10")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
-
-            modelBuilder.Entity("App.Modules.Demos.Domain.Domains.Beliefs.Models.BelieverProfile", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(0)
-                        .HasComment("Gets or sets the identifier.");
-
-                    b.Property<string>("CreatedByPrincipalId")
-                        .IsRequired()
-                        .HasMaxLength(36)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(36)")
-                        .HasColumnOrder(5)
-                        .HasComment("Gets or sets the principal id who created the record.");
-
-                    b.Property<DateTimeOffset>("CreatedOnUtc")
-                        .HasColumnType("datetimeoffset")
-                        .HasColumnOrder(4)
-                        .HasComment("Gets or sets the UTC DateTime created on.");
-
-                    b.Property<string>("Description")
-                        .HasMaxLength(4000)
-                        .IsUnicode(true)
-                        .HasColumnType("nvarchar(4000)")
-                        .HasColumnOrder(11)
-                        .HasComment("The textual Description.");
-
-                    b.Property<int?>("EraFrom")
-                        .HasColumnType("int")
-                        .HasColumnOrder(17)
-                        .HasComment("Approximate start year of active era. Negative = BCE.");
-
-                    b.Property<int?>("EraTo")
-                        .HasColumnType("int")
-                        .HasColumnOrder(18)
-                        .HasComment("Approximate end year of active era. Negative = BCE.");
-
-                    b.Property<string>("LastModifiedByPrincipalId")
-                        .IsRequired()
-                        .HasMaxLength(36)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(36)")
-                        .HasColumnOrder(7)
-                        .HasComment("Gets or sets the principal id who last modified the record.");
-
-                    b.Property<DateTimeOffset>("LastModifiedOnUtc")
-                        .HasColumnType("datetimeoffset")
-                        .HasColumnOrder(6)
-                        .HasComment("Gets or sets the UTC DateTime when the record was last modified.");
-
-                    b.Property<Guid?>("MediaContentFK")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(14)
-                        .HasComment("FK to MediaContent when MediaReferenceKind is Media. Null otherwise.");
-
-                    b.Property<string>("MediaFontKey")
-                        .HasMaxLength(200)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(200)")
-                        .HasColumnOrder(13)
-                        .HasComment("Font/icon key media source. Should be set only when MediaReferenceKind is Font.");
-
-                    b.Property<int>("MediaReferenceKind")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasDefaultValue(0)
-                        .HasColumnOrder(12)
-                        .HasComment("Discriminator that declares which media source field is active (None, Font, Media).");
-
-                    b.Property<string>("Nationality")
-                        .HasMaxLength(256)
-                        .IsUnicode(true)
-                        .HasColumnType("nvarchar(256)")
-                        .HasColumnOrder(16)
-                        .HasComment("Nationality or cultural origin.");
-
-                    b.Property<int>("RecordMutability")
-                        .HasColumnType("int")
-                        .HasColumnOrder(2)
-                        .HasComment("Who/what can mutate/change the record.");
-
-                    b.Property<int>("RecordState")
-                        .HasColumnType("int")
-                        .HasColumnOrder(3)
-                        .HasComment("The state of the Record in terms of persistence.");
-
-                    b.Property<string>("StateChangedByPrincipalId")
-                        .HasMaxLength(36)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(36)")
-                        .HasColumnOrder(9)
-                        .HasComment("Gets or sets the principal id who changed the state (nullable).");
-
-                    b.Property<DateTimeOffset?>("StateChangedOnDateTimeUtc")
-                        .HasColumnType("datetimeoffset")
-                        .HasColumnOrder(8)
-                        .HasComment("Gets or sets the date when record state changed (nullable for soft delete).");
-
-                    b.Property<DateTime>("SysEndTime")
-                        .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("datetime2")
-                        .HasColumnName("SysEndTime")
-                        .HasComment("Stores the Sys End Time value for the Believer Profile record.");
-
-                    b.Property<DateTime>("SysStartTime")
-                        .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("datetime2")
-                        .HasColumnName("SysStartTime")
-                        .HasComment("Stores the Sys Start Time value for the Believer Profile record.");
-
-                    b.Property<byte[]>("Timestamp")
-                        .IsConcurrencyToken()
-                        .IsRequired()
-                        .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("rowversion")
-                        .HasColumnOrder(1)
-                        .HasComment("Gets or sets the datastore concurrency check timestamp.");
-
-                    b.Property<string>("Title")
-                        .IsRequired()
-                        .HasMaxLength(128)
-                        .IsUnicode(true)
-                        .HasColumnType("nvarchar(128)")
-                        .HasColumnOrder(10)
-                        .HasComment("The (display) title.");
-
-                    b.Property<string>("TraditionName")
-                        .HasMaxLength(256)
-                        .IsUnicode(true)
-                        .HasColumnType("nvarchar(256)")
-                        .HasColumnOrder(15)
-                        .HasComment("Name of the religious, philosophical, or ideological tradition.");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("Id")
-                        .IsUnique()
-                        .HasDatabaseName("IX_believer_profile_Id");
-
-                    b.HasIndex("MediaContentFK")
-                        .HasDatabaseName("IX_BelieverProfile_MediaContentFK");
-
-                    b.HasIndex("RecordState")
-                        .HasDatabaseName("IX_believer_profile_RecordState");
-
-                    b.ToTable("believer_profile", "demos_profiles", t =>
-                        {
-                            t.HasComment("Believer profile (Boorstin Trilogy): what a historical person believed or taught.");
-                        });
-
-                    b.ToTable(tb => tb.IsTemporal(ttb =>
-                            {
-                                ttb.UseHistoryTable("believer_profileHistory", "demos_profiles");
-                                ttb
-                                    .HasPeriodStart("SysStartTime")
-                                    .HasColumnName("SysStartTime");
-                                ttb
-                                    .HasPeriodEnd("SysEndTime")
-                                    .HasColumnName("SysEndTime");
-                            }));
-                });
 
             modelBuilder.Entity("App.Modules.Demos.Domain.Domains.Contributions.Structures.AtRest.Entities.Contribution", b =>
                 {
@@ -192,10 +30,10 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasColumnOrder(0)
                         .HasComment("Gets or sets the identifier.");
 
-                    b.Property<Guid>("BelieverProfileId")
+                    b.Property<Guid?>("ClassificationLevelFK")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnOrder(10)
-                        .HasComment("Opaque identifier for the related Believer Profile aggregate.");
+                        .HasComment("The classification level of the record; null only on rows no rule covers.");
 
                     b.Property<string>("CreatedByPrincipalId")
                         .IsRequired()
@@ -214,8 +52,15 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(4000)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(4000)")
-                        .HasColumnOrder(12)
+                        .HasColumnOrder(13)
                         .HasComment("The textual Description.");
+
+                    b.Property<Guid>("HomeContextFK")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasDefaultValue(new Guid("ba5ec0de-0000-0000-0000-000000000001"))
+                        .HasColumnOrder(900)
+                        .HasComment("The principal id of the node the record lives in; roles held on it (or above it, and below) reach the record. Platform when nothing better is known.");
 
                     b.Property<string>("LastModifiedByPrincipalId")
                         .IsRequired()
@@ -240,10 +85,22 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasColumnOrder(3)
                         .HasComment("The state of the Record in terms of persistence.");
 
+                    b.Property<Guid>("ReferenceContextFK")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasDefaultValue(new Guid("ba5ec0de-0000-0000-0000-000000000001"))
+                        .HasColumnOrder(901)
+                        .HasComment("The principal id of the node whose drop-down lists and settings the record uses; the home unless it says otherwise.");
+
+                    b.Property<Guid>("ReputationProfileId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(11)
+                        .HasComment("Opaque identifier for the related Reputation Profile aggregate.");
+
                     b.Property<string>("Significance")
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(max)")
-                        .HasColumnOrder(15)
+                        .HasColumnOrder(16)
                         .HasComment("Statement of historical or cultural significance.");
 
                     b.Property<string>("StateChangedByPrincipalId")
@@ -283,25 +140,24 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(128)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(128)")
-                        .HasColumnOrder(11)
+                        .HasColumnOrder(12)
                         .HasComment("The (display) title.");
 
                     b.Property<string>("TraditionName")
                         .HasMaxLength(256)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(256)")
-                        .HasColumnOrder(14)
+                        .HasColumnOrder(15)
                         .HasComment("Name of the tradition associated with this contribution.");
 
                     b.Property<int>("Year")
                         .HasColumnType("int")
-                        .HasColumnOrder(13)
+                        .HasColumnOrder(14)
                         .HasComment("Year of contribution. Negative = BCE.");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("BelieverProfileId")
-                        .HasDatabaseName("IX_Contribution_BelieverProfileId");
+                    b.HasIndex("ClassificationLevelFK");
 
                     b.HasIndex("Id")
                         .IsUnique()
@@ -310,9 +166,36 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                     b.HasIndex("RecordState")
                         .HasDatabaseName("IX_contribution_RecordState");
 
+                    b.HasIndex("ReputationProfileId")
+                        .HasDatabaseName("IX_Contribution_ReputationProfileId");
+
+                    b.HasIndex("HomeContextFK", "ClassificationLevelFK", "CreatedOnUtc", "Id")
+                        .IsDescending(false, false, true, false)
+                        .HasDatabaseName("IX_Contribution_Access_HomeContextFK_Level_CreatedOnUtc")
+                        .HasFilter("[RecordState] = 4");
+
+                    b.HasIndex("HomeContextFK", "ClassificationLevelFK", "Title", "Id")
+                        .HasDatabaseName("IX_Contribution_Access_HomeContextFK_Level_Title")
+                        .HasFilter("[RecordState] = 4");
+
+                    b.HasIndex(new[] { "HomeContextFK", "ClassificationLevelFK", "CreatedOnUtc", "Id" }, "IX_Contribution_Access_Archived")
+                        .IsDescending(false, false, true, false)
+                        .HasFilter("[RecordState] = 5");
+
+                    b.HasIndex(new[] { "CreatedOnUtc", "Id" }, "IX_Contribution_Access_Walk_CreatedOnUtc")
+                        .IsDescending(true, false)
+                        .HasFilter("[RecordState] = 4");
+
+                    SqlServerIndexBuilderExtensions.IncludeProperties(b.HasIndex(new[] { "CreatedOnUtc", "Id" }, "IX_Contribution_Access_Walk_CreatedOnUtc"), new[] { "HomeContextFK", "ClassificationLevelFK" });
+
+                    b.HasIndex(new[] { "Title", "Id" }, "IX_Contribution_Access_Walk_Title")
+                        .HasFilter("[RecordState] = 4");
+
+                    SqlServerIndexBuilderExtensions.IncludeProperties(b.HasIndex(new[] { "Title", "Id" }, "IX_Contribution_Access_Walk_Title"), new[] { "HomeContextFK", "ClassificationLevelFK" });
+
                     b.ToTable("contribution", "demos_contributions", t =>
                         {
-                            t.HasComment("A specific contribution made by a BelieverProfile. Captures the act of faith, philosophical insight, or ideological initiative and its significance.");
+                            t.HasComment("A specific contribution made by a Reputation Profile. Captures the act of faith, philosophical insight, or ideological initiative and its significance.");
                         });
 
                     b.ToTable(tb => tb.IsTemporal(ttb =>
@@ -334,6 +217,11 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasColumnOrder(0)
                         .HasComment("Gets or sets the identifier.");
 
+                    b.Property<Guid?>("ClassificationLevelFK")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(10)
+                        .HasComment("The classification level of the record; null only on rows no rule covers.");
+
                     b.Property<string>("CreatedByPrincipalId")
                         .IsRequired()
                         .HasMaxLength(36)
@@ -349,27 +237,29 @@ namespace App.Modules.Demos.Infrastructure.Migrations
 
                     b.Property<Guid>("CreativeMediumId")
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(14)
+                        .HasColumnOrder(15)
                         .HasComment("Opaque identifier for the related Creative Medium aggregate.");
-
-                    b.Property<Guid>("CreatorProfileId")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(10)
-                        .HasComment("Opaque identifier for the related Creator Profile aggregate.");
 
                     b.Property<string>("Description")
                         .HasMaxLength(4000)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(4000)")
-                        .HasColumnOrder(12)
+                        .HasColumnOrder(13)
                         .HasComment("The textual Description.");
 
                     b.Property<string>("Genre")
                         .HasMaxLength(256)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(256)")
-                        .HasColumnOrder(15)
+                        .HasColumnOrder(16)
                         .HasComment("Genre or sub-category within the medium.");
+
+                    b.Property<Guid>("HomeContextFK")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasDefaultValue(new Guid("ba5ec0de-0000-0000-0000-000000000001"))
+                        .HasColumnOrder(900)
+                        .HasComment("The principal id of the node the record lives in; roles held on it (or above it, and below) reach the record. Platform when nothing better is known.");
 
                     b.Property<string>("LastModifiedByPrincipalId")
                         .IsRequired()
@@ -394,10 +284,22 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasColumnOrder(3)
                         .HasComment("The state of the Record in terms of persistence.");
 
+                    b.Property<Guid>("ReferenceContextFK")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasDefaultValue(new Guid("ba5ec0de-0000-0000-0000-000000000001"))
+                        .HasColumnOrder(901)
+                        .HasComment("The principal id of the node whose drop-down lists and settings the record uses; the home unless it says otherwise.");
+
+                    b.Property<Guid>("ReputationProfileId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(11)
+                        .HasComment("Opaque identifier for the related Reputation Profile aggregate.");
+
                     b.Property<string>("Significance")
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(max)")
-                        .HasColumnOrder(16)
+                        .HasColumnOrder(17)
                         .HasComment("Statement of cultural or artistic significance.");
 
                     b.Property<string>("StateChangedByPrincipalId")
@@ -437,21 +339,20 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(128)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(128)")
-                        .HasColumnOrder(11)
+                        .HasColumnOrder(12)
                         .HasComment("The (display) title.");
 
                     b.Property<int>("Year")
                         .HasColumnType("int")
-                        .HasColumnOrder(13)
+                        .HasColumnOrder(14)
                         .HasComment("Year of creation. Negative = BCE.");
 
                     b.HasKey("Id");
 
+                    b.HasIndex("ClassificationLevelFK");
+
                     b.HasIndex("CreativeMediumId")
                         .HasDatabaseName("IX_Creation_CreativeMediumId");
-
-                    b.HasIndex("CreatorProfileId")
-                        .HasDatabaseName("IX_Creation_CreatorProfileId");
 
                     b.HasIndex("Id")
                         .IsUnique()
@@ -460,9 +361,36 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                     b.HasIndex("RecordState")
                         .HasDatabaseName("IX_creation_RecordState");
 
+                    b.HasIndex("ReputationProfileId")
+                        .HasDatabaseName("IX_Creation_ReputationProfileId");
+
+                    b.HasIndex("HomeContextFK", "ClassificationLevelFK", "CreatedOnUtc", "Id")
+                        .IsDescending(false, false, true, false)
+                        .HasDatabaseName("IX_Creation_Access_HomeContextFK_Level_CreatedOnUtc")
+                        .HasFilter("[RecordState] = 4");
+
+                    b.HasIndex("HomeContextFK", "ClassificationLevelFK", "Title", "Id")
+                        .HasDatabaseName("IX_Creation_Access_HomeContextFK_Level_Title")
+                        .HasFilter("[RecordState] = 4");
+
+                    b.HasIndex(new[] { "HomeContextFK", "ClassificationLevelFK", "CreatedOnUtc", "Id" }, "IX_Creation_Access_Archived")
+                        .IsDescending(false, false, true, false)
+                        .HasFilter("[RecordState] = 5");
+
+                    b.HasIndex(new[] { "CreatedOnUtc", "Id" }, "IX_Creation_Access_Walk_CreatedOnUtc")
+                        .IsDescending(true, false)
+                        .HasFilter("[RecordState] = 4");
+
+                    SqlServerIndexBuilderExtensions.IncludeProperties(b.HasIndex(new[] { "CreatedOnUtc", "Id" }, "IX_Creation_Access_Walk_CreatedOnUtc"), new[] { "HomeContextFK", "ClassificationLevelFK" });
+
+                    b.HasIndex(new[] { "Title", "Id" }, "IX_Creation_Access_Walk_Title")
+                        .HasFilter("[RecordState] = 4");
+
+                    SqlServerIndexBuilderExtensions.IncludeProperties(b.HasIndex(new[] { "Title", "Id" }, "IX_Creation_Access_Walk_Title"), new[] { "HomeContextFK", "ClassificationLevelFK" });
+
                     b.ToTable("creation", "demos_contributions", t =>
                         {
-                            t.HasComment("A specific creative work produced by a CreatorProfile.");
+                            t.HasComment("A specific creative work produced by a Reputation Profile.");
                         });
 
                     b.ToTable(tb => tb.IsTemporal(ttb =>
@@ -534,6 +462,13 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasColumnType("datetimeoffset")
                         .HasColumnOrder(21)
                         .HasComment("Gets or sets the start datetime.");
+
+                    b.Property<Guid>("HomeContextFK")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasDefaultValue(new Guid("ba5ec0de-0000-0000-0000-000000000001"))
+                        .HasColumnOrder(900)
+                        .HasComment("The principal id of the node the record lives in; roles held on it (or above it, and below) reach the record. Platform when nothing better is known.");
 
                     b.Property<string>("Key")
                         .IsRequired()
@@ -685,331 +620,6 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                             }));
                 });
 
-            modelBuilder.Entity("App.Modules.Demos.Domain.Domains.Creations.Structures.AtRest.Models.CreatorProfile", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(0)
-                        .HasComment("Gets or sets the identifier.");
-
-                    b.Property<string>("CreatedByPrincipalId")
-                        .IsRequired()
-                        .HasMaxLength(36)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(36)")
-                        .HasColumnOrder(5)
-                        .HasComment("Gets or sets the principal id who created the record.");
-
-                    b.Property<DateTimeOffset>("CreatedOnUtc")
-                        .HasColumnType("datetimeoffset")
-                        .HasColumnOrder(4)
-                        .HasComment("Gets or sets the UTC DateTime created on.");
-
-                    b.Property<Guid>("CreativeMediumId")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(15)
-                        .HasComment("Opaque identifier for the related Creative Medium aggregate.");
-
-                    b.Property<string>("Description")
-                        .HasMaxLength(4000)
-                        .IsUnicode(true)
-                        .HasColumnType("nvarchar(4000)")
-                        .HasColumnOrder(11)
-                        .HasComment("The textual Description.");
-
-                    b.Property<int?>("EraFrom")
-                        .HasColumnType("int")
-                        .HasColumnOrder(17)
-                        .HasComment("Approximate start year of active era. Negative = BCE.");
-
-                    b.Property<int?>("EraTo")
-                        .HasColumnType("int")
-                        .HasColumnOrder(18)
-                        .HasComment("Approximate end year of active era. Negative = BCE.");
-
-                    b.Property<string>("LastModifiedByPrincipalId")
-                        .IsRequired()
-                        .HasMaxLength(36)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(36)")
-                        .HasColumnOrder(7)
-                        .HasComment("Gets or sets the principal id who last modified the record.");
-
-                    b.Property<DateTimeOffset>("LastModifiedOnUtc")
-                        .HasColumnType("datetimeoffset")
-                        .HasColumnOrder(6)
-                        .HasComment("Gets or sets the UTC DateTime when the record was last modified.");
-
-                    b.Property<Guid?>("MediaContentFK")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(14)
-                        .HasComment("FK to MediaContent when MediaReferenceKind is Media. Null otherwise.");
-
-                    b.Property<string>("MediaFontKey")
-                        .HasMaxLength(200)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(200)")
-                        .HasColumnOrder(13)
-                        .HasComment("Font/icon key media source. Should be set only when MediaReferenceKind is Font.");
-
-                    b.Property<int>("MediaReferenceKind")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasDefaultValue(0)
-                        .HasColumnOrder(12)
-                        .HasComment("Discriminator that declares which media source field is active (None, Font, Media).");
-
-                    b.Property<string>("Nationality")
-                        .HasMaxLength(256)
-                        .IsUnicode(true)
-                        .HasColumnType("nvarchar(256)")
-                        .HasColumnOrder(16)
-                        .HasComment("Nationality or cultural origin.");
-
-                    b.Property<int>("RecordMutability")
-                        .HasColumnType("int")
-                        .HasColumnOrder(2)
-                        .HasComment("Who/what can mutate/change the record.");
-
-                    b.Property<int>("RecordState")
-                        .HasColumnType("int")
-                        .HasColumnOrder(3)
-                        .HasComment("The state of the Record in terms of persistence.");
-
-                    b.Property<string>("StateChangedByPrincipalId")
-                        .HasMaxLength(36)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(36)")
-                        .HasColumnOrder(9)
-                        .HasComment("Gets or sets the principal id who changed the state (nullable).");
-
-                    b.Property<DateTimeOffset?>("StateChangedOnDateTimeUtc")
-                        .HasColumnType("datetimeoffset")
-                        .HasColumnOrder(8)
-                        .HasComment("Gets or sets the date when record state changed (nullable for soft delete).");
-
-                    b.Property<DateTime>("SysEndTime")
-                        .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("datetime2")
-                        .HasColumnName("SysEndTime")
-                        .HasComment("Stores the Sys End Time value for the Creator Profile record.");
-
-                    b.Property<DateTime>("SysStartTime")
-                        .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("datetime2")
-                        .HasColumnName("SysStartTime")
-                        .HasComment("Stores the Sys Start Time value for the Creator Profile record.");
-
-                    b.Property<byte[]>("Timestamp")
-                        .IsConcurrencyToken()
-                        .IsRequired()
-                        .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("rowversion")
-                        .HasColumnOrder(1)
-                        .HasComment("Gets or sets the datastore concurrency check timestamp.");
-
-                    b.Property<string>("Title")
-                        .IsRequired()
-                        .HasMaxLength(128)
-                        .IsUnicode(true)
-                        .HasColumnType("nvarchar(128)")
-                        .HasColumnOrder(10)
-                        .HasComment("The (display) title.");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("CreativeMediumId")
-                        .HasDatabaseName("IX_CreatorProfile_CreativeMediumId");
-
-                    b.HasIndex("Id")
-                        .IsUnique()
-                        .HasDatabaseName("IX_creator_profile_Id");
-
-                    b.HasIndex("MediaContentFK")
-                        .HasDatabaseName("IX_CreatorProfile_MediaContentFK");
-
-                    b.HasIndex("RecordState")
-                        .HasDatabaseName("IX_creator_profile_RecordState");
-
-                    b.ToTable("creator_profile", "demos_profiles", t =>
-                        {
-                            t.HasComment("Creator profile (Boorstin Trilogy): what a historical person made.");
-                        });
-
-                    b.ToTable(tb => tb.IsTemporal(ttb =>
-                            {
-                                ttb.UseHistoryTable("creator_profileHistory", "demos_profiles");
-                                ttb
-                                    .HasPeriodStart("SysStartTime")
-                                    .HasColumnName("SysStartTime");
-                                ttb
-                                    .HasPeriodEnd("SysEndTime")
-                                    .HasColumnName("SysEndTime");
-                            }));
-                });
-
-            modelBuilder.Entity("App.Modules.Demos.Domain.Domains.Discoverers.Structures.AtRest.DiscovererProfile", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(0)
-                        .HasComment("Gets or sets the identifier.");
-
-                    b.Property<string>("CreatedByPrincipalId")
-                        .IsRequired()
-                        .HasMaxLength(36)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(36)")
-                        .HasColumnOrder(5)
-                        .HasComment("Gets or sets the principal id who created the record.");
-
-                    b.Property<DateTimeOffset>("CreatedOnUtc")
-                        .HasColumnType("datetimeoffset")
-                        .HasColumnOrder(4)
-                        .HasComment("Gets or sets the UTC DateTime created on.");
-
-                    b.Property<string>("Description")
-                        .HasMaxLength(4000)
-                        .IsUnicode(true)
-                        .HasColumnType("nvarchar(4000)")
-                        .HasColumnOrder(11)
-                        .HasComment("The textual Description.");
-
-                    b.Property<int?>("EraFrom")
-                        .HasColumnType("int")
-                        .HasColumnOrder(17)
-                        .HasComment("Gets or sets the approximate start year of the era in which this person was active (negative for BCE).");
-
-                    b.Property<int?>("EraTo")
-                        .HasColumnType("int")
-                        .HasColumnOrder(18)
-                        .HasComment("Gets or sets the approximate end year of the era in which this person was active (negative for BCE).");
-
-                    b.Property<string>("FieldOfStudy")
-                        .HasMaxLength(256)
-                        .IsUnicode(true)
-                        .HasColumnType("nvarchar(256)")
-                        .HasColumnOrder(15)
-                        .HasComment("Gets or sets the primary field of study or area of discovery.");
-
-                    b.Property<string>("LastModifiedByPrincipalId")
-                        .IsRequired()
-                        .HasMaxLength(36)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(36)")
-                        .HasColumnOrder(7)
-                        .HasComment("Gets or sets the principal id who last modified the record.");
-
-                    b.Property<DateTimeOffset>("LastModifiedOnUtc")
-                        .HasColumnType("datetimeoffset")
-                        .HasColumnOrder(6)
-                        .HasComment("Gets or sets the UTC DateTime when the record was last modified.");
-
-                    b.Property<Guid?>("MediaContentFK")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(14)
-                        .HasComment("FK to MediaContent when MediaReferenceKind is Media. Null otherwise.");
-
-                    b.Property<string>("MediaFontKey")
-                        .HasMaxLength(200)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(200)")
-                        .HasColumnOrder(13)
-                        .HasComment("Font/icon key media source. Should be set only when MediaReferenceKind is Font.");
-
-                    b.Property<int>("MediaReferenceKind")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasDefaultValue(0)
-                        .HasColumnOrder(12)
-                        .HasComment("Discriminator that declares which media source field is active (None, Font, Media).");
-
-                    b.Property<string>("Nationality")
-                        .HasMaxLength(256)
-                        .IsUnicode(true)
-                        .HasColumnType("nvarchar(256)")
-                        .HasColumnOrder(16)
-                        .HasComment("Gets or sets the nationality or cultural origin.");
-
-                    b.Property<int>("RecordMutability")
-                        .HasColumnType("int")
-                        .HasColumnOrder(2)
-                        .HasComment("Who/what can mutate/change the record.");
-
-                    b.Property<int>("RecordState")
-                        .HasColumnType("int")
-                        .HasColumnOrder(3)
-                        .HasComment("The state of the Record in terms of persistence.");
-
-                    b.Property<string>("StateChangedByPrincipalId")
-                        .HasMaxLength(36)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(36)")
-                        .HasColumnOrder(9)
-                        .HasComment("Gets or sets the principal id who changed the state (nullable).");
-
-                    b.Property<DateTimeOffset?>("StateChangedOnDateTimeUtc")
-                        .HasColumnType("datetimeoffset")
-                        .HasColumnOrder(8)
-                        .HasComment("Gets or sets the date when record state changed (nullable for soft delete).");
-
-                    b.Property<DateTime>("SysEndTime")
-                        .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("datetime2")
-                        .HasColumnName("SysEndTime")
-                        .HasComment("Stores the Sys End Time value for the Discoverer Profile record.");
-
-                    b.Property<DateTime>("SysStartTime")
-                        .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("datetime2")
-                        .HasColumnName("SysStartTime")
-                        .HasComment("Stores the Sys Start Time value for the Discoverer Profile record.");
-
-                    b.Property<byte[]>("Timestamp")
-                        .IsConcurrencyToken()
-                        .IsRequired()
-                        .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("rowversion")
-                        .HasColumnOrder(1)
-                        .HasComment("Gets or sets the datastore concurrency check timestamp.");
-
-                    b.Property<string>("Title")
-                        .IsRequired()
-                        .HasMaxLength(128)
-                        .IsUnicode(true)
-                        .HasColumnType("nvarchar(128)")
-                        .HasColumnOrder(10)
-                        .HasComment("The (display) title.");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("Id")
-                        .IsUnique()
-                        .HasDatabaseName("IX_discoverer_profile_Id");
-
-                    b.HasIndex("MediaContentFK")
-                        .HasDatabaseName("IX_DiscovererProfile_MediaContentFK");
-
-                    b.HasIndex("RecordState")
-                        .HasDatabaseName("IX_discoverer_profile_RecordState");
-
-                    b.ToTable("discoverer_profile", "demos_profiles", t =>
-                        {
-                            t.HasComment("Represents a Discoverer profile — one who expands the boundaries of knowledge through exploration and inquiry, as described in Daniel J. Boorstin's The Discoverers.");
-                        });
-
-                    b.ToTable(tb => tb.IsTemporal(ttb =>
-                            {
-                                ttb.UseHistoryTable("discoverer_profileHistory", "demos_profiles");
-                                ttb
-                                    .HasPeriodStart("SysStartTime")
-                                    .HasColumnName("SysStartTime");
-                                ttb
-                                    .HasPeriodEnd("SysEndTime")
-                                    .HasColumnName("SysEndTime");
-                            }));
-                });
-
             modelBuilder.Entity("App.Modules.Demos.Domain.Domains.Discoveries.Structures.AtRest.Entities.Discovery", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1017,6 +627,11 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasColumnOrder(0)
                         .HasComment("Gets or sets the identifier.");
 
+                    b.Property<Guid?>("ClassificationLevelFK")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(10)
+                        .HasComment("The classification level of the record; null only on rows no rule covers.");
+
                     b.Property<string>("CreatedByPrincipalId")
                         .IsRequired()
                         .HasMaxLength(36)
@@ -1034,13 +649,15 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(4000)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(4000)")
-                        .HasColumnOrder(12)
+                        .HasColumnOrder(13)
                         .HasComment("The textual Description.");
 
-                    b.Property<Guid>("DiscovererProfileId")
+                    b.Property<Guid>("HomeContextFK")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(10)
-                        .HasComment("Opaque identifier for the related Discoverer Profile aggregate.");
+                        .HasDefaultValue(new Guid("ba5ec0de-0000-0000-0000-000000000001"))
+                        .HasColumnOrder(900)
+                        .HasComment("The principal id of the node the record lives in; roles held on it (or above it, and below) reach the record. Platform when nothing better is known.");
 
                     b.Property<string>("LastModifiedByPrincipalId")
                         .IsRequired()
@@ -1058,20 +675,20 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                     b.Property<double?>("Latitude")
                         .HasPrecision(10, 7)
                         .HasColumnType("float(10)")
-                        .HasColumnOrder(15)
+                        .HasColumnOrder(16)
                         .HasComment("Latitude coordinate of the discovery location.");
 
                     b.Property<string>("LocationName")
                         .HasMaxLength(512)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(512)")
-                        .HasColumnOrder(14)
+                        .HasColumnOrder(15)
                         .HasComment("Name of the location where the discovery occurred.");
 
                     b.Property<double?>("Longitude")
                         .HasPrecision(10, 7)
                         .HasColumnType("float(10)")
-                        .HasColumnOrder(16)
+                        .HasColumnOrder(17)
                         .HasComment("Longitude coordinate of the discovery location.");
 
                     b.Property<int>("RecordMutability")
@@ -1084,10 +701,22 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasColumnOrder(3)
                         .HasComment("The state of the Record in terms of persistence.");
 
+                    b.Property<Guid>("ReferenceContextFK")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasDefaultValue(new Guid("ba5ec0de-0000-0000-0000-000000000001"))
+                        .HasColumnOrder(901)
+                        .HasComment("The principal id of the node whose drop-down lists and settings the record uses; the home unless it says otherwise.");
+
+                    b.Property<Guid>("ReputationProfileId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(11)
+                        .HasComment("Opaque identifier for the related Reputation Profile aggregate.");
+
                     b.Property<string>("Significance")
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(max)")
-                        .HasColumnOrder(17)
+                        .HasColumnOrder(18)
                         .HasComment("Statement of historical or scientific significance.");
 
                     b.Property<string>("StateChangedByPrincipalId")
@@ -1127,18 +756,17 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(128)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(128)")
-                        .HasColumnOrder(11)
+                        .HasColumnOrder(12)
                         .HasComment("The (display) title.");
 
                     b.Property<int>("Year")
                         .HasColumnType("int")
-                        .HasColumnOrder(13)
+                        .HasColumnOrder(14)
                         .HasComment("Year of discovery. Negative = BCE.");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("DiscovererProfileId")
-                        .HasDatabaseName("IX_Discovery_DiscovererProfileId");
+                    b.HasIndex("ClassificationLevelFK");
 
                     b.HasIndex("Id")
                         .IsUnique()
@@ -1147,9 +775,36 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                     b.HasIndex("RecordState")
                         .HasDatabaseName("IX_discovery_RecordState");
 
+                    b.HasIndex("ReputationProfileId")
+                        .HasDatabaseName("IX_Discovery_ReputationProfileId");
+
+                    b.HasIndex("HomeContextFK", "ClassificationLevelFK", "CreatedOnUtc", "Id")
+                        .IsDescending(false, false, true, false)
+                        .HasDatabaseName("IX_Discovery_Access_HomeContextFK_Level_CreatedOnUtc")
+                        .HasFilter("[RecordState] = 4");
+
+                    b.HasIndex("HomeContextFK", "ClassificationLevelFK", "Title", "Id")
+                        .HasDatabaseName("IX_Discovery_Access_HomeContextFK_Level_Title")
+                        .HasFilter("[RecordState] = 4");
+
+                    b.HasIndex(new[] { "HomeContextFK", "ClassificationLevelFK", "CreatedOnUtc", "Id" }, "IX_Discovery_Access_Archived")
+                        .IsDescending(false, false, true, false)
+                        .HasFilter("[RecordState] = 5");
+
+                    b.HasIndex(new[] { "CreatedOnUtc", "Id" }, "IX_Discovery_Access_Walk_CreatedOnUtc")
+                        .IsDescending(true, false)
+                        .HasFilter("[RecordState] = 4");
+
+                    SqlServerIndexBuilderExtensions.IncludeProperties(b.HasIndex(new[] { "CreatedOnUtc", "Id" }, "IX_Discovery_Access_Walk_CreatedOnUtc"), new[] { "HomeContextFK", "ClassificationLevelFK" });
+
+                    b.HasIndex(new[] { "Title", "Id" }, "IX_Discovery_Access_Walk_Title")
+                        .HasFilter("[RecordState] = 4");
+
+                    SqlServerIndexBuilderExtensions.IncludeProperties(b.HasIndex(new[] { "Title", "Id" }, "IX_Discovery_Access_Walk_Title"), new[] { "HomeContextFK", "ClassificationLevelFK" });
+
                     b.ToTable("discovery", "demos_contributions", t =>
                         {
-                            t.HasComment("A specific discovery made by a DiscovererProfile.");
+                            t.HasComment("A specific discovery made by a Reputation Profile.");
                         });
 
                     b.ToTable(tb => tb.IsTemporal(ttb =>
@@ -1171,6 +826,11 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasColumnOrder(0)
                         .HasComment("Gets or sets the identifier.");
 
+                    b.Property<Guid?>("ClassificationLevelFK")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(10)
+                        .HasComment("The classification level of the record; null only on rows no rule covers.");
+
                     b.Property<string>("CreatedByPrincipalId")
                         .IsRequired()
                         .HasMaxLength(36)
@@ -1188,17 +848,24 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(4000)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(4000)")
-                        .HasColumnOrder(14)
+                        .HasColumnOrder(15)
                         .HasComment("The textual Description.");
 
                     b.Property<DateTimeOffset?>("FromUtc")
                         .HasColumnType("datetimeoffset")
-                        .HasColumnOrder(11)
+                        .HasColumnOrder(12)
                         .HasComment("Gets or sets the start datetime.");
+
+                    b.Property<Guid>("HomeContextFK")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasDefaultValue(new Guid("ba5ec0de-0000-0000-0000-000000000001"))
+                        .HasColumnOrder(900)
+                        .HasComment("The principal id of the node the record lives in; roles held on it (or above it, and below) reach the record. Platform when nothing better is known.");
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit")
-                        .HasColumnOrder(17)
+                        .HasColumnOrder(18)
                         .HasComment("Gets or sets whether this example is active.");
 
                     b.Property<string>("LastModifiedByPrincipalId")
@@ -1217,13 +884,13 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                     b.Property<double?>("Latitude")
                         .HasPrecision(10, 7)
                         .HasColumnType("float(10)")
-                        .HasColumnOrder(15)
+                        .HasColumnOrder(16)
                         .HasComment("Optional WGS84 latitude in degrees.");
 
                     b.Property<double?>("Longitude")
                         .HasPrecision(10, 7)
                         .HasColumnType("float(10)")
-                        .HasColumnOrder(16)
+                        .HasColumnOrder(17)
                         .HasComment("Optional WGS84 longitude in degrees.");
 
                     b.Property<int>("RecordMutability")
@@ -1235,6 +902,13 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasColumnType("int")
                         .HasColumnOrder(3)
                         .HasComment("The state of the Record in terms of persistence.");
+
+                    b.Property<Guid>("ReferenceContextFK")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasDefaultValue(new Guid("ba5ec0de-0000-0000-0000-000000000001"))
+                        .HasColumnOrder(901)
+                        .HasComment("The principal id of the node whose drop-down lists and settings the record uses; the home unless it says otherwise.");
 
                     b.Property<string>("StateChangedByPrincipalId")
                         .HasMaxLength(36)
@@ -1273,20 +947,22 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(128)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(128)")
-                        .HasColumnOrder(13)
+                        .HasColumnOrder(14)
                         .HasComment("The (display) title.");
 
                     b.Property<DateTimeOffset?>("ToUtc")
                         .HasColumnType("datetimeoffset")
-                        .HasColumnOrder(12)
+                        .HasColumnOrder(13)
                         .HasComment("Gets or sets the end datetime.");
 
                     b.Property<Guid>("WorkspaceFK")
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(10)
+                        .HasColumnOrder(11)
                         .HasComment("The FK of the related Workspace.");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ClassificationLevelFK");
 
                     b.HasIndex("FromUtc")
                         .HasDatabaseName("IX_ExampleA_FromUtc");
@@ -1303,6 +979,30 @@ namespace App.Modules.Demos.Infrastructure.Migrations
 
                     b.HasIndex("WorkspaceFK")
                         .HasDatabaseName("IX_ExampleA_WorkspaceFK");
+
+                    b.HasIndex("HomeContextFK", "ClassificationLevelFK", "CreatedOnUtc", "Id")
+                        .IsDescending(false, false, true, false)
+                        .HasDatabaseName("IX_ExampleA_Access_HomeContextFK_Level_CreatedOnUtc")
+                        .HasFilter("[RecordState] = 4");
+
+                    b.HasIndex("HomeContextFK", "ClassificationLevelFK", "Title", "Id")
+                        .HasDatabaseName("IX_ExampleA_Access_HomeContextFK_Level_Title")
+                        .HasFilter("[RecordState] = 4");
+
+                    b.HasIndex(new[] { "HomeContextFK", "ClassificationLevelFK", "CreatedOnUtc", "Id" }, "IX_ExampleA_Access_Archived")
+                        .IsDescending(false, false, true, false)
+                        .HasFilter("[RecordState] = 5");
+
+                    b.HasIndex(new[] { "CreatedOnUtc", "Id" }, "IX_ExampleA_Access_Walk_CreatedOnUtc")
+                        .IsDescending(true, false)
+                        .HasFilter("[RecordState] = 4");
+
+                    SqlServerIndexBuilderExtensions.IncludeProperties(b.HasIndex(new[] { "CreatedOnUtc", "Id" }, "IX_ExampleA_Access_Walk_CreatedOnUtc"), new[] { "HomeContextFK", "ClassificationLevelFK" });
+
+                    b.HasIndex(new[] { "Title", "Id" }, "IX_ExampleA_Access_Walk_Title")
+                        .HasFilter("[RecordState] = 4");
+
+                    SqlServerIndexBuilderExtensions.IncludeProperties(b.HasIndex(new[] { "Title", "Id" }, "IX_ExampleA_Access_Walk_Title"), new[] { "HomeContextFK", "ClassificationLevelFK" });
 
                     b.ToTable("example_a", "demos_examples", t =>
                         {
@@ -1328,6 +1028,11 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasColumnOrder(0)
                         .HasComment("Gets or sets the identifier.");
 
+                    b.Property<Guid?>("ClassificationLevelFK")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(10)
+                        .HasComment("The classification level of the record; null only on rows no rule covers.");
+
                     b.Property<string>("CreatedByPrincipalId")
                         .IsRequired()
                         .HasMaxLength(36)
@@ -1345,18 +1050,25 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(4000)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(4000)")
-                        .HasColumnOrder(15)
+                        .HasColumnOrder(16)
                         .HasComment("The textual Description.");
 
                     b.Property<Guid>("ExampleAId")
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(13)
+                        .HasColumnOrder(14)
                         .HasComment("Opaque identifier for the related Example A aggregate.");
 
                     b.Property<DateTimeOffset?>("FromUtc")
                         .HasColumnType("datetimeoffset")
-                        .HasColumnOrder(11)
+                        .HasColumnOrder(12)
                         .HasComment("Gets or sets the start datetime.");
+
+                    b.Property<Guid>("HomeContextFK")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasDefaultValue(new Guid("ba5ec0de-0000-0000-0000-000000000001"))
+                        .HasColumnOrder(900)
+                        .HasComment("The principal id of the node the record lives in; roles held on it (or above it, and below) reach the record. Platform when nothing better is known.");
 
                     b.Property<string>("LastModifiedByPrincipalId")
                         .IsRequired()
@@ -1374,13 +1086,13 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                     b.Property<double?>("Latitude")
                         .HasPrecision(10, 7)
                         .HasColumnType("float(10)")
-                        .HasColumnOrder(16)
+                        .HasColumnOrder(17)
                         .HasComment("Optional WGS84 latitude in degrees.");
 
                     b.Property<double?>("Longitude")
                         .HasPrecision(10, 7)
                         .HasColumnType("float(10)")
-                        .HasColumnOrder(17)
+                        .HasColumnOrder(18)
                         .HasComment("Optional WGS84 longitude in degrees.");
 
                     b.Property<string>("Name")
@@ -1388,7 +1100,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(128)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(128)")
-                        .HasColumnOrder(14)
+                        .HasColumnOrder(15)
                         .HasComment("The name of the model.");
 
                     b.Property<int>("RecordMutability")
@@ -1401,9 +1113,16 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasColumnOrder(3)
                         .HasComment("The state of the Record in terms of persistence.");
 
+                    b.Property<Guid>("ReferenceContextFK")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasDefaultValue(new Guid("ba5ec0de-0000-0000-0000-000000000001"))
+                        .HasColumnOrder(901)
+                        .HasComment("The principal id of the node whose drop-down lists and settings the record uses; the home unless it says otherwise.");
+
                     b.Property<int>("SortOrder")
                         .HasColumnType("int")
-                        .HasColumnOrder(18)
+                        .HasColumnOrder(19)
                         .HasComment("Gets or sets the deterministic display order within the parent.");
 
                     b.Property<string>("StateChangedByPrincipalId")
@@ -1440,15 +1159,17 @@ namespace App.Modules.Demos.Infrastructure.Migrations
 
                     b.Property<DateTimeOffset?>("ToUtc")
                         .HasColumnType("datetimeoffset")
-                        .HasColumnOrder(12)
+                        .HasColumnOrder(13)
                         .HasComment("Gets or sets the end datetime.");
 
                     b.Property<Guid>("WorkspaceFK")
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(10)
+                        .HasColumnOrder(11)
                         .HasComment("The FK of the related Workspace.");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ClassificationLevelFK");
 
                     b.HasIndex("ExampleAId")
                         .HasDatabaseName("IX_example_b_example_a_id");
@@ -1472,6 +1193,21 @@ namespace App.Modules.Demos.Infrastructure.Migrations
 
                     b.HasIndex("WorkspaceFK")
                         .HasDatabaseName("IX_ExampleB_WorkspaceFK");
+
+                    b.HasIndex("HomeContextFK", "ClassificationLevelFK", "CreatedOnUtc", "Id")
+                        .IsDescending(false, false, true, false)
+                        .HasDatabaseName("IX_ExampleB_Access_HomeContextFK_Level_CreatedOnUtc")
+                        .HasFilter("[RecordState] = 4");
+
+                    b.HasIndex(new[] { "HomeContextFK", "ClassificationLevelFK", "CreatedOnUtc", "Id" }, "IX_ExampleB_Access_Archived")
+                        .IsDescending(false, false, true, false)
+                        .HasFilter("[RecordState] = 5");
+
+                    b.HasIndex(new[] { "CreatedOnUtc", "Id" }, "IX_ExampleB_Access_Walk_CreatedOnUtc")
+                        .IsDescending(true, false)
+                        .HasFilter("[RecordState] = 4");
+
+                    SqlServerIndexBuilderExtensions.IncludeProperties(b.HasIndex(new[] { "CreatedOnUtc", "Id" }, "IX_ExampleB_Access_Walk_CreatedOnUtc"), new[] { "HomeContextFK", "ClassificationLevelFK" });
 
                     b.ToTable("example_b", "demos_examples", t =>
                         {
@@ -1532,20 +1268,10 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasColumnOrder(12)
                         .HasComment("Opaque identifier for the related Influenced Profile aggregate.");
 
-                    b.Property<Guid>("InfluencedProfileTypeId")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(13)
-                        .HasComment("Opaque identifier for the related Influenced Profile Type aggregate.");
-
                     b.Property<Guid>("InfluencerProfileId")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnOrder(10)
                         .HasComment("Opaque identifier for the related Influencer Profile aggregate.");
-
-                    b.Property<Guid>("InfluencerProfileTypeId")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(11)
-                        .HasComment("Opaque identifier for the related Influencer Profile Type aggregate.");
 
                     b.Property<string>("LastModifiedByPrincipalId")
                         .IsRequired()
@@ -1617,21 +1343,15 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                     b.HasIndex("InfluencedProfileId")
                         .HasDatabaseName("IX_Influence_InfluencedProfileId");
 
-                    b.HasIndex("InfluencedProfileTypeId")
-                        .HasDatabaseName("IX_Influence_InfluencedProfileTypeId");
-
                     b.HasIndex("InfluencerProfileId")
                         .HasDatabaseName("IX_Influence_InfluencerProfileId");
-
-                    b.HasIndex("InfluencerProfileTypeId")
-                        .HasDatabaseName("IX_Influence_InfluencerProfileTypeId");
 
                     b.HasIndex("RecordState")
                         .HasDatabaseName("IX_influence_RecordState");
 
                     b.ToTable("influence", "demos_relationships", t =>
                         {
-                            t.HasComment("Directional influence relationship between two historical profiles. Captures who influenced whom, the nature of that influence, and its strength. Both profile references are opaque boundary FKs — no navigation properties.");
+                            t.HasComment("Directional influence relationship between two Reputation Profiles. Captures who influenced whom, the nature of that influence, and its strength. Both profile references are opaque boundary ids (the same module, no navigation properties); the kind of person is no longer stored because the profile's tags say it.");
                         });
 
                     b.ToTable(tb => tb.IsTemporal(ttb =>
@@ -1703,6 +1423,13 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasColumnType("datetimeoffset")
                         .HasColumnOrder(21)
                         .HasComment("Gets or sets the start datetime.");
+
+                    b.Property<Guid>("HomeContextFK")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasDefaultValue(new Guid("ba5ec0de-0000-0000-0000-000000000001"))
+                        .HasColumnOrder(900)
+                        .HasComment("The principal id of the node the record lives in; roles held on it (or above it, and below) reach the record. Platform when nothing better is known.");
 
                     b.Property<string>("Key")
                         .IsRequired()
@@ -1912,6 +1639,13 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasColumnOrder(21)
                         .HasComment("Gets or sets the start datetime.");
 
+                    b.Property<Guid>("HomeContextFK")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasDefaultValue(new Guid("ba5ec0de-0000-0000-0000-000000000001"))
+                        .HasColumnOrder(900)
+                        .HasComment("The principal id of the node the record lives in; roles held on it (or above it, and below) reach the record. Platform when nothing better is known.");
+
                     b.Property<string>("Key")
                         .IsRequired()
                         .HasMaxLength(512)
@@ -2053,6 +1787,187 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                     b.ToTable(tb => tb.IsTemporal(ttb =>
                             {
                                 ttb.UseHistoryTable("influence_typeHistory", "demos_ref");
+                                ttb
+                                    .HasPeriodStart("SysStartTime")
+                                    .HasColumnName("SysStartTime");
+                                ttb
+                                    .HasPeriodEnd("SysEndTime")
+                                    .HasColumnName("SysEndTime");
+                            }));
+                });
+
+            modelBuilder.Entity("App.Modules.Demos.Domain.Domains.Registers.Models.RegisteredPupil", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(0)
+                        .HasComment("Gets or sets the identifier.");
+
+                    b.Property<Guid?>("ClassificationLevelFK")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(10)
+                        .HasComment("The classification level of the record; null only on rows no rule covers.");
+
+                    b.Property<string>("CreatedByPrincipalId")
+                        .IsRequired()
+                        .HasMaxLength(36)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(36)")
+                        .HasColumnOrder(5)
+                        .HasComment("Gets or sets the principal id who created the record.");
+
+                    b.Property<DateTimeOffset>("CreatedOnUtc")
+                        .HasColumnType("datetimeoffset")
+                        .HasColumnOrder(4)
+                        .HasComment("Gets or sets the UTC DateTime created on.");
+
+                    b.Property<string>("DateOfBirth")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .IsUnicode(true)
+                        .HasColumnType("nvarchar(16)")
+                        .HasColumnOrder(13)
+                        .HasComment("Date of birth, written yyyy-MM-dd, matched exactly.");
+
+                    b.Property<Guid>("HomeContextFK")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasDefaultValue(new Guid("ba5ec0de-0000-0000-0000-000000000001"))
+                        .HasColumnOrder(900)
+                        .HasComment("The principal id of the node the record lives in; roles held on it (or above it, and below) reach the record. Platform when nothing better is known.");
+
+                    b.Property<string>("LastModifiedByPrincipalId")
+                        .IsRequired()
+                        .HasMaxLength(36)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(36)")
+                        .HasColumnOrder(7)
+                        .HasComment("Gets or sets the principal id who last modified the record.");
+
+                    b.Property<DateTimeOffset>("LastModifiedOnUtc")
+                        .HasColumnType("datetimeoffset")
+                        .HasColumnOrder(6)
+                        .HasComment("Gets or sets the UTC DateTime when the record was last modified.");
+
+                    b.Property<string>("NationalNumber")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .IsUnicode(true)
+                        .HasColumnType("nvarchar(32)")
+                        .HasColumnOrder(12)
+                        .HasComment("The national pupil number.");
+
+                    b.Property<int>("RecordMutability")
+                        .HasColumnType("int")
+                        .HasColumnOrder(2)
+                        .HasComment("Who/what can mutate/change the record.");
+
+                    b.Property<int>("RecordState")
+                        .HasColumnType("int")
+                        .HasColumnOrder(3)
+                        .HasComment("The state of the Record in terms of persistence.");
+
+                    b.Property<Guid>("ReferenceContextFK")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasDefaultValue(new Guid("ba5ec0de-0000-0000-0000-000000000001"))
+                        .HasColumnOrder(901)
+                        .HasComment("The principal id of the node whose drop-down lists and settings the record uses; the home unless it says otherwise.");
+
+                    b.Property<Guid?>("RegisterAttributeFK")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(14)
+                        .HasComment("The region the pupil is filed under.");
+
+                    b.Property<string>("StateChangedByPrincipalId")
+                        .HasMaxLength(36)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(36)")
+                        .HasColumnOrder(9)
+                        .HasComment("Gets or sets the principal id who changed the state (nullable).");
+
+                    b.Property<DateTimeOffset?>("StateChangedOnDateTimeUtc")
+                        .HasColumnType("datetimeoffset")
+                        .HasColumnOrder(8)
+                        .HasComment("Gets or sets the date when record state changed (nullable for soft delete).");
+
+                    b.Property<DateTime>("SysEndTime")
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("datetime2")
+                        .HasColumnName("SysEndTime")
+                        .HasComment("Stores the Sys End Time value for the Registered Pupil record.");
+
+                    b.Property<DateTime>("SysStartTime")
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("datetime2")
+                        .HasColumnName("SysStartTime")
+                        .HasComment("Stores the Sys Start Time value for the Registered Pupil record.");
+
+                    b.Property<byte[]>("Timestamp")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion")
+                        .HasColumnOrder(1)
+                        .HasComment("Gets or sets the datastore concurrency check timestamp.");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .IsUnicode(true)
+                        .HasColumnType("nvarchar(256)")
+                        .HasColumnOrder(11)
+                        .HasComment("The pupil's name.");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClassificationLevelFK");
+
+                    b.HasIndex("Id")
+                        .IsUnique()
+                        .HasDatabaseName("IX_registered_pupils_Id");
+
+                    b.HasIndex("RecordState")
+                        .HasDatabaseName("IX_registered_pupils_RecordState");
+
+                    b.HasIndex("NationalNumber", "DateOfBirth")
+                        .HasDatabaseName("IX_RegisteredPupil_NationalNumber_DateOfBirth");
+
+                    b.HasIndex("HomeContextFK", "ClassificationLevelFK", "CreatedOnUtc", "Id")
+                        .IsDescending(false, false, true, false)
+                        .HasDatabaseName("IX_RegisteredPupil_Access_HomeContextFK_Level_CreatedOnUtc")
+                        .HasFilter("[RecordState] = 4");
+
+                    b.HasIndex("HomeContextFK", "ClassificationLevelFK", "Title", "Id")
+                        .HasDatabaseName("IX_RegisteredPupil_Access_HomeContextFK_Level_Title")
+                        .HasFilter("[RecordState] = 4");
+
+                    b.HasIndex("HomeContextFK", "RegisterAttributeFK", "ClassificationLevelFK", "Title")
+                        .HasDatabaseName("IX_RegisteredPupil_HomeContextFK_RegisterAttributeFK_ClassificationLevelFK_Title");
+
+                    b.HasIndex(new[] { "HomeContextFK", "ClassificationLevelFK", "CreatedOnUtc", "Id" }, "IX_RegisteredPupil_Access_Archived")
+                        .IsDescending(false, false, true, false)
+                        .HasFilter("[RecordState] = 5");
+
+                    b.HasIndex(new[] { "CreatedOnUtc", "Id" }, "IX_RegisteredPupil_Access_Walk_CreatedOnUtc")
+                        .IsDescending(true, false)
+                        .HasFilter("[RecordState] = 4");
+
+                    SqlServerIndexBuilderExtensions.IncludeProperties(b.HasIndex(new[] { "CreatedOnUtc", "Id" }, "IX_RegisteredPupil_Access_Walk_CreatedOnUtc"), new[] { "HomeContextFK", "ClassificationLevelFK" });
+
+                    b.HasIndex(new[] { "Title", "Id" }, "IX_RegisteredPupil_Access_Walk_Title")
+                        .HasFilter("[RecordState] = 4");
+
+                    SqlServerIndexBuilderExtensions.IncludeProperties(b.HasIndex(new[] { "Title", "Id" }, "IX_RegisteredPupil_Access_Walk_Title"), new[] { "HomeContextFK", "ClassificationLevelFK" });
+
+                    b.ToTable("registered_pupils", "demos_examples", t =>
+                        {
+                            t.HasComment("The example register (access plan step 19.4): a pupil held by one school, findable by another by exact details.");
+                        });
+
+                    b.ToTable(tb => tb.IsTemporal(ttb =>
+                            {
+                                ttb.UseHistoryTable("registered_pupilsHistory", "demos_examples");
                                 ttb
                                     .HasPeriodStart("SysStartTime")
                                     .HasColumnName("SysStartTime");
@@ -2220,11 +2135,211 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                             }));
                 });
 
-            modelBuilder.Entity("App.Modules.Demos.Domain.Domains.Structures.ReferenceData.ProfileTypeReferenceData", b =>
+            modelBuilder.Entity("App.Modules.Demos.Domain.Domains.Reputations.Structures.AtRest.Entities.Implementations.ReputationProfile", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(0)
+                        .HasComment("Gets or sets the identifier.");
+
+                    b.Property<Guid?>("ClassificationLevelFK")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(10)
+                        .HasComment("The classification level of the record; null only on rows no rule covers.");
+
+                    b.Property<string>("CreatedByPrincipalId")
+                        .IsRequired()
+                        .HasMaxLength(36)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(36)")
+                        .HasColumnOrder(5)
+                        .HasComment("Gets or sets the principal id who created the record.");
+
+                    b.Property<DateTimeOffset>("CreatedOnUtc")
+                        .HasColumnType("datetimeoffset")
+                        .HasColumnOrder(4)
+                        .HasComment("Gets or sets the UTC DateTime created on.");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(4000)
+                        .IsUnicode(true)
+                        .HasColumnType("nvarchar(4000)")
+                        .HasColumnOrder(12)
+                        .HasComment("The textual Description.");
+
+                    b.Property<int?>("EraFrom")
+                        .HasColumnType("int")
+                        .HasColumnOrder(17)
+                        .HasComment("Gets or sets the approximate start year of the person's active era. Negative means BCE.");
+
+                    b.Property<int?>("EraTo")
+                        .HasColumnType("int")
+                        .HasColumnOrder(18)
+                        .HasComment("Gets or sets the approximate end year of the person's active era. Negative means BCE.");
+
+                    b.Property<Guid>("HomeContextFK")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasDefaultValue(new Guid("ba5ec0de-0000-0000-0000-000000000001"))
+                        .HasColumnOrder(900)
+                        .HasComment("The principal id of the node the record lives in; roles held on it (or above it, and below) reach the record. Platform when nothing better is known.");
+
+                    b.Property<string>("LastModifiedByPrincipalId")
+                        .IsRequired()
+                        .HasMaxLength(36)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(36)")
+                        .HasColumnOrder(7)
+                        .HasComment("Gets or sets the principal id who last modified the record.");
+
+                    b.Property<DateTimeOffset>("LastModifiedOnUtc")
+                        .HasColumnType("datetimeoffset")
+                        .HasColumnOrder(6)
+                        .HasComment("Gets or sets the UTC DateTime when the record was last modified.");
+
+                    b.Property<Guid?>("MediaContentFK")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(15)
+                        .HasComment("FK to MediaContent when MediaReferenceKind is Media. Null otherwise.");
+
+                    b.Property<string>("MediaFontKey")
+                        .HasMaxLength(200)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(200)")
+                        .HasColumnOrder(14)
+                        .HasComment("Font/icon key media source. Should be set only when MediaReferenceKind is Font.");
+
+                    b.Property<int>("MediaReferenceKind")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(0)
+                        .HasColumnOrder(13)
+                        .HasComment("Discriminator that declares which media source field is active (None, Font, Media).");
+
+                    b.Property<string>("Nationality")
+                        .HasMaxLength(256)
+                        .IsUnicode(true)
+                        .HasColumnType("nvarchar(256)")
+                        .HasColumnOrder(16)
+                        .HasComment("Gets or sets the nationality or cultural origin.");
+
+                    b.Property<int>("RecordMutability")
+                        .HasColumnType("int")
+                        .HasColumnOrder(2)
+                        .HasComment("Who/what can mutate/change the record.");
+
+                    b.Property<int>("RecordState")
+                        .HasColumnType("int")
+                        .HasColumnOrder(3)
+                        .HasComment("The state of the Record in terms of persistence.");
+
+                    b.Property<Guid>("ReferenceContextFK")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasDefaultValue(new Guid("ba5ec0de-0000-0000-0000-000000000001"))
+                        .HasColumnOrder(901)
+                        .HasComment("The principal id of the node whose drop-down lists and settings the record uses; the home unless it says otherwise.");
+
+                    b.Property<string>("StateChangedByPrincipalId")
+                        .HasMaxLength(36)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(36)")
+                        .HasColumnOrder(9)
+                        .HasComment("Gets or sets the principal id who changed the state (nullable).");
+
+                    b.Property<DateTimeOffset?>("StateChangedOnDateTimeUtc")
+                        .HasColumnType("datetimeoffset")
+                        .HasColumnOrder(8)
+                        .HasComment("Gets or sets the date when record state changed (nullable for soft delete).");
+
+                    b.Property<DateTime>("SysEndTime")
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("datetime2")
+                        .HasColumnName("SysEndTime")
+                        .HasComment("Stores the Sys End Time value for the Reputation Profile record.");
+
+                    b.Property<DateTime>("SysStartTime")
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("datetime2")
+                        .HasColumnName("SysStartTime")
+                        .HasComment("Stores the Sys Start Time value for the Reputation Profile record.");
+
+                    b.Property<byte[]>("Timestamp")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion")
                         .HasColumnOrder(1)
+                        .HasComment("Gets or sets the datastore concurrency check timestamp.");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .IsUnicode(true)
+                        .HasColumnType("nvarchar(128)")
+                        .HasColumnOrder(11)
+                        .HasComment("The (display) title.");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClassificationLevelFK");
+
+                    b.HasIndex("Id")
+                        .IsUnique()
+                        .HasDatabaseName("IX_reputation_profile_Id");
+
+                    b.HasIndex("MediaContentFK")
+                        .HasDatabaseName("IX_ReputationProfile_MediaContentFK");
+
+                    b.HasIndex("RecordState")
+                        .HasDatabaseName("IX_reputation_profile_RecordState");
+
+                    b.HasIndex("HomeContextFK", "ClassificationLevelFK", "CreatedOnUtc", "Id")
+                        .IsDescending(false, false, true, false)
+                        .HasDatabaseName("IX_ReputationProfile_Access_HomeContextFK_Level_CreatedOnUtc")
+                        .HasFilter("[RecordState] = 4");
+
+                    b.HasIndex("HomeContextFK", "ClassificationLevelFK", "Title", "Id")
+                        .HasDatabaseName("IX_ReputationProfile_Access_HomeContextFK_Level_Title")
+                        .HasFilter("[RecordState] = 4");
+
+                    b.HasIndex(new[] { "HomeContextFK", "ClassificationLevelFK", "CreatedOnUtc", "Id" }, "IX_ReputationProfile_Access_Archived")
+                        .IsDescending(false, false, true, false)
+                        .HasFilter("[RecordState] = 5");
+
+                    b.HasIndex(new[] { "CreatedOnUtc", "Id" }, "IX_ReputationProfile_Access_Walk_CreatedOnUtc")
+                        .IsDescending(true, false)
+                        .HasFilter("[RecordState] = 4");
+
+                    SqlServerIndexBuilderExtensions.IncludeProperties(b.HasIndex(new[] { "CreatedOnUtc", "Id" }, "IX_ReputationProfile_Access_Walk_CreatedOnUtc"), new[] { "HomeContextFK", "ClassificationLevelFK" });
+
+                    b.HasIndex(new[] { "Title", "Id" }, "IX_ReputationProfile_Access_Walk_Title")
+                        .HasFilter("[RecordState] = 4");
+
+                    SqlServerIndexBuilderExtensions.IncludeProperties(b.HasIndex(new[] { "Title", "Id" }, "IX_ReputationProfile_Access_Walk_Title"), new[] { "HomeContextFK", "ClassificationLevelFK" });
+
+                    b.ToTable("reputation_profile", "demos_reputations", t =>
+                        {
+                            t.HasComment("One person's reputation story: who they were, when they lived, where they came from, and the tags that say what they were known for.");
+                        });
+
+                    b.ToTable(tb => tb.IsTemporal(ttb =>
+                            {
+                                ttb.UseHistoryTable("reputation_profileHistory", "demos_reputations");
+                                ttb
+                                    .HasPeriodStart("SysStartTime")
+                                    .HasColumnName("SysStartTime");
+                                ttb
+                                    .HasPeriodEnd("SysEndTime")
+                                    .HasColumnName("SysEndTime");
+                            }));
+                });
+
+            modelBuilder.Entity("App.Modules.Demos.Domain.Domains.Reputations.Structures.AtRest.Entities.Implementations.ReputationProfileTag", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(0)
                         .HasComment("Gets or sets the identifier.");
 
                     b.Property<string>("CreatedByPrincipalId")
@@ -2232,51 +2347,186 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(36)
                         .IsUnicode(false)
                         .HasColumnType("varchar(36)")
-                        .HasColumnOrder(28)
+                        .HasColumnOrder(5)
                         .HasComment("Gets or sets the principal id who created the record.");
 
                     b.Property<DateTimeOffset>("CreatedOnUtc")
                         .HasColumnType("datetimeoffset")
-                        .HasColumnOrder(27)
+                        .HasColumnOrder(4)
+                        .HasComment("Gets or sets the UTC DateTime created on.");
+
+                    b.Property<bool>("IsPublished")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false)
+                        .HasColumnOrder(12)
+                        .HasComment("Gets or sets whether the person chose to show this tag to everyone who can see the profile.");
+
+                    b.Property<string>("LastModifiedByPrincipalId")
+                        .IsRequired()
+                        .HasMaxLength(36)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(36)")
+                        .HasColumnOrder(7)
+                        .HasComment("Gets or sets the principal id who last modified the record.");
+
+                    b.Property<DateTimeOffset>("LastModifiedOnUtc")
+                        .HasColumnType("datetimeoffset")
+                        .HasColumnOrder(6)
+                        .HasComment("Gets or sets the UTC DateTime when the record was last modified.");
+
+                    b.Property<int>("RecordMutability")
+                        .HasColumnType("int")
+                        .HasColumnOrder(2)
+                        .HasComment("Who/what can mutate/change the record.");
+
+                    b.Property<int>("RecordState")
+                        .HasColumnType("int")
+                        .HasColumnOrder(3)
+                        .HasComment("The state of the Record in terms of persistence.");
+
+                    b.Property<Guid>("ReputationProfileFK")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(10)
+                        .HasComment("Gets or sets the foreign key.");
+
+                    b.Property<Guid>("ReputationTagFK")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(11)
+                        .HasComment("Gets or sets the foreign key.");
+
+                    b.Property<string>("StateChangedByPrincipalId")
+                        .HasMaxLength(36)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(36)")
+                        .HasColumnOrder(9)
+                        .HasComment("Gets or sets the principal id who changed the state (nullable).");
+
+                    b.Property<DateTimeOffset?>("StateChangedOnDateTimeUtc")
+                        .HasColumnType("datetimeoffset")
+                        .HasColumnOrder(8)
+                        .HasComment("Gets or sets the date when record state changed (nullable for soft delete).");
+
+                    b.Property<DateTime>("SysEndTime")
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("datetime2")
+                        .HasColumnName("SysEndTime")
+                        .HasComment("Stores the Sys End Time value for the Reputation Profile Tag record.");
+
+                    b.Property<DateTime>("SysStartTime")
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("datetime2")
+                        .HasColumnName("SysStartTime")
+                        .HasComment("Stores the Sys Start Time value for the Reputation Profile Tag record.");
+
+                    b.Property<byte[]>("Timestamp")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion")
+                        .HasColumnOrder(1)
+                        .HasComment("Gets or sets the datastore concurrency check timestamp.");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Id")
+                        .IsUnique()
+                        .HasDatabaseName("IX_reputation_profile_tag_Id");
+
+                    b.HasIndex("RecordState")
+                        .HasDatabaseName("IX_reputation_profile_tag_RecordState");
+
+                    b.HasIndex("ReputationTagFK")
+                        .HasDatabaseName("IX_ReputationProfileTag_ReputationTagFK");
+
+                    b.HasIndex("ReputationProfileFK", "ReputationTagFK")
+                        .IsUnique()
+                        .HasDatabaseName("UX_ReputationProfileTag_ReputationProfileFK_ReputationTagFK");
+
+                    b.ToTable("reputation_profile_tag", "demos_reputations", t =>
+                        {
+                            t.HasComment("The fact that one Reputation Profile carries one Reputation Tag, and whether the person has chosen to show it.");
+                        });
+
+                    b.ToTable(tb => tb.IsTemporal(ttb =>
+                            {
+                                ttb.UseHistoryTable("reputation_profile_tagHistory", "demos_reputations");
+                                ttb
+                                    .HasPeriodStart("SysStartTime")
+                                    .HasColumnName("SysStartTime");
+                                ttb
+                                    .HasPeriodEnd("SysEndTime")
+                                    .HasColumnName("SysEndTime");
+                            }));
+                });
+
+            modelBuilder.Entity("App.Modules.Demos.Domain.Domains.Reputations.Structures.AtRest.Entities.Implementations.ReputationTag", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(0)
+                        .HasComment("Gets or sets the identifier.");
+
+                    b.Property<Guid?>("ClassificationLevelFK")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(10)
+                        .HasComment("The classification level of the record; null only on rows no rule covers.");
+
+                    b.Property<string>("CollectionTitle")
+                        .HasMaxLength(128)
+                        .IsUnicode(true)
+                        .HasColumnType("nvarchar(128)")
+                        .HasColumnOrder(16)
+                        .HasComment("Gets or sets the plural wording used as a page title (for example \"Seekers\"); null means the tag's own title is used instead.");
+
+                    b.Property<string>("CreatedByPrincipalId")
+                        .IsRequired()
+                        .HasMaxLength(36)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(36)")
+                        .HasColumnOrder(5)
+                        .HasComment("Gets or sets the principal id who created the record.");
+
+                    b.Property<DateTimeOffset>("CreatedOnUtc")
+                        .HasColumnType("datetimeoffset")
+                        .HasColumnOrder(4)
                         .HasComment("Gets or sets the UTC DateTime created on.");
 
                     b.Property<string>("Description")
                         .HasMaxLength(4000)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(4000)")
-                        .HasColumnOrder(14)
+                        .HasColumnOrder(13)
                         .HasComment("The textual Description.");
 
-                    b.Property<int>("DisplayOrderHint")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasDefaultValue(0)
-                        .HasColumnOrder(19)
-                        .HasComment("A Hint to the Interface (UI/API) to organise item order on initial display. Non-unique. May be overridden by MRU settings.");
-
-                    b.Property<string>("DisplayStyleHint")
-                        .HasMaxLength(64)
+                    b.Property<string>("DisplayPath")
+                        .IsRequired()
+                        .HasMaxLength(512)
                         .IsUnicode(true)
-                        .HasColumnType("nvarchar(64)")
+                        .HasColumnType("nvarchar(512)")
                         .HasColumnOrder(18)
-                        .HasComment("A Hint on how to display the item. Consider using the field for a Classname that will mean something to the UX interface.");
+                        .HasComment("Gets or sets the titles from the top down for people to read (for example Seekers > Believers).");
 
                     b.Property<bool>("Enabled")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bit")
                         .HasDefaultValue(true)
-                        .HasColumnOrder(12)
+                        .HasColumnOrder(14)
                         .HasComment("Get/Set whether the entity is enabled or not.");
 
-                    b.Property<int?>("EnumValue")
-                        .HasColumnType("int")
-                        .HasColumnOrder(23)
-                        .HasComment("The integer value from the enum. For system-seeded records, this matches the enum value exactly.");
+                    b.Property<Guid>("HomeContextFK")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasDefaultValue(new Guid("ba5ec0de-0000-0000-0000-000000000001"))
+                        .HasColumnOrder(900)
+                        .HasComment("The principal id of the node the record lives in; roles held on it (or above it, and below) reach the record. Platform when nothing better is known.");
 
-                    b.Property<DateTimeOffset?>("FromUtc")
-                        .HasColumnType("datetimeoffset")
-                        .HasColumnOrder(21)
-                        .HasComment("Gets or sets the start datetime.");
+                    b.Property<bool>("IsPrivateByDefault")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false)
+                        .HasColumnOrder(19)
+                        .HasComment("Gets or sets whether a profile's use of this tag starts private until its owner publishes it.");
 
                     b.Property<string>("Key")
                         .IsRequired()
@@ -2291,73 +2541,74 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(36)
                         .IsUnicode(false)
                         .HasColumnType("varchar(36)")
-                        .HasColumnOrder(30)
+                        .HasColumnOrder(7)
                         .HasComment("Gets or sets the principal id who last modified the record.");
 
                     b.Property<DateTimeOffset>("LastModifiedOnUtc")
                         .HasColumnType("datetimeoffset")
-                        .HasColumnOrder(29)
+                        .HasColumnOrder(6)
                         .HasComment("Gets or sets the UTC DateTime when the record was last modified.");
 
-                    b.Property<Guid?>("MediaContentFK")
+                    b.Property<Guid?>("ParentFK")
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(17)
-                        .HasComment("FK to MediaContent when MediaReferenceKind is Media. Null otherwise.");
-
-                    b.Property<string>("MediaFontKey")
-                        .HasMaxLength(200)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(200)")
-                        .HasColumnOrder(16)
-                        .HasComment("Font/icon key media source. Should be set only when MediaReferenceKind is Font.");
-
-                    b.Property<int>("MediaReferenceKind")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasDefaultValue(0)
                         .HasColumnOrder(15)
-                        .HasComment("Discriminator that declares which media source field is active (None, Font, Media).");
+                        .HasComment("The FK of the record's parent record -- if there is one.");
+
+                    b.Property<string>("Path")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .IsUnicode(true)
+                        .HasColumnType("nvarchar(256)")
+                        .HasColumnOrder(17)
+                        .HasComment("Gets or sets the stored keys from the top down, each followed by the path separator (for example /seekers/believers/).");
 
                     b.Property<int>("RecordMutability")
                         .HasColumnType("int")
-                        .HasColumnOrder(25)
+                        .HasColumnOrder(2)
                         .HasComment("Who/what can mutate/change the record.");
 
                     b.Property<int>("RecordState")
                         .HasColumnType("int")
-                        .HasColumnOrder(26)
+                        .HasColumnOrder(3)
                         .HasComment("The state of the Record in terms of persistence.");
+
+                    b.Property<Guid>("ReferenceContextFK")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasDefaultValue(new Guid("ba5ec0de-0000-0000-0000-000000000001"))
+                        .HasColumnOrder(901)
+                        .HasComment("The principal id of the node whose drop-down lists and settings the record uses; the home unless it says otherwise.");
 
                     b.Property<string>("StateChangedByPrincipalId")
                         .HasMaxLength(36)
                         .IsUnicode(false)
                         .HasColumnType("varchar(36)")
-                        .HasColumnOrder(32)
+                        .HasColumnOrder(9)
                         .HasComment("Gets or sets the principal id who changed the state (nullable).");
 
                     b.Property<DateTimeOffset?>("StateChangedOnDateTimeUtc")
                         .HasColumnType("datetimeoffset")
-                        .HasColumnOrder(31)
+                        .HasColumnOrder(8)
                         .HasComment("Gets or sets the date when record state changed (nullable for soft delete).");
 
                     b.Property<DateTime>("SysEndTime")
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("datetime2")
                         .HasColumnName("SysEndTime")
-                        .HasComment("Stores the Sys End Time value for the Profile Type Reference Data record.");
+                        .HasComment("Stores the Sys End Time value for the Reputation Tag record.");
 
                     b.Property<DateTime>("SysStartTime")
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("datetime2")
                         .HasColumnName("SysStartTime")
-                        .HasComment("Stores the Sys Start Time value for the Profile Type Reference Data record.");
+                        .HasComment("Stores the Sys Start Time value for the Reputation Tag record.");
 
                     b.Property<byte[]>("Timestamp")
                         .IsConcurrencyToken()
                         .IsRequired()
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion")
-                        .HasColumnOrder(24)
+                        .HasColumnOrder(1)
                         .HasComment("Gets or sets the datastore concurrency check timestamp.");
 
                     b.Property<string>("Title")
@@ -2365,60 +2616,66 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(128)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(128)")
-                        .HasColumnOrder(13)
+                        .HasColumnOrder(12)
                         .HasComment("The (display) title.");
-
-                    b.Property<DateTimeOffset?>("ToUtc")
-                        .HasColumnType("datetimeoffset")
-                        .HasColumnOrder(22)
-                        .HasComment("Gets or sets the end datetime.");
-
-                    b.Property<string>("Value")
-                        .IsRequired()
-                        .HasMaxLength(256)
-                        .IsUnicode(true)
-                        .HasColumnType("nvarchar(256)")
-                        .HasColumnOrder(20)
-                        .HasComment("Stores the Value value for the Profile Type Reference Data record.");
 
                     b.HasKey("Id");
 
+                    b.HasIndex("ClassificationLevelFK");
+
                     b.HasIndex("Enabled")
-                        .HasDatabaseName("IX_ProfileTypeReferenceData_Enabled");
-
-                    b.HasIndex("EnumValue")
-                        .IsUnique()
-                        .HasDatabaseName("IX_profile_type_EnumValue")
-                        .HasFilter("[EnumValue] IS NOT NULL");
-
-                    b.HasIndex("FromUtc")
-                        .HasDatabaseName("IX_ProfileTypeReferenceData_FromUtc");
+                        .HasDatabaseName("IX_ReputationTag_Enabled");
 
                     b.HasIndex("Id")
                         .IsUnique()
-                        .HasDatabaseName("IX_profile_type_Id");
+                        .HasDatabaseName("IX_reputation_tag_Id");
 
                     b.HasIndex("Key")
                         .IsUnique()
-                        .HasDatabaseName("IX_ProfileTypeReferenceData_Key");
+                        .HasDatabaseName("IX_ReputationTag_Key");
 
-                    b.HasIndex("MediaContentFK")
-                        .HasDatabaseName("IX_ProfileTypeReferenceData_MediaContentFK");
+                    b.HasIndex("ParentFK")
+                        .HasDatabaseName("IX_ReputationTag_ParentFK");
+
+                    b.HasIndex("Path")
+                        .IsUnique()
+                        .HasDatabaseName("UX_ReputationTag_Path");
 
                     b.HasIndex("RecordState")
-                        .HasDatabaseName("IX_profile_type_RecordState");
+                        .HasDatabaseName("IX_reputation_tag_RecordState");
 
-                    b.HasIndex("ToUtc")
-                        .HasDatabaseName("IX_ProfileTypeReferenceData_ToUtc");
+                    b.HasIndex("HomeContextFK", "ClassificationLevelFK", "CreatedOnUtc", "Id")
+                        .IsDescending(false, false, true, false)
+                        .HasDatabaseName("IX_ReputationTag_Access_HomeContextFK_Level_CreatedOnUtc")
+                        .HasFilter("[RecordState] = 4");
 
-                    b.ToTable("profile_type", "demos_ref", t =>
+                    b.HasIndex("HomeContextFK", "ClassificationLevelFK", "Title", "Id")
+                        .HasDatabaseName("IX_ReputationTag_Access_HomeContextFK_Level_Title")
+                        .HasFilter("[RecordState] = 4");
+
+                    b.HasIndex(new[] { "HomeContextFK", "ClassificationLevelFK", "CreatedOnUtc", "Id" }, "IX_ReputationTag_Access_Archived")
+                        .IsDescending(false, false, true, false)
+                        .HasFilter("[RecordState] = 5");
+
+                    b.HasIndex(new[] { "CreatedOnUtc", "Id" }, "IX_ReputationTag_Access_Walk_CreatedOnUtc")
+                        .IsDescending(true, false)
+                        .HasFilter("[RecordState] = 4");
+
+                    SqlServerIndexBuilderExtensions.IncludeProperties(b.HasIndex(new[] { "CreatedOnUtc", "Id" }, "IX_ReputationTag_Access_Walk_CreatedOnUtc"), new[] { "HomeContextFK", "ClassificationLevelFK" });
+
+                    b.HasIndex(new[] { "Title", "Id" }, "IX_ReputationTag_Access_Walk_Title")
+                        .HasFilter("[RecordState] = 4");
+
+                    SqlServerIndexBuilderExtensions.IncludeProperties(b.HasIndex(new[] { "Title", "Id" }, "IX_ReputationTag_Access_Walk_Title"), new[] { "HomeContextFK", "ClassificationLevelFK" });
+
+                    b.ToTable("reputation_tag", "demos_reputations", t =>
                         {
-                            t.HasComment("Reference data entity representing a profile type within the Boorstin Trilogy classification (Discoverer, Creator, Believer). Converts the enum into a reference data table so that referential integrity can be enforced at the database level and UX can display profile type labels dynamically. Deterministic GUIDs: System-seeded entries use GUIDs derived from the enum integer value via DeterministicGuid.FromEnum.");
+                            t.HasComment("One word in the tree of things a person may be known for, such as Creators, Seekers, Believers or Stoics.");
                         });
 
                     b.ToTable(tb => tb.IsTemporal(ttb =>
                             {
-                                ttb.UseHistoryTable("profile_typeHistory", "demos_ref");
+                                ttb.UseHistoryTable("reputation_tagHistory", "demos_reputations");
                                 ttb
                                     .HasPeriodStart("SysStartTime")
                                     .HasColumnName("SysStartTime");
@@ -2426,6 +2683,230 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                                     .HasPeriodEnd("SysEndTime")
                                     .HasColumnName("SysEndTime");
                             }));
+                });
+
+            modelBuilder.Entity("App.Modules.Sys.Domain.Domains.Access.Models.AccessGrantLimitValue", b =>
+                {
+                    b.Property<Guid>("GrantFK")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(0)
+                        .HasComment("The role grant.");
+
+                    b.Property<Guid>("ValueId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(1)
+                        .HasComment("The reference value the grant reaches.");
+
+                    b.HasKey("GrantFK", "ValueId");
+
+                    b.ToTable("AccessGrantLimitValues", "sys_core", t =>
+                        {
+                            t.ExcludeFromMigrations();
+
+                            t.HasComment("One attribute value a role grant is limited to (plan step 19.1).");
+                        });
+                });
+
+            modelBuilder.Entity("App.Modules.Sys.Domain.Domains.Access.Models.AccessNodeKey", b =>
+                {
+                    b.Property<Guid>("IdentityPrincipalFK")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(0)
+                        .HasComment("The person or work identity that holds the role.");
+
+                    b.Property<Guid>("HomePrincipalFK")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(1)
+                        .HasComment("The home the role reaches.");
+
+                    b.Property<Guid>("GrantFK")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(2)
+                        .HasComment("The grant this row was worked out from.");
+
+                    b.Property<DateTimeOffset>("EffectiveFromUtc")
+                        .HasColumnType("datetimeoffset")
+                        .HasColumnOrder(4)
+                        .HasComment("When the right starts (UTC).");
+
+                    b.Property<DateTimeOffset>("ExpiresAtUtc")
+                        .HasColumnType("datetimeoffset")
+                        .HasColumnOrder(5)
+                        .HasComment("When the right ends (UTC): it stops on that instant without any job running.");
+
+                    b.Property<Guid>("RoleDefinitionFK")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(3)
+                        .HasComment("The role.");
+
+                    b.HasKey("IdentityPrincipalFK", "HomePrincipalFK", "GrantFK");
+
+                    b.HasIndex("GrantFK")
+                        .HasDatabaseName("IX_AccessNodeKey_GrantFK");
+
+                    b.HasIndex("HomePrincipalFK", "IdentityPrincipalFK")
+                        .HasDatabaseName("IX_AccessNodeKey_HomePrincipalFK_IdentityPrincipalFK");
+
+                    SqlServerIndexBuilderExtensions.IncludeProperties(b.HasIndex("HomePrincipalFK", "IdentityPrincipalFK"), new[] { "RoleDefinitionFK", "EffectiveFromUtc", "ExpiresAtUtc" });
+
+                    b.ToTable("AccessNodeKeys", "sys_core", t =>
+                        {
+                            t.ExcludeFromMigrations();
+
+                            t.HasComment("One person's right to one home through one role, worked out from a live role grant.");
+                        });
+                });
+
+            modelBuilder.Entity("App.Modules.Sys.Domain.Domains.Access.Models.AccessRoleAction", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(0)
+                        .HasComment("A surrogate id so one role can hold several rows (one per type and level rule).");
+
+                    b.Property<int?>("MaxLevelRank")
+                        .HasColumnType("int")
+                        .HasColumnOrder(5)
+                        .HasComment("The highest classification rank opened on the ladder, or null for none.");
+
+                    b.Property<bool>("OwnOnly")
+                        .HasColumnType("bit")
+                        .HasColumnOrder(4)
+                        .HasComment("True when the action is allowed only on records the holder created.");
+
+                    b.Property<string>("RecordTypeKey")
+                        .HasMaxLength(256)
+                        .IsUnicode(true)
+                        .HasColumnType("nvarchar(256)")
+                        .HasColumnOrder(2)
+                        .HasComment("The registered record type, or null for every type.");
+
+                    b.Property<Guid>("RoleDefinitionFK")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(1)
+                        .HasComment("The role.");
+
+                    b.Property<Guid?>("SpecificLevelFK")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(6)
+                        .HasComment("One classification level outside the ladder that the role opens, or null.");
+
+                    b.Property<Guid>("StandardActionFK")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(3)
+                        .HasComment("The standard action allowed ().");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RoleDefinitionFK", "StandardActionFK")
+                        .HasDatabaseName("IX_AccessRoleAction_RoleDefinitionFK_StandardActionFK");
+
+                    SqlServerIndexBuilderExtensions.IncludeProperties(b.HasIndex("RoleDefinitionFK", "StandardActionFK"), new[] { "RecordTypeKey", "OwnOnly", "MaxLevelRank", "SpecificLevelFK" });
+
+                    b.ToTable("AccessRoleActions", "sys_core", t =>
+                        {
+                            t.ExcludeFromMigrations();
+
+                            t.HasComment("What a role allows on one record type (or on every type), and up to which classification level.");
+                        });
+                });
+
+            modelBuilder.Entity("App.Modules.Sys.Shared.Domains.Access.Models.RecordShareRow", b =>
+                {
+                    b.Property<Guid>("GrantFK")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(0)
+                        .HasComment("The grant this row was worked out from.");
+
+                    b.Property<Guid>("RecordId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(1)
+                        .HasComment("The shared record.");
+
+                    b.Property<Guid>("AudiencePrincipalFK")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(2)
+                        .HasComment("Who it is shared to: a person, a work identity or a group node.");
+
+                    b.Property<Guid?>("ClassificationLevelFK")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(6)
+                        .HasComment("The record's classification level now.");
+
+                    b.Property<DateTimeOffset>("CreatedOnUtc")
+                        .HasColumnType("datetimeoffset")
+                        .HasColumnOrder(12)
+                        .HasComment("When the record was created.");
+
+                    b.Property<DateTimeOffset>("EffectiveFromUtc")
+                        .HasColumnType("datetimeoffset")
+                        .HasColumnOrder(9)
+                        .HasComment("When the share starts.");
+
+                    b.Property<DateTimeOffset?>("ExpiresAtUtc")
+                        .HasColumnType("datetimeoffset")
+                        .HasColumnOrder(10)
+                        .HasComment("When the share ends, if it does.");
+
+                    b.Property<bool>("IsOpen")
+                        .HasColumnType("bit")
+                        .HasColumnOrder(8)
+                        .HasComment("True while the record is active and within the level the share opens; false keeps the row but hides it from lists.");
+
+                    b.Property<DateTimeOffset>("LastModifiedOnUtc")
+                        .HasColumnType("datetimeoffset")
+                        .HasColumnOrder(13)
+                        .HasComment("When the record last changed.");
+
+                    b.Property<Guid?>("OpensToLevelFK")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(7)
+                        .HasComment("The highest classification level the share opens.");
+
+                    b.Property<Guid>("ReachFK")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(3)
+                        .HasComment("How widely the audience reaches (the reference row of the access reach: individual, members, within, members and guests).");
+
+                    b.Property<string>("RecordTypeKey")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .IsUnicode(true)
+                        .HasColumnType("nvarchar(256)")
+                        .HasColumnOrder(4)
+                        .HasComment("The registered record type of the shared record, as it appears in a stored permission key.");
+
+                    b.Property<Guid>("RoleDefinitionFK")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnOrder(5)
+                        .HasComment("The record role whose actions the share allows; a group share carries the viewing role until each member accepts more.");
+
+                    b.Property<string>("Title")
+                        .HasMaxLength(256)
+                        .IsUnicode(true)
+                        .HasColumnType("nvarchar(256)")
+                        .HasColumnOrder(11)
+                        .HasComment("The record's title, shortened, so a list sorts shares without joining the record.");
+
+                    b.HasKey("GrantFK", "RecordId");
+
+                    b.HasIndex("RecordId", "GrantFK")
+                        .HasDatabaseName("IX_RecordShare_Record_Grant");
+
+                    b.HasIndex("AudiencePrincipalFK", "RecordTypeKey", "ReachFK", "CreatedOnUtc", "RecordId")
+                        .IsDescending(false, false, false, true, false)
+                        .HasDatabaseName("IX_RecordShare_Audience_Type_Reach_CreatedOnUtc")
+                        .HasFilter("[IsOpen] = 1");
+
+                    b.HasIndex("AudiencePrincipalFK", "RecordTypeKey", "ReachFK", "Title", "RecordId")
+                        .HasDatabaseName("IX_RecordShare_Audience_Type_Reach_Title")
+                        .HasFilter("[IsOpen] = 1");
+
+                    b.ToTable("RecordShares", "demos", t =>
+                        {
+                            t.HasComment("One record shared to one audience, written next to the record so a list can find \"shared with me\" by seeking an index.");
+                        });
                 });
 
             modelBuilder.Entity("App.Modules.Sys.Shared.Domains.Infrastructure.Models.Implementations.MediaContent", b =>
@@ -2439,6 +2920,10 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)")
                         .HasComment("The blob path for the default (culture-neutral) content, including the container prefix (e.g. \"media-signed/agreements/agreements/{guid}.md\").");
+
+                    b.Property<Guid?>("ClassificationLevelFK")
+                        .HasColumnType("uniqueidentifier")
+                        .HasComment("FK to the applied ClassificationLevel, or null when the entity is unclassified.");
 
                     b.Property<string>("ContentHash")
                         .IsRequired()
@@ -2468,6 +2953,10 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasColumnType("nvarchar(max)")
                         .HasComment("The textual Description. Note that it records put Descriptions in DBs makes it harder to be international later. Consider using the field for a token that a post processor could recognise and replace with a localised text resource.");
 
+                    b.Property<Guid>("HomeContextFK")
+                        .HasColumnType("uniqueidentifier")
+                        .HasComment("Where the record lives. Starts at Platform and is set to the real home when the record is first saved, from its [HomedAt] declaration and the caller's hat; moved only inside HomeMoveScope.");
+
                     b.Property<string>("Key")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)")
@@ -2494,6 +2983,10 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                     b.Property<int>("RecordState")
                         .HasColumnType("int")
                         .HasComment("The state of the Record in terms of persistence.");
+
+                    b.Property<Guid>("ReferenceContextFK")
+                        .HasColumnType("uniqueidentifier")
+                        .HasComment("The node whose lists and settings the record uses. Starts at Platform; when first saved it takes the home.");
 
                     b.Property<string>("StateChangedByPrincipalId")
                         .HasColumnType("nvarchar(max)")
@@ -2548,37 +3041,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                             }));
                 });
 
-            modelBuilder.Entity("App.Modules.Demos.Domain.Domains.Beliefs.Models.BelieverProfile", b =>
-                {
-                    b.HasOne("App.Modules.Sys.Shared.Domains.Infrastructure.Models.Implementations.MediaContent", "MediaContent")
-                        .WithMany()
-                        .HasForeignKey("MediaContentFK")
-                        .OnDelete(DeleteBehavior.SetNull);
-
-                    b.Navigation("MediaContent");
-                });
-
             modelBuilder.Entity("App.Modules.Demos.Domain.Domains.Creations.Structures.AtRest.Models.CreativeMediumReferenceData", b =>
-                {
-                    b.HasOne("App.Modules.Sys.Shared.Domains.Infrastructure.Models.Implementations.MediaContent", "MediaContent")
-                        .WithMany()
-                        .HasForeignKey("MediaContentFK")
-                        .OnDelete(DeleteBehavior.SetNull);
-
-                    b.Navigation("MediaContent");
-                });
-
-            modelBuilder.Entity("App.Modules.Demos.Domain.Domains.Creations.Structures.AtRest.Models.CreatorProfile", b =>
-                {
-                    b.HasOne("App.Modules.Sys.Shared.Domains.Infrastructure.Models.Implementations.MediaContent", "MediaContent")
-                        .WithMany()
-                        .HasForeignKey("MediaContentFK")
-                        .OnDelete(DeleteBehavior.SetNull);
-
-                    b.Navigation("MediaContent");
-                });
-
-            modelBuilder.Entity("App.Modules.Demos.Domain.Domains.Discoverers.Structures.AtRest.DiscovererProfile", b =>
                 {
                     b.HasOne("App.Modules.Sys.Shared.Domains.Infrastructure.Models.Implementations.MediaContent", "MediaContent")
                         .WithMany()
@@ -2608,7 +3071,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                     b.Navigation("MediaContent");
                 });
 
-            modelBuilder.Entity("App.Modules.Demos.Domain.Domains.Structures.ReferenceData.ProfileTypeReferenceData", b =>
+            modelBuilder.Entity("App.Modules.Demos.Domain.Domains.Reputations.Structures.AtRest.Entities.Implementations.ReputationProfile", b =>
                 {
                     b.HasOne("App.Modules.Sys.Shared.Domains.Infrastructure.Models.Implementations.MediaContent", "MediaContent")
                         .WithMany()
@@ -2616,6 +3079,35 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("MediaContent");
+                });
+
+            modelBuilder.Entity("App.Modules.Demos.Domain.Domains.Reputations.Structures.AtRest.Entities.Implementations.ReputationProfileTag", b =>
+                {
+                    b.HasOne("App.Modules.Demos.Domain.Domains.Reputations.Structures.AtRest.Entities.Implementations.ReputationProfile", "ReputationProfile")
+                        .WithMany()
+                        .HasForeignKey("ReputationProfileFK")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("App.Modules.Demos.Domain.Domains.Reputations.Structures.AtRest.Entities.Implementations.ReputationTag", "ReputationTag")
+                        .WithMany()
+                        .HasForeignKey("ReputationTagFK")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("ReputationProfile");
+
+                    b.Navigation("ReputationTag");
+                });
+
+            modelBuilder.Entity("App.Modules.Demos.Domain.Domains.Reputations.Structures.AtRest.Entities.Implementations.ReputationTag", b =>
+                {
+                    b.HasOne("App.Modules.Demos.Domain.Domains.Reputations.Structures.AtRest.Entities.Implementations.ReputationTag", "Parent")
+                        .WithMany("Children")
+                        .HasForeignKey("ParentFK")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Parent");
                 });
 
             modelBuilder.Entity("App.Modules.Sys.Shared.Domains.Infrastructure.Models.Implementations.MediaContent", b =>
@@ -2678,6 +3170,11 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         });
 
                     b.Navigation("IntrinsicDimensions");
+                });
+
+            modelBuilder.Entity("App.Modules.Demos.Domain.Domains.Reputations.Structures.AtRest.Entities.Implementations.ReputationTag", b =>
+                {
+                    b.Navigation("Children");
                 });
 #pragma warning restore 612, 618
         }

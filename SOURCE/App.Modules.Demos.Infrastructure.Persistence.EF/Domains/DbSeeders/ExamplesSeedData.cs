@@ -59,6 +59,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 {
                     Id = CreateExampleAId(index),
                     WorkspaceFK = MachineBrainsWorkspaceId,
+                    HomeContextFK = MachineBrainsWorkspaceId,
                     Title = $"{region} {operationType} {index:00}",
                     Description = $"Field team itinerary for a {operationType} across {region}. Confirm the route, crew handover and arrival evidence.",
                     FromUtc = fromUtc,
@@ -74,6 +75,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 {
                     Id = ExampleAInactiveId,
                     WorkspaceFK = MachineBrainsWorkspaceId,
+                    HomeContextFK = MachineBrainsWorkspaceId,
                     Title = "ExampleA.Inactive",
                     Description = "A deterministic inactive row that must not enter the Browse projection.",
                     IsActive = false
@@ -82,6 +84,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 {
                     Id = ExampleAOutsideMembershipId,
                     WorkspaceFK = CloudOpsWorkspaceId,
+                    HomeContextFK = CloudOpsWorkspaceId,
                     Title = "ExampleA.OutsideMembership",
                     Description = "A deterministic parent used to prove authenticated non-member exclusion.",
                     IsActive = true
@@ -102,6 +105,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 {
                     Id = CreateExampleBId(index, 1),
                     WorkspaceFK = MachineBrainsWorkspaceId,
+                    HomeContextFK = MachineBrainsWorkspaceId,
                     ExampleAId = parentId,
                     Name = $"Arrival and crew handover {index:00}",
                     Description = "Confirm arrival, unload equipment and record the next crew handover.",
@@ -115,6 +119,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 {
                     Id = CreateExampleBId(index, 2),
                     WorkspaceFK = MachineBrainsWorkspaceId,
+                    HomeContextFK = MachineBrainsWorkspaceId,
                     ExampleAId = parentId,
                     Name = $"Evidence and departure {index:00}",
                     Description = "Capture field evidence, close the work package and release the vehicle for departure.",
@@ -131,6 +136,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
                 {
                     Id = Guid.Parse("70000002-0002-0002-0002-000000000099"),
                     WorkspaceFK = CloudOpsWorkspaceId,
+                    HomeContextFK = CloudOpsWorkspaceId,
                     ExampleAId = ExampleAOutsideMembershipId,
                     Name = "ExampleB.OutsideMembership.One",
                     Description = "A child that must not be disclosed to the seeded admin.",

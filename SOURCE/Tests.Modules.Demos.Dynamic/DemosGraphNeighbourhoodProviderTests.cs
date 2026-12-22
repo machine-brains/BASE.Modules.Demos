@@ -4,17 +4,15 @@ using System.Linq.Expressions;
 using System.Reflection;
 using App.Modules.Demos.Application.Domains.Relationships.Services.Implementations;
 using App.Modules.Demos.Constants;
-using App.Modules.Demos.Domain.Domains.Beliefs.Repositories;
 using App.Modules.Demos.Domain.Domains.Creators.Repositories;
-using App.Modules.Demos.Domain.Domains.Creations.Repositories;
 using App.Modules.Demos.Domain.Domains.Creations.Structures.AtRest.Models;
 using App.Modules.Demos.Domain.Domains.Discoverers.Repositories;
-using App.Modules.Demos.Domain.Domains.Discoveries.Repositories;
-using App.Modules.Demos.Domain.Domains.Discoverers.Structures.AtRest;
 using App.Modules.Demos.Domain.Domains.Discoveries.Structures.AtRest.Entities;
 using App.Modules.Demos.Domain.Domains.Influences.Structures.Entities;
 using App.Modules.Demos.Domain.Domains.Relationships.Repositories;
-using App.Modules.Demos.Domain.Domains.Beliefs.Models;
+using App.Modules.Demos.Domain.Domains.Reputations.Repositories;
+using App.Modules.Demos.Domain.Domains.Reputations.Structures.AtRest.Entities.Implementations;
+using App.Modules.Demos.Shared.Domains.RecordTypes.Constants;
 using App.Modules.Sys.Application.Domains.Users.Context.Services;
 using App.Modules.Sys.Shared.Domains.AccessControl.Models.Enums;
 using App.Modules.Sys.Shared.Domains.AccessControl.Services;
@@ -35,19 +33,19 @@ namespace Tests.Modules.Demos.Dynamic
 		{
 			DemosGraphNeighbourhoodProvider provider = CreateProvider(
 				isAuthenticated: false,
-				[new DiscovererProfile()]);
+				[new ReputationProfile()]);
 
 			await Assert.ThrowsAsync<UnauthorizedAccessException>(() =>
 				provider.ReadAsync(Request(Guid.NewGuid())));
 		}
 
 		[Fact]
-		public async Task ProjectsInfluenceNeighboursAcrossQualifiedProfileSources()
+		public async Task ProjectsInfluenceNeighboursOfTheOneReputationProfileSource()
 		{
 			Guid seedId = Guid.NewGuid();
 			Guid neighbourId = Guid.NewGuid();
-			DiscovererProfile seed = new() { Id = seedId, Title = "Seed" };
-			CreatorProfile neighbour = new() { Id = neighbourId, Title = "Neighbour" };
+			ReputationProfile seed = new() { Id = seedId, Title = "Seed" };
+			ReputationProfile neighbour = new() { Id = neighbourId, Title = "Neighbour" };
 			Influence influence = new()
 			{
 				InfluencerProfileId = seedId,
@@ -62,7 +60,8 @@ namespace Tests.Modules.Demos.Dynamic
 			GraphNeighbourhoodResult result = await provider.ReadAsync(Request(seedId));
 
 			Assert.Contains(result.Nodes, node =>
-				node.Reference.SourceKey == RegisteredNameConstants.DataSourcePrefix + "demos.creator-profile@1.0"
+				node.Reference.SourceKey == DemosDataSourceKeyConstants.ReputationProfiles
+				&& node.Reference.EntityTypeKey == DemosRecordTypeKeyConstants.ReputationProfile
 				&& node.Reference.Id == neighbourId.ToString());
 			Assert.Contains(result.Edges, edge =>
 				edge.RelationshipKind == "historical-influence"
@@ -79,8 +78,8 @@ namespace Tests.Modules.Demos.Dynamic
 			Guid otherId = Guid.NewGuid();
 			DemosGraphNeighbourhoodProvider provider = CreateProvider(
 				isAuthenticated: true,
-				[new DiscovererProfile { Id = seedId, Title = "Seed" }],
-				[new CreatorProfile { Id = neighbourId, Title = "Neighbour" }, new CreatorProfile { Id = otherId, Title = "Other" }],
+				[new ReputationProfile { Id = seedId, Title = "Seed" }],
+				[new ReputationProfile { Id = neighbourId, Title = "Neighbour" }, new ReputationProfile { Id = otherId, Title = "Other" }],
 				[
 					new Influence { Id = Guid.NewGuid(), InfluencerProfileId = seedId, InfluencedProfileId = neighbourId, InfluenceTypeId = DeterministicGuid.FromEnum(InfluenceType.Direct) },
 					new Influence { Id = Guid.NewGuid(), InfluencerProfileId = seedId, InfluencedProfileId = otherId, InfluenceTypeId = DeterministicGuid.FromEnum(InfluenceType.Unspecified) },
@@ -98,9 +97,9 @@ namespace Tests.Modules.Demos.Dynamic
 			Guid seedId = Guid.NewGuid();
 			Guid neighbourId = Guid.NewGuid();
 			Guid farId = Guid.NewGuid();
-			DiscovererProfile seed = new() { Id = seedId, Title = "Seed" };
-			CreatorProfile neighbour = new() { Id = neighbourId, Title = "Neighbour" };
-			CreatorProfile far = new() { Id = farId, Title = "Far" };
+			ReputationProfile seed = new() { Id = seedId, Title = "Seed" };
+			ReputationProfile neighbour = new() { Id = neighbourId, Title = "Neighbour" };
+			ReputationProfile far = new() { Id = farId, Title = "Far" };
 			Influence[] influences =
 			[
 				new() { Id = Guid.NewGuid(), InfluencerProfileId = seedId, InfluencedProfileId = neighbourId },
@@ -125,7 +124,7 @@ namespace Tests.Modules.Demos.Dynamic
 		{
 			DemosGraphNeighbourhoodProvider provider = CreateProvider(
 				isAuthenticated: false,
-				[new DiscovererProfile { Id = Guid.NewGuid(), Title = "Unread" }]);
+				[new ReputationProfile { Id = Guid.NewGuid(), Title = "Unread" }]);
 
 			await provider.WarmUpAsync();
 		}
@@ -137,7 +136,7 @@ namespace Tests.Modules.Demos.Dynamic
 			Guid seedId = Guid.NewGuid();
 			DemosGraphNeighbourhoodProvider provider = CreateProvider(
 				isAuthenticated: true,
-				[new DiscovererProfile { Id = seedId, Title = "Seed" }],
+				[new ReputationProfile { Id = seedId, Title = "Seed" }],
 				granted: new HashSet<string>(AllGraphPermissions.Where(key => key != DemosPermissionConstants.InfluencesRead)),
 				permissions: permissions);
 
@@ -152,11 +151,11 @@ namespace Tests.Modules.Demos.Dynamic
 		{
 			Guid seedId = Guid.NewGuid();
 			Guid neighbourId = Guid.NewGuid();
-			Discovery seedFinding = new() { Id = Guid.NewGuid(), DiscovererProfileId = seedId, Title = "Seed finding" };
-			Discovery neighbourFinding = new() { Id = Guid.NewGuid(), DiscovererProfileId = neighbourId, Title = "Neighbour finding" };
+			Discovery seedFinding = new() { Id = Guid.NewGuid(), ReputationProfileId = seedId, Title = "Seed finding" };
+			Discovery neighbourFinding = new() { Id = Guid.NewGuid(), ReputationProfileId = neighbourId, Title = "Neighbour finding" };
 			DemosGraphNeighbourhoodProvider provider = CreateProvider(
 				isAuthenticated: true,
-				[new DiscovererProfile { Id = seedId, Title = "Seed" }, new DiscovererProfile { Id = neighbourId, Title = "Neighbour" }],
+				[new ReputationProfile { Id = seedId, Title = "Seed" }, new ReputationProfile { Id = neighbourId, Title = "Neighbour" }],
 				influences: [new Influence { Id = Guid.NewGuid(), InfluencerProfileId = seedId, InfluencedProfileId = neighbourId }],
 				discoveries: [seedFinding, neighbourFinding]);
 
@@ -225,23 +224,17 @@ namespace Tests.Modules.Demos.Dynamic
 		}
 
 		[Fact]
-		public async Task RefusesALinkWithoutTheCreatePermissionOrAReadPermissionForAnEnd()
+		public async Task RefusesALinkWithoutTheCreatePermission()
 		{
 			Guid sourceId = Guid.NewGuid();
 			Guid targetId = Guid.NewGuid();
 			LinkFixture noCreate = new(
 				profileIds: [sourceId, targetId],
 				granted: new HashSet<string>(AllGraphPermissions));
-			LinkFixture noRead = new(
-				profileIds: [sourceId, targetId],
-				granted: new HashSet<string> { DemosPermissionConstants.InfluencesCreate });
 
 			await Assert.ThrowsAsync<UnauthorizedAccessException>(() =>
 				noCreate.Provider.LinkAsync(LinkRequest(sourceId, targetId, null), GraphRelationshipTypeKeys.Default));
-			await Assert.ThrowsAsync<UnauthorizedAccessException>(() =>
-				noRead.Provider.LinkAsync(LinkRequest(sourceId, targetId, null), GraphRelationshipTypeKeys.Default));
 			Assert.Empty(noCreate.Created);
-			Assert.Empty(noRead.Created);
 		}
 
 		[Fact]
@@ -302,12 +295,12 @@ namespace Tests.Modules.Demos.Dynamic
 		}
 
 		[Fact]
-		public void DeclaresEveryStoredTypeBetweenTheThreeProfileKindsAndMapsItBack()
+		public void DeclaresEveryStoredTypeForTheOneProfileKindAndMapsItBack()
 		{
 			DemosGraphRelationshipTypeDeclarationSource source = new();
 
 			Assert.Equal(DemosInfluenceRelationshipTypes.Entries.Count, source.Declarations.Count);
-			Assert.All(source.Declarations, declaration => Assert.Equal(9, declaration.Pairs.Count));
+			Assert.All(source.Declarations, declaration => Assert.Single(declaration.Pairs));
 			Assert.All(DemosInfluenceRelationshipTypes.Entries, entry =>
 				Assert.Equal(entry.Declaration.Key, DemosInfluenceRelationshipTypes.TypeKeyFor(entry.InfluenceType)));
 			Assert.Equal(InfluenceType.Unspecified, DemosInfluenceRelationshipTypes.InfluenceTypeFor(GraphRelationshipTypeKeys.Default));
@@ -318,8 +311,8 @@ namespace Tests.Modules.Demos.Dynamic
 		{
 			return new GraphLinkRequest
 			{
-				Source = new GraphRecordReference(RegisteredNameConstants.DataSourcePrefix + "demos.discoverer-profile@1.0", RegisteredNameConstants.RecordTypePrefix + "demos.discoverer-profile@1.0", sourceId.ToString()),
-				Target = new GraphRecordReference(RegisteredNameConstants.DataSourcePrefix + "demos.discoverer-profile@1.0", RegisteredNameConstants.RecordTypePrefix + "demos.discoverer-profile@1.0", targetId.ToString()),
+				Source = new GraphRecordReference(DemosDataSourceKeyConstants.ReputationProfiles, DemosRecordTypeKeyConstants.ReputationProfile, sourceId.ToString()),
+				Target = new GraphRecordReference(DemosDataSourceKeyConstants.ReputationProfiles, DemosRecordTypeKeyConstants.ReputationProfile, targetId.ToString()),
 				TypeKey = typeKey,
 			};
 		}
@@ -349,9 +342,9 @@ namespace Tests.Modules.Demos.Dynamic
 					});
 				influences.GetForUpdateAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>())
 					.Returns(call => Task.FromResult(tracked is not null && tracked.Id == call.Arg<Guid>() ? tracked : null));
-				IDiscovererProfileRepository discoverers = Substitute.For<IDiscovererProfileRepository>();
-				discoverers.Query().Returns(new TestAsyncQueryable<DiscovererProfile>(
-					profileIds.Select(id => new DiscovererProfile { Id = id }).ToArray()));
+				IReputationProfileRepository profiles = Substitute.For<IReputationProfileRepository>();
+				profiles.Query().Returns(new TestAsyncQueryable<ReputationProfile>(
+					profileIds.Select(id => new ReputationProfile { Id = id }).ToArray()));
 				IPermissionEvaluationService permissions = Substitute.For<IPermissionEvaluationService>();
 				permissions.GetEffectivePermissionsAsync(
 						Arg.Any<Guid>(), Arg.Any<RoleScope>(), Arg.Any<Guid?>(), Arg.Any<CancellationToken>())
@@ -365,9 +358,7 @@ namespace Tests.Modules.Demos.Dynamic
 				userContext.CurrentUserId.Returns(Guid.NewGuid());
 				this.Provider = new DemosGraphLinkProvider(
 					influences,
-					discoverers,
-					Substitute.For<ICreatorProfileRepository>(),
-					Substitute.For<IBelieverProfileRepository>(),
+					profiles,
 					permissions,
 					userContext);
 			}
@@ -379,30 +370,20 @@ namespace Tests.Modules.Demos.Dynamic
 
 		private static readonly IReadOnlySet<string> AllGraphPermissions = new HashSet<string>
 		{
-			DemosPermissionConstants.DiscovererProfilesRead,
-			DemosPermissionConstants.CreatorProfilesRead,
-			DemosPermissionConstants.BelieverProfilesRead,
 			DemosPermissionConstants.InfluencesRead,
 		};
 
 		private static DemosGraphNeighbourhoodProvider CreateProvider(
 			bool isAuthenticated,
-			IReadOnlyList<DiscovererProfile> discoverers,
-			IReadOnlyList<CreatorProfile>? creators = null,
+			IReadOnlyList<ReputationProfile> profiles,
+			IReadOnlyList<ReputationProfile>? moreProfiles = null,
 			IReadOnlyList<Influence>? influences = null,
 			IReadOnlyList<Discovery>? discoveries = null,
 			IReadOnlySet<string>? granted = null,
 			IPermissionEvaluationService? permissions = null)
 		{
-			IDiscovererProfileRepository discovererRepository =
-				Substitute.For<IDiscovererProfileRepository>();
-			discovererRepository.Query().Returns(new TestAsyncQueryable<DiscovererProfile>(discoverers));
-			ICreatorProfileRepository creatorRepository =
-				Substitute.For<ICreatorProfileRepository>();
-			creatorRepository.Query().Returns(new TestAsyncQueryable<CreatorProfile>(creators ?? []));
-			IBelieverProfileRepository believerRepository =
-				Substitute.For<IBelieverProfileRepository>();
-			believerRepository.Query().Returns(new TestAsyncQueryable<BelieverProfile>([]));
+			IReputationProfileRepository profileRepository = Substitute.For<IReputationProfileRepository>();
+			profileRepository.Query().Returns(new TestAsyncQueryable<ReputationProfile>([.. profiles, .. moreProfiles ?? []]));
 			IDiscoveryRepository discoveryRepository = Substitute.For<IDiscoveryRepository>();
 			discoveryRepository.Query().Returns(new TestAsyncQueryable<Discovery>(discoveries ?? []));
 			ICreationRepository creationRepository = Substitute.For<ICreationRepository>();
@@ -422,9 +403,7 @@ namespace Tests.Modules.Demos.Dynamic
 			userContext.CurrentUserId.Returns(Guid.NewGuid());
 
 			return new DemosGraphNeighbourhoodProvider(
-				discovererRepository,
-				creatorRepository,
-				believerRepository,
+				profileRepository,
 				discoveryRepository,
 				creationRepository,
 				influenceRepository,
@@ -438,7 +417,7 @@ namespace Tests.Modules.Demos.Dynamic
 			{
 				Seeds =
 				[
-					new GraphRecordReference(RegisteredNameConstants.DataSourcePrefix + "demos.discoverer-profile@1.0", RegisteredNameConstants.RecordTypePrefix + "demos.discoverer-profile@1.0", seedId.ToString())
+					new GraphRecordReference(DemosDataSourceKeyConstants.ReputationProfiles, DemosRecordTypeKeyConstants.ReputationProfile, seedId.ToString())
 				],
 				Direction = "both",
 				MaxDepth = 2,

@@ -1,16 +1,10 @@
 using App.Modules.Demos.Shared.Domains.RecordTypes.Constants;
 using App.Modules.Sys.Substrate.Domains.RegisteredNames.Constants;
-using App.Modules.Demos.Domain.Domains.Beliefs.Repositories;
 using App.Modules.Demos.Domain.Domains.Creators.Repositories;
-using App.Modules.Demos.Domain.Domains.Creations.Repositories;
-using App.Modules.Demos.Domain.Domains.Creations.Structures.AtRest.Models;
-using App.Modules.Demos.Domain.Domains.Discoverers.Structures.AtRest;
 using App.Modules.Demos.Domain.Domains.Discoverers.Repositories;
-using App.Modules.Demos.Domain.Domains.Discoveries.Repositories;
-using App.Modules.Demos.Domain.Domains.Discoveries.Structures.AtRest.Entities;
 using App.Modules.Demos.Domain.Domains.Relationships.Repositories;
 using App.Modules.Demos.Domain.Domains.Influences.Structures.Entities;
-using App.Modules.Demos.Domain.Domains.Beliefs.Models;
+using App.Modules.Demos.Domain.Domains.Reputations.Repositories;
 using App.Modules.Demos.Constants;
 using App.Modules.Sys.Application.Domains.Users.Context.Services;
 using App.Modules.Sys.Shared.Domains.AccessControl.Models.Enums;
@@ -23,7 +17,7 @@ namespace App.Modules.Demos.Application.Domains.Relationships.Services.Implement
 {
 	/// <summary>Relational Demos provider for the shared Graph Data Agent.</summary>
 	/// <remarks>
-	/// Profile, discovery and creation tables remain Demos-owned BREAD resources.
+	/// Reputation Profile, discovery and creation tables remain Demos-owned BREAD resources.
 	/// This provider projects their authorized relational relationships into
 	/// qualified graph nodes and typed edges; it does not create a universal
 	/// relationship table or make Graph CRUD the owner of child records.
@@ -32,9 +26,7 @@ namespace App.Modules.Demos.Application.Domains.Relationships.Services.Implement
 	{
 		private const string ProviderIdentityKey = "demos.relational@1.0";
 
-		private readonly IDiscovererProfileRepository _discoverers;
-		private readonly ICreatorProfileRepository _creators;
-		private readonly IBelieverProfileRepository _believers;
+		private readonly IReputationProfileRepository _profiles;
 		private readonly IDiscoveryRepository _discoveries;
 		private readonly ICreationRepository _creations;
 		private readonly IInfluenceRepository _influences;
@@ -43,18 +35,14 @@ namespace App.Modules.Demos.Application.Domains.Relationships.Services.Implement
 
 		/// <summary>Initializes the Demos relational graph provider.</summary>
 		public DemosGraphNeighbourhoodProvider(
-			IDiscovererProfileRepository discoverers,
-			ICreatorProfileRepository creators,
-			IBelieverProfileRepository believers,
+			IReputationProfileRepository profiles,
 			IDiscoveryRepository discoveries,
 			ICreationRepository creations,
 			IInfluenceRepository influences,
 			IPermissionEvaluationService permissionEvaluation,
 			IUserContextService userContext)
 		{
-			this._discoverers = discoverers;
-			this._creators = creators;
-			this._believers = believers;
+			this._profiles = profiles;
 			this._discoveries = discoveries;
 			this._creations = creations;
 			this._influences = influences;
@@ -67,8 +55,8 @@ namespace App.Modules.Demos.Application.Domains.Relationships.Services.Implement
 
 		/// <inheritdoc />
 		public GraphProviderCapabilities Capabilities { get; } = new(
-			[DemosDataSourceKeyConstants.DiscovererProfiles, DemosDataSourceKeyConstants.CreatorProfiles, DemosDataSourceKeyConstants.BelieverProfiles],
-			[DemosRecordTypeKeyConstants.DiscovererProfile, DemosRecordTypeKeyConstants.CreatorProfile, DemosRecordTypeKeyConstants.BelieverProfile, DemosRecordTypeKeyConstants.Discovery, DemosRecordTypeKeyConstants.Creation],
+			[DemosDataSourceKeyConstants.ReputationProfiles],
+			[DemosRecordTypeKeyConstants.ReputationProfile, DemosRecordTypeKeyConstants.Discovery, DemosRecordTypeKeyConstants.Creation],
 			["discovered", "created", "historical-influence"],
 			[GraphRelationshipLayer.Containment, GraphRelationshipLayer.Semantic],
 			false,
@@ -77,21 +65,20 @@ namespace App.Modules.Demos.Application.Domains.Relationships.Services.Implement
 			1,
 			100,
 			200,
-			addressableEntityTypeKeys: [DemosRecordTypeKeyConstants.DiscovererProfile, DemosRecordTypeKeyConstants.CreatorProfile, DemosRecordTypeKeyConstants.BelieverProfile]);
+			addressableEntityTypeKeys: [DemosRecordTypeKeyConstants.ReputationProfile]);
 
 		/// <inheritdoc />
 		public bool Supports(GraphRecordReference reference)
 		{
-			return reference.SourceKey is DemosDataSourceKeyConstants.DiscovererProfiles or DemosDataSourceKeyConstants.CreatorProfiles or DemosDataSourceKeyConstants.BelieverProfiles;
+			return reference.SourceKey is DemosDataSourceKeyConstants.ReputationProfiles;
 		}
 
 		/// <inheritdoc />
 		/// <remarks>
 		/// Three reads, whatever the number of seeds or neighbours: every influence within two steps of the seeds (the
-		/// seeds' own become edges; their neighbours' own are only counted), every profile those influences name across the
-		/// three profile tables, and every discovery and creation of those profiles. Each read is one SQL statement with an
+		/// seeds' own become edges; their neighbours' own are only counted), every profile those influences name, and every discovery and creation of those profiles. Each read is one SQL statement with an
 		/// <c>IN (...)</c> over ids already known, so the cost does not grow with one query per node. The permission check
-		/// reads the caller's permission set once and tests all four permissions against it.
+		/// reads the caller's permission set once and tests the influence read permission against it.
 		/// </remarks>
 		public async Task<GraphNeighbourhoodResult> ReadAsync(
 			GraphNeighbourhoodRequest request,
@@ -126,27 +113,21 @@ namespace App.Modules.Demos.Application.Domains.Relationships.Services.Implement
 				.Distinct()
 				.ToArray();
 
-			// Read 2: the seeds and their neighbours, from whichever profile table holds each.
-			var profileRows = await this._discoverers.Query()
+			// Read 2: the seeds and their neighbours: one table now holds every profile.
+			var profileRows = await this._profiles.Query()
 				.Where(item => wantedProfileIds.Contains(item.Id))
-				.Select(item => new { SourceKey = DemosDataSourceKeyConstants.DiscovererProfiles, item.Id, item.Title, item.Description })
-				.Concat(this._creators.Query()
-					.Where(item => wantedProfileIds.Contains(item.Id))
-					.Select(item => new { SourceKey = DemosDataSourceKeyConstants.CreatorProfiles, item.Id, item.Title, item.Description }))
-				.Concat(this._believers.Query()
-					.Where(item => wantedProfileIds.Contains(item.Id))
-					.Select(item => new { SourceKey = DemosDataSourceKeyConstants.BelieverProfiles, item.Id, item.Title, item.Description }))
+				.Select(item => new { SourceKey = DemosDataSourceKeyConstants.ReputationProfiles, item.Id, item.Title, item.Description })
 				.ToListAsync(cancellationToken);
 			Guid[] answerProfileIds = profileRows.Select(row => row.Id).Distinct().ToArray();
 			HashSet<Guid> seedProfileIds = profileRows.Where(row => seedIds.Contains(row.Id)).Select(row => row.Id).ToHashSet();
 
 			// Read 3: what each of those profiles discovered or created; the seeds' are drawn, the rest only counted.
 			var childRows = await this._discoveries.Query()
-				.Where(item => answerProfileIds.Contains(item.DiscovererProfileId))
-				.Select(item => new { SourceKey = DemosDataSourceKeyConstants.Discoveries, item.Id, OwnerId = item.DiscovererProfileId, item.Title, item.Description })
+				.Where(item => answerProfileIds.Contains(item.ReputationProfileId))
+				.Select(item => new { SourceKey = DemosDataSourceKeyConstants.Discoveries, item.Id, OwnerId = item.ReputationProfileId, item.Title, item.Description })
 				.Concat(this._creations.Query()
-					.Where(item => answerProfileIds.Contains(item.CreatorProfileId))
-					.Select(item => new { SourceKey = DemosDataSourceKeyConstants.Creations, item.Id, OwnerId = item.CreatorProfileId, item.Title, item.Description }))
+					.Where(item => answerProfileIds.Contains(item.ReputationProfileId))
+					.Select(item => new { SourceKey = DemosDataSourceKeyConstants.Creations, item.Id, OwnerId = item.ReputationProfileId, item.Title, item.Description }))
 				.ToListAsync(cancellationToken);
 
 			bool outbound = !request.Direction.Equals("inbound", StringComparison.OrdinalIgnoreCase);
@@ -166,7 +147,7 @@ namespace App.Modules.Demos.Application.Domains.Relationships.Services.Implement
 				if (outbound && AllowsRelationship(request, kind))
 				{
 					edges.Add(this.ContainmentEdge(
-						kind == "discovered" ? DemosDataSourceKeyConstants.DiscovererProfiles : DemosDataSourceKeyConstants.CreatorProfiles,
+						DemosDataSourceKeyConstants.ReputationProfiles,
 						row.OwnerId,
 						row.SourceKey,
 						row.Id,
@@ -246,7 +227,7 @@ namespace App.Modules.Demos.Application.Domains.Relationships.Services.Implement
 				Nodes = nodes
 					.DistinctBy(node => $"{node.Reference.SourceKey}:{node.Reference.Id}")
 					.Take(request.MaxNodes)
-					.Select(node => node.Reference.EntityTypeKey is DemosRecordTypeKeyConstants.DiscovererProfile or DemosRecordTypeKeyConstants.CreatorProfile or DemosRecordTypeKeyConstants.BelieverProfile
+					.Select(node => node.Reference.EntityTypeKey is DemosRecordTypeKeyConstants.ReputationProfile
 						&& neighbourCounts.TryGetValue(Guid.Parse(node.Reference.Id), out int count)
 						? WithNeighbourCount(node, count)
 						: node)
@@ -261,8 +242,8 @@ namespace App.Modules.Demos.Application.Domains.Relationships.Services.Implement
 		}
 
 		/// <summary>
-		/// Reads the caller's platform permission set once and checks the four this projection needs against it, rather
-		/// than asking four times (each ask builds the whole set again in its own database scope).
+		/// Reads the caller's platform permission set once and checks the one this projection needs against it (each ask
+		/// builds the whole set again in its own database scope, so a second permission would be a second set).
 		/// </summary>
 		private async Task<bool> CanReadGraphAsync(CancellationToken cancellationToken)
 		{
@@ -271,10 +252,7 @@ namespace App.Modules.Demos.Application.Domains.Relationships.Services.Implement
 				RoleScope.Platform,
 				null,
 				cancellationToken).ConfigureAwait(false);
-			return granted.Contains(DemosPermissionConstants.DiscovererProfilesRead)
-				&& granted.Contains(DemosPermissionConstants.CreatorProfilesRead)
-				&& granted.Contains(DemosPermissionConstants.BelieverProfilesRead)
-				&& granted.Contains(DemosPermissionConstants.InfluencesRead);
+			return granted.Contains(DemosPermissionConstants.InfluencesRead);
 		}
 
 		private static GraphNode WithNeighbourCount(GraphNode node, int count)
@@ -296,11 +274,9 @@ namespace App.Modules.Demos.Application.Domains.Relationships.Services.Implement
 		public async Task WarmUpAsync(CancellationToken cancellationToken = default)
 		{
 			Guid[] none = [];
-			_ = await this._discoverers.Query().Where(item => none.Contains(item.Id)).ToListAsync(cancellationToken);
-			_ = await this._creators.Query().Where(item => none.Contains(item.Id)).ToListAsync(cancellationToken);
-			_ = await this._believers.Query().Where(item => none.Contains(item.Id)).ToListAsync(cancellationToken);
-			_ = await this._discoveries.Query().Where(item => none.Contains(item.DiscovererProfileId)).ToListAsync(cancellationToken);
-			_ = await this._creations.Query().Where(item => none.Contains(item.CreatorProfileId)).ToListAsync(cancellationToken);
+			_ = await this._profiles.Query().Where(item => none.Contains(item.Id)).ToListAsync(cancellationToken);
+			_ = await this._discoveries.Query().Where(item => none.Contains(item.ReputationProfileId)).ToListAsync(cancellationToken);
+			_ = await this._creations.Query().Where(item => none.Contains(item.ReputationProfileId)).ToListAsync(cancellationToken);
 			_ = await this._influences.Query()
 				.Where(item => none.Contains(item.InfluencerProfileId) || none.Contains(item.InfluencedProfileId))
 				.ToListAsync(cancellationToken);
@@ -317,9 +293,7 @@ namespace App.Modules.Demos.Application.Domains.Relationships.Services.Implement
 		/// <summary>What a node read from one of this provider's sources is: its record type, never the source key.</summary>
 		private static string RecordTypeOf(string sourceKey) => sourceKey switch
 		{
-			DemosDataSourceKeyConstants.DiscovererProfiles => DemosRecordTypeKeyConstants.DiscovererProfile,
-			DemosDataSourceKeyConstants.CreatorProfiles => DemosRecordTypeKeyConstants.CreatorProfile,
-			DemosDataSourceKeyConstants.BelieverProfiles => DemosRecordTypeKeyConstants.BelieverProfile,
+			DemosDataSourceKeyConstants.ReputationProfiles => DemosRecordTypeKeyConstants.ReputationProfile,
 			DemosDataSourceKeyConstants.Discoveries => DemosRecordTypeKeyConstants.Discovery,
 			DemosDataSourceKeyConstants.Creations => DemosRecordTypeKeyConstants.Creation,
 			_ => throw new InvalidOperationException($"The Demos graph provider reads no records from '{sourceKey}'."),

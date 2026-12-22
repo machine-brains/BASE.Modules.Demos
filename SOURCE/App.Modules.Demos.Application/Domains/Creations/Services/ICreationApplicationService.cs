@@ -9,6 +9,6 @@ namespace App.Modules.Demos.Application.Domains.Creators.Services
     public interface ICreationApplicationService : ICrudStateAppService<CreationReadDto, CreationReadDto, CreationReadDto>
     {
         /// <summary>Returns creations for the given creator profile.</summary>
-        IQueryable<CreationReadDto> QueryByProfile(Guid creatorProfileId);
+        IQueryable<CreationReadDto> QueryByProfile(Guid reputationProfileId);
     }
 }

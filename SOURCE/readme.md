@@ -24,6 +24,7 @@ new domain vocabulary.
 - **Demo Scenario** — a curated end-to-end walkthrough.
 - **Seed Bundle** — the data package that primes a scenario.
 - **Showcase Surface** — the consumer view of the scenario.
+- **Reputation Profile** — one person's story (Continuum), tagged from the **Reputation Tag** tree (Courage, Creators, Discoverers, Seekers, Character, Conquerors and the sub-tags beneath them). A profile has one or more tags through the **Reputation Profile Tag** join, which also holds a per-assignment `IsPublished` switch: the Seekers branch is private to the person and their editors until they publish a tag. Creations, Discoveries and Contributions hang off a Reputation Profile, and an Influence links two of them. These replaced the earlier separate Creator, Discoverer and Believer profile types.
 
 ## Value
 

@@ -21,13 +21,7 @@ namespace App.Modules.Demos.Application.Domains.Relationships.Permissions
 		/// <inheritdoc />
 		public IReadOnlyList<DefaultRolePermissionGrant> Grants { get; } =
 		[
-			new DefaultRolePermissionGrant(SystemRoleKeys.Platform.Administrator, DemosPermissionConstants.DiscovererProfilesRead),
-			new DefaultRolePermissionGrant(SystemRoleKeys.Platform.Administrator, DemosPermissionConstants.CreatorProfilesRead),
-			new DefaultRolePermissionGrant(SystemRoleKeys.Platform.Administrator, DemosPermissionConstants.BelieverProfilesRead),
 			new DefaultRolePermissionGrant(SystemRoleKeys.Platform.Administrator, DemosPermissionConstants.InfluencesRead),
-			new DefaultRolePermissionGrant(SystemRoleKeys.Platform.Developer, DemosPermissionConstants.DiscovererProfilesRead),
-			new DefaultRolePermissionGrant(SystemRoleKeys.Platform.Developer, DemosPermissionConstants.CreatorProfilesRead),
-			new DefaultRolePermissionGrant(SystemRoleKeys.Platform.Developer, DemosPermissionConstants.BelieverProfilesRead),
 			new DefaultRolePermissionGrant(SystemRoleKeys.Platform.Developer, DemosPermissionConstants.InfluencesRead),
 			new DefaultRolePermissionGrant(SystemRoleKeys.Platform.Administrator, DemosPermissionConstants.InfluencesCreate),
 			new DefaultRolePermissionGrant(SystemRoleKeys.Platform.Administrator, DemosPermissionConstants.InfluencesDelete),

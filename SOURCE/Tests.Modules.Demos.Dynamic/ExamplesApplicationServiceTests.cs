@@ -283,7 +283,7 @@ namespace Tests.Modules.Demos.Dynamic
         private static ModuleDbContext CreateDbContextSubstitute()
         {
             DbContextOptions<ModuleDbContext> options = new DbContextOptionsBuilder<ModuleDbContext>().Options;
-            return Substitute.For<ModuleDbContext>(options);
+            return Substitute.For<ModuleDbContext>(options, null!);
         }
     }
 }

@@ -1,3 +1,4 @@
+using App.Modules.Sys.Substrate.Domains.RegisteredNames.Constants;
 namespace App.Modules.Demos.Constants
 {
     /// <summary>
@@ -5,37 +6,22 @@ namespace App.Modules.Demos.Constants
     /// </summary>
     public static class DemosPermissionConstants
     {
-        private const string DiscovererProfilesPrefix = ModuleConstants.Name + "/DiscovererProfiles/";
-        private const string DiscoveriesPrefix = ModuleConstants.Name + "/Discoveries/";
-        private const string BelieverProfilesPrefix = ModuleConstants.Name + "/BelieverProfiles/";
-        private const string CreatorProfilesPrefix = ModuleConstants.Name + "/CreatorProfiles/";
-        private const string CreationsPrefix = ModuleConstants.Name + "/Creations/";
-        private const string ContributionsPrefix = ModuleConstants.Name + "/Contributions/";
-        private const string InfluencesPrefix = ModuleConstants.Name + "/Influences/";
-        private const string ExamplesPrefix = ModuleConstants.Name + "/Examples/";
-        private const string ReputationProfilesPrefix = ModuleConstants.Name + "/ReputationProfiles/";
-        private const string ReputationTagsPrefix = ModuleConstants.Name + "/ReputationTags/";
+        private const string DiscoveriesPrefix = RegisteredNameConstants.PermissionPrefix + ModuleConstants.Name + "/Discoveries/";
+        private const string CreationsPrefix = RegisteredNameConstants.PermissionPrefix + ModuleConstants.Name + "/Creations/";
+        private const string ContributionsPrefix = RegisteredNameConstants.PermissionPrefix + ModuleConstants.Name + "/Contributions/";
+        private const string InfluencesPrefix = RegisteredNameConstants.PermissionPrefix + ModuleConstants.Name + "/Influences/";
+        private const string ExamplesPrefix = RegisteredNameConstants.PermissionPrefix + ModuleConstants.Name + "/Examples/";
+        private const string ReputationProfilesPrefix = RegisteredNameConstants.PermissionPrefix + ModuleConstants.Name + "/ReputationProfiles/";
+        private const string ReputationTagsPrefix = RegisteredNameConstants.PermissionPrefix + ModuleConstants.Name + "/ReputationTags/";
 
         /// <summary>Permission grouping for the Demos discoverer domain.</summary>
         public const string DiscoveriesGrouping = ModuleConstants.Key + ";Discoverers";
 
-        /// <summary>Permission grouping for discoverer profiles.</summary>
-        public const string DiscovererProfilesGrouping = DiscoveriesGrouping + ";DiscovererProfiles";
-
         /// <summary>Permission grouping for discoveries.</summary>
         public const string DiscoveriesPermissionGrouping = DiscoveriesGrouping + ";Discoveries";
 
-        /// <summary>Permission grouping for the Demos believer domain.</summary>
-        public const string BeliefsGrouping = ModuleConstants.Name + ";Believers";
-
-        /// <summary>Permission grouping for believer profiles.</summary>
-        public const string BelieverProfilesGrouping = BeliefsGrouping + ";BelieverProfiles";
-
         /// <summary>Permission grouping for the Demos creator domain.</summary>
         public const string CreationsGrouping = ModuleConstants.Key + ";Creators";
-
-        /// <summary>Permission grouping for creator profiles.</summary>
-        public const string CreatorProfilesGrouping = CreationsGrouping + ";CreatorProfiles";
 
         /// <summary>Permission grouping for creations.</summary>
         public const string CreationsPermissionGrouping = CreationsGrouping + ";Creations";
@@ -57,30 +43,6 @@ namespace App.Modules.Demos.Constants
 
         /// <summary>Permission grouping for ExampleA and ExampleB records.</summary>
         public const string ExamplesPermissionGrouping = ExamplesGrouping + ";Examples";
-
-        /// <summary>Read believer profile records.</summary>
-        public const string BelieverProfilesRead = BelieverProfilesPrefix + "Read";
-
-        /// <summary>Create believer profile records.</summary>
-        public const string BelieverProfilesCreate = BelieverProfilesPrefix + "Create";
-
-        /// <summary>Update believer profile records.</summary>
-        public const string BelieverProfilesUpdate = BelieverProfilesPrefix + "Update";
-
-        /// <summary>Delete believer profile records.</summary>
-        public const string BelieverProfilesDelete = BelieverProfilesPrefix + "Delete";
-
-        /// <summary>Read creator profile records.</summary>
-        public const string CreatorProfilesRead = CreatorProfilesPrefix + "Read";
-
-        /// <summary>Create creator profile records.</summary>
-        public const string CreatorProfilesCreate = CreatorProfilesPrefix + "Create";
-
-        /// <summary>Update creator profile records.</summary>
-        public const string CreatorProfilesUpdate = CreatorProfilesPrefix + "Update";
-
-        /// <summary>Delete creator profile records.</summary>
-        public const string CreatorProfilesDelete = CreatorProfilesPrefix + "Delete";
 
         /// <summary>Read creation records.</summary>
         public const string CreationsRead = CreationsPrefix + "Read";
@@ -129,21 +91,7 @@ namespace App.Modules.Demos.Constants
 
         /// <summary>Delete ExampleA and ExampleB records.</summary>
         public const string ExamplesDelete = ExamplesPrefix + "Delete";
-        
-            /// <summary>Transition the ExampleA domain lifecycle between Active and Inactive.</summary>
-            public const string ExamplesTransition = ExamplesPrefix + "Transition";
 
-        /// <summary>Read discoverer profile records.</summary>
-        public const string DiscovererProfilesRead = DiscovererProfilesPrefix + "Read";
-
-        /// <summary>Create discoverer profile records.</summary>
-        public const string DiscovererProfilesCreate = DiscovererProfilesPrefix + "Create";
-
-        /// <summary>Update discoverer profile records.</summary>
-        public const string DiscovererProfilesUpdate = DiscovererProfilesPrefix + "Update";
-
-        /// <summary>Delete discoverer profile records.</summary>
-        public const string DiscovererProfilesDelete = DiscovererProfilesPrefix + "Delete";
 
         /// <summary>Permission grouping for the Reputation capability.</summary>
         public const string ReputationsGrouping = ModuleConstants.Key + ";Reputations";

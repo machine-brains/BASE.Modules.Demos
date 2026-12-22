@@ -25,7 +25,7 @@ namespace App.Modules.Demos.Application.Domains.Creations.Maps
     /// <c>Data</c> fact (key in <see cref="DemosRecordSummaryConstants"/>).
     /// </para>
     /// <para>
-    /// Invariant: <c>CreativeMediumId</c> and <c>CreatorProfileId</c> are foreign keys, machine
+    /// Invariant: <c>CreativeMediumId</c> and <c>ReputationProfileId</c> are foreign keys, machine
     /// data that never goes in <c>Data</c> (Social plan 6.9). <c>ImageUrl</c> stays null: a
     /// Creation carries no media reference.
     /// </para>

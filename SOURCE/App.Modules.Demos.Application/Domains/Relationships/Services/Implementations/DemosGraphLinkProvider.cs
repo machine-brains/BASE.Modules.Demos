@@ -1,12 +1,8 @@
-using App.Modules.Demos.Shared.Domains.RecordTypes.Constants;
 using App.Modules.Demos.Constants;
-using App.Modules.Demos.Domain.Domains.Beliefs.Repositories;
-using App.Modules.Demos.Domain.Domains.Creations.Repositories;
-using App.Modules.Demos.Domain.Domains.Discoveries.Repositories;
+using App.Modules.Demos.Domain.Domains.Reputations.Repositories;
 using App.Modules.Demos.Domain.Domains.Influences.Structures.Entities;
 using App.Modules.Demos.Domain.Domains.Influences.Structures.Enums;
 using App.Modules.Demos.Domain.Domains.Relationships.Repositories;
-using App.Modules.Demos.Domain.Domains.Structures.ReferenceData;
 using App.Modules.Sys.Application.Domains.Users.Context.Services;
 using App.Modules.Sys.Shared.Domains.AccessControl.Models.Enums;
 using App.Modules.Sys.Shared.Domains.AccessControl.Services;
@@ -21,7 +17,7 @@ namespace App.Modules.Demos.Application.Domains.Relationships.Services.Implement
 	/// <summary>Stores and removes Demos influences on behalf of the shared graph.</summary>
 	/// <remarks>
 	/// <para>
-	/// Objective: the write side of <see cref="DemosGraphNeighbourhoodProvider"/>. A link from one historical profile to
+	/// Objective: the write side of <see cref="DemosGraphNeighbourhoodProvider"/>. A link from one Reputation Profile to
 	/// another is an <see cref="Influence"/> row, read as "source influenced target".
 	/// </para>
 	/// <para>
@@ -42,31 +38,23 @@ namespace App.Modules.Demos.Application.Domains.Relationships.Services.Implement
 		private const string ProviderIdentityKey = "demos.relational@1.0";
 
 		private readonly IInfluenceRepository _influences;
-		private readonly IDiscovererProfileRepository _discoverers;
-		private readonly ICreatorProfileRepository _creators;
-		private readonly IBelieverProfileRepository _believers;
+		private readonly IReputationProfileRepository _profiles;
 		private readonly IPermissionEvaluationService _permissionEvaluation;
 		private readonly IUserContextService _userContext;
 
 		/// <summary>Initializes the Demos graph link provider.</summary>
 		/// <param name="influences">The influence repository.</param>
-		/// <param name="discoverers">The Discoverer profile repository.</param>
-		/// <param name="creators">The Creator profile repository.</param>
-		/// <param name="believers">The Believer profile repository.</param>
+		/// <param name="profiles">The Reputation Profile repository.</param>
 		/// <param name="permissionEvaluation">Permission evaluation.</param>
 		/// <param name="userContext">The caller.</param>
 		public DemosGraphLinkProvider(
 			IInfluenceRepository influences,
-			IDiscovererProfileRepository discoverers,
-			ICreatorProfileRepository creators,
-			IBelieverProfileRepository believers,
+			IReputationProfileRepository profiles,
 			IPermissionEvaluationService permissionEvaluation,
 			IUserContextService userContext)
 		{
 			this._influences = influences ?? throw new ArgumentNullException(nameof(influences));
-			this._discoverers = discoverers ?? throw new ArgumentNullException(nameof(discoverers));
-			this._creators = creators ?? throw new ArgumentNullException(nameof(creators));
-			this._believers = believers ?? throw new ArgumentNullException(nameof(believers));
+			this._profiles = profiles ?? throw new ArgumentNullException(nameof(profiles));
 			this._permissionEvaluation = permissionEvaluation ?? throw new ArgumentNullException(nameof(permissionEvaluation));
 			this._userContext = userContext ?? throw new ArgumentNullException(nameof(userContext));
 		}
@@ -90,14 +78,11 @@ namespace App.Modules.Demos.Application.Domains.Relationships.Services.Implement
 			ArgumentException.ThrowIfNullOrWhiteSpace(typeKey);
 			InfluenceType influenceType = DemosInfluenceRelationshipTypes.InfluenceTypeFor(typeKey)
 				?? throw new GraphLinkRefusedException(GraphLinkRefusal.TypeNotAllowed, $"Demos does not store the relationship type '{typeKey}'.");
-			await this.RequireAsync(
-				DemosPermissionConstants.InfluencesCreate,
-				[request.Source.EntityTypeKey, request.Target.EntityTypeKey],
-				cancellationToken).ConfigureAwait(false);
+			await this.RequireAsync(DemosPermissionConstants.InfluencesCreate, cancellationToken).ConfigureAwait(false);
 			Guid sourceId = ParseId(request.Source);
 			Guid targetId = ParseId(request.Target);
-			if (!await this.ProfileExistsAsync(request.Source.EntityTypeKey, sourceId, cancellationToken).ConfigureAwait(false)
-				|| !await this.ProfileExistsAsync(request.Target.EntityTypeKey, targetId, cancellationToken).ConfigureAwait(false))
+			if (!await this.ProfileExistsAsync(sourceId, cancellationToken).ConfigureAwait(false)
+				|| !await this.ProfileExistsAsync(targetId, cancellationToken).ConfigureAwait(false))
 			{
 				throw new GraphLinkRefusedException(GraphLinkRefusal.NotFound, "A profile named by the link was not found.");
 			}
@@ -119,9 +104,7 @@ namespace App.Modules.Demos.Application.Domains.Relationships.Services.Implement
 				new Influence
 				{
 					InfluencerProfileId = sourceId,
-					InfluencerProfileTypeId = ProfileTypeId(request.Source.EntityTypeKey),
 					InfluencedProfileId = targetId,
-					InfluencedProfileTypeId = ProfileTypeId(request.Target.EntityTypeKey),
 					InfluenceTypeId = influenceTypeId,
 					InfluenceStrengthId = DeterministicGuid.FromEnum(InfluenceStrength.Unspecified),
 				},
@@ -133,7 +116,7 @@ namespace App.Modules.Demos.Application.Domains.Relationships.Services.Implement
 		public async Task UnlinkAsync(GraphUnlinkRequest request, CancellationToken cancellationToken = default)
 		{
 			ArgumentNullException.ThrowIfNull(request);
-			await this.RequireAsync(DemosPermissionConstants.InfluencesDelete, [], cancellationToken).ConfigureAwait(false);
+			await this.RequireAsync(DemosPermissionConstants.InfluencesDelete, cancellationToken).ConfigureAwait(false);
 			if (!string.Equals(request.ProviderKey, ProviderIdentityKey, StringComparison.Ordinal)
 				|| !Guid.TryParse(request.RelationshipId, out Guid influenceId))
 			{
@@ -147,7 +130,7 @@ namespace App.Modules.Demos.Application.Domains.Relationships.Services.Implement
 			await this._influences.UpdateAsync(influence, cancellationToken).ConfigureAwait(false);
 		}
 
-		private async Task RequireAsync(string writePermission, IReadOnlyList<string> endKinds, CancellationToken cancellationToken)
+		private async Task RequireAsync(string writePermission, CancellationToken cancellationToken)
 		{
 			if (!this._userContext.IsAuthenticated)
 			{
@@ -159,45 +142,16 @@ namespace App.Modules.Demos.Application.Domains.Relationships.Services.Implement
 				RoleScope.Platform,
 				null,
 				cancellationToken).ConfigureAwait(false);
-			bool allowed = granted.Contains(writePermission)
-				&& endKinds.All(kind => granted.Contains(ReadPermissionFor(kind)));
-			if (!allowed)
+			// Reputation Profiles are readable by everyone (privacy lives on a profile's tags), so no per-end read permission is demanded.
+			if (!granted.Contains(writePermission))
 			{
 				throw new UnauthorizedAccessException("The current principal cannot change Demos influences.");
 			}
 		}
 
-		private async Task<bool> ProfileExistsAsync(string kind, Guid id, CancellationToken cancellationToken)
+		private async Task<bool> ProfileExistsAsync(Guid id, CancellationToken cancellationToken)
 		{
-			return kind switch
-			{
-				DemosRecordTypeKeyConstants.DiscovererProfile => await this._discoverers.Query().AnyAsync(row => row.Id == id, cancellationToken).ConfigureAwait(false),
-				DemosRecordTypeKeyConstants.CreatorProfile => await this._creators.Query().AnyAsync(row => row.Id == id, cancellationToken).ConfigureAwait(false),
-				DemosRecordTypeKeyConstants.BelieverProfile => await this._believers.Query().AnyAsync(row => row.Id == id, cancellationToken).ConfigureAwait(false),
-				_ => false,
-			};
-		}
-
-		private static string ReadPermissionFor(string kind)
-		{
-			return kind switch
-			{
-				DemosRecordTypeKeyConstants.DiscovererProfile => DemosPermissionConstants.DiscovererProfilesRead,
-				DemosRecordTypeKeyConstants.CreatorProfile => DemosPermissionConstants.CreatorProfilesRead,
-				DemosRecordTypeKeyConstants.BelieverProfile => DemosPermissionConstants.BelieverProfilesRead,
-				_ => throw new GraphLinkRefusedException(GraphLinkRefusal.NotSupported, $"Demos does not link records of kind '{kind}'."),
-			};
-		}
-
-		private static Guid ProfileTypeId(string kind)
-		{
-			return kind switch
-			{
-				DemosRecordTypeKeyConstants.DiscovererProfile => DeterministicGuid.FromEnum(ProfileType.Discoverer),
-				DemosRecordTypeKeyConstants.CreatorProfile => DeterministicGuid.FromEnum(ProfileType.Creator),
-				DemosRecordTypeKeyConstants.BelieverProfile => DeterministicGuid.FromEnum(ProfileType.Believer),
-				_ => throw new GraphLinkRefusedException(GraphLinkRefusal.NotSupported, $"Demos does not link records of kind '{kind}'."),
-			};
+			return await this._profiles.Query().AnyAsync(row => row.Id == id, cancellationToken).ConfigureAwait(false);
 		}
 
 		private static Guid ParseId(GraphRecordReference reference)

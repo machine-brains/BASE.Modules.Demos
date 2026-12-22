@@ -20,7 +20,8 @@ namespace App.Modules.Demos.Application.Domains.Reputations.Maps
                 .MapFrom(dest => dest.Title, src => src.Title)
                 .MapFrom(dest => dest.CollectionTitle, src => src.CollectionTitle)
                 .MapFrom(dest => dest.Description, src => src.Description)
-                .MapFrom(dest => dest.Enabled, src => src.Enabled);
+                .MapFrom(dest => dest.Enabled, src => src.Enabled)
+                .MapFrom(destination => destination.ClassificationLevelFK, source => source.ClassificationLevelFK);
         }
     }
 }
