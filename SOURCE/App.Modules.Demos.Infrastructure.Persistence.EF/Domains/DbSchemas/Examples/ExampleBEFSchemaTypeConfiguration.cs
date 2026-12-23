@@ -19,12 +19,12 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSchemas.Examples
             builder.DefineDefaultEntityBase(ref order);
             builder.DefineIHasWorkspaceFK(ref order);
             builder.DefineIHasFromToUtcNullable(ref order);
+            builder.DefineIHasName(ref order);
+            builder.DefineIHasDescriptionNullable(ref order);
             builder.DefineRequiredAggregateId(
                 x => x.ExampleAId,
                 ref order,
                 optionalIndexName: "IX_example_b_example_a_id");
-            builder.DefineIHasName(ref order);
-            builder.DefineIHasDescriptionNullable(ref order);
             builder.DefineDouble(x => x.Latitude, ref order, isRequired: false, optionalComment: "Optional WGS84 latitude in degrees.");
             builder.DefineDouble(x => x.Longitude, ref order, isRequired: false, optionalComment: "Optional WGS84 longitude in degrees.");
             builder.DefineInt(x => x.SortOrder, ref order, isRequired: true);

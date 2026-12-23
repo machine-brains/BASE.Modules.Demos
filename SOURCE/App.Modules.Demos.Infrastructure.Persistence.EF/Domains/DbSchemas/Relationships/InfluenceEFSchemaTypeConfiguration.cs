@@ -19,11 +19,11 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSchemas.Relationships
 
             builder.DefineTable(DbSchemaTableNameConstants.Influence, DbSchemaSchemaNameConstants.Relationships);
             builder.DefineDefaultEntityBase(ref order);
+            builder.DefineIHasDescriptionNullable(ref order);
             builder.DefineRequiredAggregateId(x => x.InfluencerProfileId, ref order);
             order++; // Keeps the slot of the removed InfluencerProfileTypeId so the later columns keep their numbers (a renumber alters indexed columns).
             builder.DefineRequiredAggregateId(x => x.InfluencedProfileId, ref order);
             order++; // Keeps the slot of the removed InfluencedProfileTypeId, for the same reason.
-            builder.DefineIHasDescriptionNullable(ref order);
             builder.DefineRequiredAggregateId(x => x.InfluenceTypeId, ref order);
             builder.DefineRequiredAggregateId(x => x.InfluenceStrengthId, ref order);
         }

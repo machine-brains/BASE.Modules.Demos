@@ -23,14 +23,11 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSchemas.ReferenceData
             int order = 0;
 
             builder.DefineTable(DbSchemaTableNameConstants.InfluenceStrengthReferenceData, DbSchemaSchemaNameConstants.ReferenceData);
-            builder.DefineIHasGuidId(ref order);
             builder.DefineDefaultReferenceDataEntityBase(ref order);
-            builder.DefineInt(x => x.EnumValue, ref order, isRequired: false);
-            builder.HasIndex(e => e.EnumValue)
-                .HasDatabaseName($"IX_{DbSchemaTableNameConstants.InfluenceStrengthReferenceData}_EnumValue")
-                .HasFilter("[EnumValue] IS NOT NULL")
-                .IsUnique();
+            builder.DefineIHasGuidId(ref order);
             builder.DefineIHasTimestampMutabilityRecordStateAndAuditability(ref order);
+            builder.DefineInt(x => x.EnumValue, ref order, isRequired: false);
+            builder.DefineIndex(e => e.EnumValue, isUnique: true, filter: "[EnumValue] IS NOT NULL");
         }
     }
 }

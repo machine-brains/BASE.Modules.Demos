@@ -20,11 +20,11 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSchemas.Contributions
 
             builder.DefineTable(DbSchemaTableNameConstants.Creation, DbSchemaSchemaNameConstants.Contributions);
             builder.DefineDefaultEntityBase(ref order);
-            builder.DefineRequiredAggregateId(x => x.ReputationProfileId, ref order);
             builder.DefineIHasTitle(ref order);
             builder.DefineIHasDescriptionNullable(ref order);
-            builder.DefineInt(x => x.Year, ref order);
+            builder.DefineRequiredAggregateId(x => x.ReputationProfileId, ref order);
             builder.DefineRequiredAggregateId(x => x.CreativeMediumId, ref order);
+            builder.DefineInt(x => x.Year, ref order);
             builder.DefineString(x => x.Genre, ref order, isRequired: false, maxLength: DefaultDbSchemaFieldSizeConstants.x256);
             builder.DefineString(x => x.Significance, ref order, isRequired: false, maxLength: null, optionalColumnType: "nvarchar(max)");
         }

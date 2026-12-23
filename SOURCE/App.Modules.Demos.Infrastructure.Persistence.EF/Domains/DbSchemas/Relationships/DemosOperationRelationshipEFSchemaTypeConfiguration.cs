@@ -19,11 +19,11 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSchemas.Relationships
             builder.DefineTable(DbSchemaTableNameConstants.DemosOperationRelationship, DbSchemaSchemaNameConstants.Relationships);
             builder.DefineDefaultEntityBase(ref order);
             builder.DefineIHasWorkspaceFK(ref order);
+            builder.DefineIHasDescriptionNullable(ref order);
             builder.DefineRequiredAggregateId(x => x.SourceExampleAId, ref order);
             builder.DefineRequiredAggregateId(x => x.TargetExampleAId, ref order);
             builder.DefineString(x => x.RelationshipKind, ref order, isRequired: true, maxLength: DefaultDbSchemaFieldSizeConstants.x128);
             builder.DefineString(x => x.Label, ref order, isRequired: true, maxLength: DefaultDbSchemaFieldSizeConstants.x256);
-            builder.DefineIHasDescriptionNullable(ref order);
             builder.DefineBool(x => x.IsDirected, ref order);
             builder.DefineInt(x => x.SortOrder, ref order, isRequired: true);
         }

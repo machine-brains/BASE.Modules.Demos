@@ -45,9 +45,9 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                     StateChangedOnDateTimeUtc = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true, comment: "Gets or sets the date when record state changed (nullable for soft delete)."),
                     StateChangedByPrincipalId = table.Column<string>(type: "varchar(36)", unicode: false, maxLength: 36, nullable: true, comment: "Gets or sets the principal id who changed the state (nullable)."),
                     ClassificationLevelFK = table.Column<Guid>(type: "uniqueidentifier", nullable: true, comment: "The classification level of the record; null only on rows no rule covers."),
-                    ReputationProfileId = table.Column<Guid>(type: "uniqueidentifier", nullable: false, comment: "Opaque identifier for the related Reputation Profile aggregate."),
                     Title = table.Column<string>(type: "nvarchar(128)", maxLength: 128, nullable: false, comment: "The (display) title."),
                     Description = table.Column<string>(type: "nvarchar(4000)", maxLength: 4000, nullable: true, comment: "The textual Description."),
+                    ReputationProfileId = table.Column<Guid>(type: "uniqueidentifier", nullable: false, comment: "Opaque identifier for the related Reputation Profile aggregate."),
                     Year = table.Column<int>(type: "int", nullable: false, comment: "Year of contribution. Negative = BCE."),
                     TraditionName = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true, comment: "Name of the tradition associated with this contribution."),
                     Significance = table.Column<string>(type: "nvarchar(max)", nullable: true, comment: "Statement of historical or cultural significance."),
@@ -85,11 +85,11 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                     StateChangedOnDateTimeUtc = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true, comment: "Gets or sets the date when record state changed (nullable for soft delete)."),
                     StateChangedByPrincipalId = table.Column<string>(type: "varchar(36)", unicode: false, maxLength: 36, nullable: true, comment: "Gets or sets the principal id who changed the state (nullable)."),
                     ClassificationLevelFK = table.Column<Guid>(type: "uniqueidentifier", nullable: true, comment: "The classification level of the record; null only on rows no rule covers."),
-                    ReputationProfileId = table.Column<Guid>(type: "uniqueidentifier", nullable: false, comment: "Opaque identifier for the related Reputation Profile aggregate."),
                     Title = table.Column<string>(type: "nvarchar(128)", maxLength: 128, nullable: false, comment: "The (display) title."),
                     Description = table.Column<string>(type: "nvarchar(4000)", maxLength: 4000, nullable: true, comment: "The textual Description."),
-                    Year = table.Column<int>(type: "int", nullable: false, comment: "Year of creation. Negative = BCE."),
+                    ReputationProfileId = table.Column<Guid>(type: "uniqueidentifier", nullable: false, comment: "Opaque identifier for the related Reputation Profile aggregate."),
                     CreativeMediumId = table.Column<Guid>(type: "uniqueidentifier", nullable: false, comment: "Opaque identifier for the related Creative Medium aggregate."),
+                    Year = table.Column<int>(type: "int", nullable: false, comment: "Year of creation. Negative = BCE."),
                     Genre = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true, comment: "Genre or sub-category within the medium."),
                     Significance = table.Column<string>(type: "nvarchar(max)", nullable: true, comment: "Statement of cultural or artistic significance."),
                     HomeContextFK = table.Column<Guid>(type: "uniqueidentifier", nullable: false, defaultValue: new Guid("ba5ec0de-0000-0000-0000-000000000001"), comment: "The principal id of the node the record lives in; roles held on it (or above it, and below) reach the record. Platform when nothing better is known."),
@@ -115,7 +115,6 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                 schema: "demos_ref",
                 columns: table => new
                 {
-                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false, comment: "Gets or sets the identifier."),
                     Key = table.Column<string>(type: "nvarchar(512)", maxLength: 512, nullable: false, comment: "Get/Set the list item's unique key."),
                     Enabled = table.Column<bool>(type: "bit", nullable: false, defaultValue: true, comment: "Get/Set whether the entity is enabled or not."),
                     Title = table.Column<string>(type: "nvarchar(128)", maxLength: 128, nullable: false, comment: "The (display) title."),
@@ -128,7 +127,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                     Value = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: false, comment: "Stores the Value value for the Creative Medium Reference Data record."),
                     FromUtc = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true, comment: "Gets or sets the start datetime."),
                     ToUtc = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true, comment: "Gets or sets the end datetime."),
-                    EnumValue = table.Column<int>(type: "int", nullable: true, comment: "The integer value from the enum. For system-seeded records, this matches the enum value exactly."),
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false, comment: "Gets or sets the identifier."),
                     Timestamp = table.Column<byte[]>(type: "rowversion", rowVersion: true, nullable: false, comment: "Gets or sets the datastore concurrency check timestamp."),
                     RecordMutability = table.Column<int>(type: "int", nullable: false, comment: "Who/what can mutate/change the record."),
                     RecordState = table.Column<int>(type: "int", nullable: false, comment: "The state of the Record in terms of persistence."),
@@ -138,6 +137,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                     LastModifiedByPrincipalId = table.Column<string>(type: "varchar(36)", unicode: false, maxLength: 36, nullable: false, comment: "Gets or sets the principal id who last modified the record."),
                     StateChangedOnDateTimeUtc = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true, comment: "Gets or sets the date when record state changed (nullable for soft delete)."),
                     StateChangedByPrincipalId = table.Column<string>(type: "varchar(36)", unicode: false, maxLength: 36, nullable: true, comment: "Gets or sets the principal id who changed the state (nullable)."),
+                    EnumValue = table.Column<int>(type: "int", nullable: true, comment: "The integer value from the enum. For system-seeded records, this matches the enum value exactly."),
                     HomeContextFK = table.Column<Guid>(type: "uniqueidentifier", nullable: false, defaultValue: new Guid("ba5ec0de-0000-0000-0000-000000000001"), comment: "The principal id of the node the record lives in; roles held on it (or above it, and below) reach the record. Platform when nothing better is known."),
                     SysEndTime = table.Column<DateTime>(type: "datetime2", nullable: false, comment: "Stores the Sys End Time value for the Creative Medium Reference Data record.")
                         .Annotation("SqlServer:TemporalIsPeriodEndColumn", true),
@@ -178,9 +178,9 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                     StateChangedOnDateTimeUtc = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true, comment: "Gets or sets the date when record state changed (nullable for soft delete)."),
                     StateChangedByPrincipalId = table.Column<string>(type: "varchar(36)", unicode: false, maxLength: 36, nullable: true, comment: "Gets or sets the principal id who changed the state (nullable)."),
                     ClassificationLevelFK = table.Column<Guid>(type: "uniqueidentifier", nullable: true, comment: "The classification level of the record; null only on rows no rule covers."),
-                    ReputationProfileId = table.Column<Guid>(type: "uniqueidentifier", nullable: false, comment: "Opaque identifier for the related Reputation Profile aggregate."),
                     Title = table.Column<string>(type: "nvarchar(128)", maxLength: 128, nullable: false, comment: "The (display) title."),
                     Description = table.Column<string>(type: "nvarchar(4000)", maxLength: 4000, nullable: true, comment: "The textual Description."),
+                    ReputationProfileId = table.Column<Guid>(type: "uniqueidentifier", nullable: false, comment: "Opaque identifier for the related Reputation Profile aggregate."),
                     Year = table.Column<int>(type: "int", nullable: false, comment: "Year of discovery. Negative = BCE."),
                     LocationName = table.Column<string>(type: "nvarchar(512)", maxLength: 512, nullable: true, comment: "Name of the location where the discovery occurred."),
                     Latitude = table.Column<double>(type: "float(10)", precision: 10, scale: 7, nullable: true, comment: "Latitude coordinate of the discovery location."),
@@ -265,9 +265,9 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                     WorkspaceFK = table.Column<Guid>(type: "uniqueidentifier", nullable: false, comment: "The FK of the related Workspace."),
                     FromUtc = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true, comment: "Gets or sets the start datetime."),
                     ToUtc = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true, comment: "Gets or sets the end datetime."),
-                    ExampleAId = table.Column<Guid>(type: "uniqueidentifier", nullable: false, comment: "Opaque identifier for the related Example A aggregate."),
                     Name = table.Column<string>(type: "nvarchar(128)", maxLength: 128, nullable: false, comment: "The name of the model."),
                     Description = table.Column<string>(type: "nvarchar(4000)", maxLength: 4000, nullable: true, comment: "The textual Description."),
+                    ExampleAId = table.Column<Guid>(type: "uniqueidentifier", nullable: false, comment: "Opaque identifier for the related Example A aggregate."),
                     Latitude = table.Column<double>(type: "float(10)", precision: 10, scale: 7, nullable: true, comment: "Optional WGS84 latitude in degrees."),
                     Longitude = table.Column<double>(type: "float(10)", precision: 10, scale: 7, nullable: true, comment: "Optional WGS84 longitude in degrees."),
                     SortOrder = table.Column<int>(type: "int", nullable: false, comment: "Gets or sets the deterministic display order within the parent."),
@@ -304,9 +304,9 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                     LastModifiedByPrincipalId = table.Column<string>(type: "varchar(36)", unicode: false, maxLength: 36, nullable: false, comment: "Gets or sets the principal id who last modified the record."),
                     StateChangedOnDateTimeUtc = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true, comment: "Gets or sets the date when record state changed (nullable for soft delete)."),
                     StateChangedByPrincipalId = table.Column<string>(type: "varchar(36)", unicode: false, maxLength: 36, nullable: true, comment: "Gets or sets the principal id who changed the state (nullable)."),
+                    Description = table.Column<string>(type: "nvarchar(4000)", maxLength: 4000, nullable: true, comment: "The textual Description."),
                     InfluencerProfileId = table.Column<Guid>(type: "uniqueidentifier", nullable: false, comment: "Opaque identifier for the related Influencer Profile aggregate."),
                     InfluencedProfileId = table.Column<Guid>(type: "uniqueidentifier", nullable: false, comment: "Opaque identifier for the related Influenced Profile aggregate."),
-                    Description = table.Column<string>(type: "nvarchar(4000)", maxLength: 4000, nullable: true, comment: "The textual Description."),
                     InfluenceTypeId = table.Column<Guid>(type: "uniqueidentifier", nullable: false, comment: "Opaque identifier for the related Influence Type aggregate."),
                     InfluenceStrengthId = table.Column<Guid>(type: "uniqueidentifier", nullable: false, comment: "Opaque identifier for the related Influence Strength aggregate."),
                     SysEndTime = table.Column<DateTime>(type: "datetime2", nullable: false, comment: "Stores the Sys End Time value for the Influence record.")
@@ -330,7 +330,6 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                 schema: "demos_ref",
                 columns: table => new
                 {
-                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false, comment: "Gets or sets the identifier."),
                     Key = table.Column<string>(type: "nvarchar(512)", maxLength: 512, nullable: false, comment: "Get/Set the list item's unique key."),
                     Enabled = table.Column<bool>(type: "bit", nullable: false, defaultValue: true, comment: "Get/Set whether the entity is enabled or not."),
                     Title = table.Column<string>(type: "nvarchar(128)", maxLength: 128, nullable: false, comment: "The (display) title."),
@@ -343,7 +342,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                     Value = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: false, comment: "Stores the Value value for the Influence Strength Reference Data record."),
                     FromUtc = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true, comment: "Gets or sets the start datetime."),
                     ToUtc = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true, comment: "Gets or sets the end datetime."),
-                    EnumValue = table.Column<int>(type: "int", nullable: true, comment: "The integer value from the enum. For system-seeded records, this matches the enum value exactly."),
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false, comment: "Gets or sets the identifier."),
                     Timestamp = table.Column<byte[]>(type: "rowversion", rowVersion: true, nullable: false, comment: "Gets or sets the datastore concurrency check timestamp."),
                     RecordMutability = table.Column<int>(type: "int", nullable: false, comment: "Who/what can mutate/change the record."),
                     RecordState = table.Column<int>(type: "int", nullable: false, comment: "The state of the Record in terms of persistence."),
@@ -353,6 +352,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                     LastModifiedByPrincipalId = table.Column<string>(type: "varchar(36)", unicode: false, maxLength: 36, nullable: false, comment: "Gets or sets the principal id who last modified the record."),
                     StateChangedOnDateTimeUtc = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true, comment: "Gets or sets the date when record state changed (nullable for soft delete)."),
                     StateChangedByPrincipalId = table.Column<string>(type: "varchar(36)", unicode: false, maxLength: 36, nullable: true, comment: "Gets or sets the principal id who changed the state (nullable)."),
+                    EnumValue = table.Column<int>(type: "int", nullable: true, comment: "The integer value from the enum. For system-seeded records, this matches the enum value exactly."),
                     HomeContextFK = table.Column<Guid>(type: "uniqueidentifier", nullable: false, defaultValue: new Guid("ba5ec0de-0000-0000-0000-000000000001"), comment: "The principal id of the node the record lives in; roles held on it (or above it, and below) reach the record. Platform when nothing better is known."),
                     SysEndTime = table.Column<DateTime>(type: "datetime2", nullable: false, comment: "Stores the Sys End Time value for the Influence Strength Reference Data record.")
                         .Annotation("SqlServer:TemporalIsPeriodEndColumn", true),
@@ -382,7 +382,6 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                 schema: "demos_ref",
                 columns: table => new
                 {
-                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false, comment: "Gets or sets the identifier."),
                     Key = table.Column<string>(type: "nvarchar(512)", maxLength: 512, nullable: false, comment: "Get/Set the list item's unique key."),
                     Enabled = table.Column<bool>(type: "bit", nullable: false, defaultValue: true, comment: "Get/Set whether the entity is enabled or not."),
                     Title = table.Column<string>(type: "nvarchar(128)", maxLength: 128, nullable: false, comment: "The (display) title."),
@@ -395,7 +394,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                     Value = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: false, comment: "Stores the Value value for the Influence Type Reference Data record."),
                     FromUtc = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true, comment: "Gets or sets the start datetime."),
                     ToUtc = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true, comment: "Gets or sets the end datetime."),
-                    EnumValue = table.Column<int>(type: "int", nullable: true, comment: "The integer value from the enum. For system-seeded records, this matches the enum value exactly."),
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false, comment: "Gets or sets the identifier."),
                     Timestamp = table.Column<byte[]>(type: "rowversion", rowVersion: true, nullable: false, comment: "Gets or sets the datastore concurrency check timestamp."),
                     RecordMutability = table.Column<int>(type: "int", nullable: false, comment: "Who/what can mutate/change the record."),
                     RecordState = table.Column<int>(type: "int", nullable: false, comment: "The state of the Record in terms of persistence."),
@@ -405,6 +404,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                     LastModifiedByPrincipalId = table.Column<string>(type: "varchar(36)", unicode: false, maxLength: 36, nullable: false, comment: "Gets or sets the principal id who last modified the record."),
                     StateChangedOnDateTimeUtc = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true, comment: "Gets or sets the date when record state changed (nullable for soft delete)."),
                     StateChangedByPrincipalId = table.Column<string>(type: "varchar(36)", unicode: false, maxLength: 36, nullable: true, comment: "Gets or sets the principal id who changed the state (nullable)."),
+                    EnumValue = table.Column<int>(type: "int", nullable: true, comment: "The integer value from the enum. For system-seeded records, this matches the enum value exactly."),
                     HomeContextFK = table.Column<Guid>(type: "uniqueidentifier", nullable: false, defaultValue: new Guid("ba5ec0de-0000-0000-0000-000000000001"), comment: "The principal id of the node the record lives in; roles held on it (or above it, and below) reach the record. Platform when nothing better is known."),
                     SysEndTime = table.Column<DateTime>(type: "datetime2", nullable: false, comment: "Stores the Sys End Time value for the Influence Type Reference Data record.")
                         .Annotation("SqlServer:TemporalIsPeriodEndColumn", true),
@@ -445,11 +445,11 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                     StateChangedOnDateTimeUtc = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true, comment: "Gets or sets the date when record state changed (nullable for soft delete)."),
                     StateChangedByPrincipalId = table.Column<string>(type: "varchar(36)", unicode: false, maxLength: 36, nullable: true, comment: "Gets or sets the principal id who changed the state (nullable)."),
                     WorkspaceFK = table.Column<Guid>(type: "uniqueidentifier", nullable: false, comment: "The FK of the related Workspace."),
+                    Description = table.Column<string>(type: "nvarchar(4000)", maxLength: 4000, nullable: true, comment: "The textual Description."),
                     SourceExampleAId = table.Column<Guid>(type: "uniqueidentifier", nullable: false, comment: "Opaque identifier for the related Source Example A aggregate."),
                     TargetExampleAId = table.Column<Guid>(type: "uniqueidentifier", nullable: false, comment: "Opaque identifier for the related Target Example A aggregate."),
                     RelationshipKind = table.Column<string>(type: "nvarchar(128)", maxLength: 128, nullable: false, comment: "Gets or sets the domain-owned relationship kind."),
                     Label = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: false, comment: "Gets or sets the human-readable relationship label."),
-                    Description = table.Column<string>(type: "nvarchar(4000)", maxLength: 4000, nullable: true, comment: "The textual Description."),
                     IsDirected = table.Column<bool>(type: "bit", nullable: false, comment: "Gets or sets whether the edge has a source-to-target direction."),
                     SortOrder = table.Column<int>(type: "int", nullable: false, comment: "Gets or sets the stable display order among related edges."),
                     SysEndTime = table.Column<DateTime>(type: "datetime2", nullable: false, comment: "Stores the Sys End Time value for the Demos Operation Relationship record.")
@@ -816,14 +816,6 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                 column: "ReputationProfileId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_creative_medium_EnumValue",
-                schema: "demos_ref",
-                table: "creative_medium",
-                column: "EnumValue",
-                unique: true,
-                filter: "[EnumValue] IS NOT NULL");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_creative_medium_Id",
                 schema: "demos_ref",
                 table: "creative_medium",
@@ -866,6 +858,14 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                 schema: "demos_ref",
                 table: "creative_medium",
                 column: "ToUtc");
+
+            migrationBuilder.CreateIndex(
+                name: "UX_CreativeMediumReferenceData_EnumValue",
+                schema: "demos_ref",
+                table: "creative_medium",
+                column: "EnumValue",
+                unique: true,
+                filter: "[EnumValue] IS NOT NULL");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Discovery_Access_Archived",
@@ -1122,14 +1122,6 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                 column: "RecordState");
 
             migrationBuilder.CreateIndex(
-                name: "IX_influence_strength_EnumValue",
-                schema: "demos_ref",
-                table: "influence_strength",
-                column: "EnumValue",
-                unique: true,
-                filter: "[EnumValue] IS NOT NULL");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_influence_strength_Id",
                 schema: "demos_ref",
                 table: "influence_strength",
@@ -1174,9 +1166,9 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                 column: "ToUtc");
 
             migrationBuilder.CreateIndex(
-                name: "IX_influence_type_EnumValue",
+                name: "UX_InfluenceStrengthReferenceData_EnumValue",
                 schema: "demos_ref",
-                table: "influence_type",
+                table: "influence_strength",
                 column: "EnumValue",
                 unique: true,
                 filter: "[EnumValue] IS NOT NULL");
@@ -1224,6 +1216,14 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                 schema: "demos_ref",
                 table: "influence_type",
                 column: "ToUtc");
+
+            migrationBuilder.CreateIndex(
+                name: "UX_InfluenceTypeReferenceData_EnumValue",
+                schema: "demos_ref",
+                table: "influence_type",
+                column: "EnumValue",
+                unique: true,
+                filter: "[EnumValue] IS NOT NULL");
 
             migrationBuilder.CreateIndex(
                 name: "IX_DemosOperationRelationship_SourceExampleAId",

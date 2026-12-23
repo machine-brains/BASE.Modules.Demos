@@ -20,9 +20,9 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSchemas.Contributions
 
             builder.DefineTable(DbSchemaTableNameConstants.Discovery, DbSchemaSchemaNameConstants.Contributions);
             builder.DefineDefaultEntityBase(ref order);
-            builder.DefineRequiredAggregateId(x => x.ReputationProfileId, ref order);
             builder.DefineIHasTitle(ref order);
             builder.DefineIHasDescriptionNullable(ref order);
+            builder.DefineRequiredAggregateId(x => x.ReputationProfileId, ref order);
             builder.DefineInt(x => x.Year, ref order);
             builder.DefineString(x => x.LocationName, ref order, isRequired: false, maxLength: DefaultDbSchemaFieldSizeConstants.x512);
             builder.DefineDouble(x => x.Latitude, ref order, isRequired: false);

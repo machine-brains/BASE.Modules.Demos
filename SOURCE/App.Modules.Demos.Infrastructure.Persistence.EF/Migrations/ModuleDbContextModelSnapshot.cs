@@ -52,7 +52,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(4000)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(4000)")
-                        .HasColumnOrder(13)
+                        .HasColumnOrder(12)
                         .HasComment("The textual Description.");
 
                     b.Property<Guid>("HomeContextFK")
@@ -94,7 +94,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
 
                     b.Property<Guid>("ReputationProfileId")
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(11)
+                        .HasColumnOrder(13)
                         .HasComment("Opaque identifier for the related Reputation Profile aggregate.");
 
                     b.Property<string>("Significance")
@@ -140,7 +140,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(128)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(128)")
-                        .HasColumnOrder(12)
+                        .HasColumnOrder(11)
                         .HasComment("The (display) title.");
 
                     b.Property<string>("TraditionName")
@@ -237,14 +237,14 @@ namespace App.Modules.Demos.Infrastructure.Migrations
 
                     b.Property<Guid>("CreativeMediumId")
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(15)
+                        .HasColumnOrder(14)
                         .HasComment("Opaque identifier for the related Creative Medium aggregate.");
 
                     b.Property<string>("Description")
                         .HasMaxLength(4000)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(4000)")
-                        .HasColumnOrder(13)
+                        .HasColumnOrder(12)
                         .HasComment("The textual Description.");
 
                     b.Property<string>("Genre")
@@ -293,7 +293,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
 
                     b.Property<Guid>("ReputationProfileId")
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(11)
+                        .HasColumnOrder(13)
                         .HasComment("Opaque identifier for the related Reputation Profile aggregate.");
 
                     b.Property<string>("Significance")
@@ -339,12 +339,12 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(128)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(128)")
-                        .HasColumnOrder(12)
+                        .HasColumnOrder(11)
                         .HasComment("The (display) title.");
 
                     b.Property<int>("Year")
                         .HasColumnType("int")
-                        .HasColumnOrder(14)
+                        .HasColumnOrder(15)
                         .HasComment("Year of creation. Negative = BCE.");
 
                     b.HasKey("Id");
@@ -409,7 +409,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(1)
+                        .HasColumnOrder(22)
                         .HasComment("Gets or sets the identifier.");
 
                     b.Property<string>("CreatedByPrincipalId")
@@ -417,50 +417,50 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(36)
                         .IsUnicode(false)
                         .HasColumnType("varchar(36)")
-                        .HasColumnOrder(28)
+                        .HasColumnOrder(27)
                         .HasComment("Gets or sets the principal id who created the record.");
 
                     b.Property<DateTimeOffset>("CreatedOnUtc")
                         .HasColumnType("datetimeoffset")
-                        .HasColumnOrder(27)
+                        .HasColumnOrder(26)
                         .HasComment("Gets or sets the UTC DateTime created on.");
 
                     b.Property<string>("Description")
                         .HasMaxLength(4000)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(4000)")
-                        .HasColumnOrder(14)
+                        .HasColumnOrder(13)
                         .HasComment("The textual Description.");
 
                     b.Property<int>("DisplayOrderHint")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int")
                         .HasDefaultValue(0)
-                        .HasColumnOrder(19)
+                        .HasColumnOrder(18)
                         .HasComment("A Hint to the Interface (UI/API) to organise item order on initial display. Non-unique. May be overridden by MRU settings.");
 
                     b.Property<string>("DisplayStyleHint")
                         .HasMaxLength(64)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(64)")
-                        .HasColumnOrder(18)
+                        .HasColumnOrder(17)
                         .HasComment("A Hint on how to display the item. Consider using the field for a Classname that will mean something to the UX interface.");
 
                     b.Property<bool>("Enabled")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bit")
                         .HasDefaultValue(true)
-                        .HasColumnOrder(12)
+                        .HasColumnOrder(11)
                         .HasComment("Get/Set whether the entity is enabled or not.");
 
                     b.Property<int?>("EnumValue")
                         .HasColumnType("int")
-                        .HasColumnOrder(23)
+                        .HasColumnOrder(32)
                         .HasComment("The integer value from the enum. For system-seeded records, this matches the enum value exactly.");
 
                     b.Property<DateTimeOffset?>("FromUtc")
                         .HasColumnType("datetimeoffset")
-                        .HasColumnOrder(21)
+                        .HasColumnOrder(20)
                         .HasComment("Gets or sets the start datetime.");
 
                     b.Property<Guid>("HomeContextFK")
@@ -475,7 +475,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(512)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(512)")
-                        .HasColumnOrder(11)
+                        .HasColumnOrder(10)
                         .HasComment("Get/Set the list item's unique key.");
 
                     b.Property<string>("LastModifiedByPrincipalId")
@@ -483,53 +483,53 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(36)
                         .IsUnicode(false)
                         .HasColumnType("varchar(36)")
-                        .HasColumnOrder(30)
+                        .HasColumnOrder(29)
                         .HasComment("Gets or sets the principal id who last modified the record.");
 
                     b.Property<DateTimeOffset>("LastModifiedOnUtc")
                         .HasColumnType("datetimeoffset")
-                        .HasColumnOrder(29)
+                        .HasColumnOrder(28)
                         .HasComment("Gets or sets the UTC DateTime when the record was last modified.");
 
                     b.Property<Guid?>("MediaContentFK")
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(17)
+                        .HasColumnOrder(16)
                         .HasComment("FK to MediaContent when MediaReferenceKind is Media. Null otherwise.");
 
                     b.Property<string>("MediaFontKey")
                         .HasMaxLength(200)
                         .IsUnicode(false)
                         .HasColumnType("varchar(200)")
-                        .HasColumnOrder(16)
+                        .HasColumnOrder(15)
                         .HasComment("Font/icon key media source. Should be set only when MediaReferenceKind is Font.");
 
                     b.Property<int>("MediaReferenceKind")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int")
                         .HasDefaultValue(0)
-                        .HasColumnOrder(15)
+                        .HasColumnOrder(14)
                         .HasComment("Discriminator that declares which media source field is active (None, Font, Media).");
 
                     b.Property<int>("RecordMutability")
                         .HasColumnType("int")
-                        .HasColumnOrder(25)
+                        .HasColumnOrder(24)
                         .HasComment("Who/what can mutate/change the record.");
 
                     b.Property<int>("RecordState")
                         .HasColumnType("int")
-                        .HasColumnOrder(26)
+                        .HasColumnOrder(25)
                         .HasComment("The state of the Record in terms of persistence.");
 
                     b.Property<string>("StateChangedByPrincipalId")
                         .HasMaxLength(36)
                         .IsUnicode(false)
                         .HasColumnType("varchar(36)")
-                        .HasColumnOrder(32)
+                        .HasColumnOrder(31)
                         .HasComment("Gets or sets the principal id who changed the state (nullable).");
 
                     b.Property<DateTimeOffset?>("StateChangedOnDateTimeUtc")
                         .HasColumnType("datetimeoffset")
-                        .HasColumnOrder(31)
+                        .HasColumnOrder(30)
                         .HasComment("Gets or sets the date when record state changed (nullable for soft delete).");
 
                     b.Property<DateTime>("SysEndTime")
@@ -549,7 +549,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .IsRequired()
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion")
-                        .HasColumnOrder(24)
+                        .HasColumnOrder(23)
                         .HasComment("Gets or sets the datastore concurrency check timestamp.");
 
                     b.Property<string>("Title")
@@ -557,12 +557,12 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(128)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(128)")
-                        .HasColumnOrder(13)
+                        .HasColumnOrder(12)
                         .HasComment("The (display) title.");
 
                     b.Property<DateTimeOffset?>("ToUtc")
                         .HasColumnType("datetimeoffset")
-                        .HasColumnOrder(22)
+                        .HasColumnOrder(21)
                         .HasComment("Gets or sets the end datetime.");
 
                     b.Property<string>("Value")
@@ -570,7 +570,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(256)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(256)")
-                        .HasColumnOrder(20)
+                        .HasColumnOrder(19)
                         .HasComment("Stores the Value value for the Creative Medium Reference Data record.");
 
                     b.HasKey("Id");
@@ -580,7 +580,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
 
                     b.HasIndex("EnumValue")
                         .IsUnique()
-                        .HasDatabaseName("IX_creative_medium_EnumValue")
+                        .HasDatabaseName("UX_CreativeMediumReferenceData_EnumValue")
                         .HasFilter("[EnumValue] IS NOT NULL");
 
                     b.HasIndex("FromUtc")
@@ -649,7 +649,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(4000)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(4000)")
-                        .HasColumnOrder(13)
+                        .HasColumnOrder(12)
                         .HasComment("The textual Description.");
 
                     b.Property<Guid>("HomeContextFK")
@@ -710,7 +710,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
 
                     b.Property<Guid>("ReputationProfileId")
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(11)
+                        .HasColumnOrder(13)
                         .HasComment("Opaque identifier for the related Reputation Profile aggregate.");
 
                     b.Property<string>("Significance")
@@ -756,7 +756,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(128)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(128)")
-                        .HasColumnOrder(12)
+                        .HasColumnOrder(11)
                         .HasComment("The (display) title.");
 
                     b.Property<int>("Year")
@@ -1050,12 +1050,12 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(4000)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(4000)")
-                        .HasColumnOrder(16)
+                        .HasColumnOrder(15)
                         .HasComment("The textual Description.");
 
                     b.Property<Guid>("ExampleAId")
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(14)
+                        .HasColumnOrder(16)
                         .HasComment("Opaque identifier for the related Example A aggregate.");
 
                     b.Property<DateTimeOffset?>("FromUtc")
@@ -1100,7 +1100,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(128)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(128)")
-                        .HasColumnOrder(15)
+                        .HasColumnOrder(14)
                         .HasComment("The name of the model.");
 
                     b.Property<int>("RecordMutability")
@@ -1250,7 +1250,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(4000)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(4000)")
-                        .HasColumnOrder(14)
+                        .HasColumnOrder(10)
                         .HasComment("The textual Description.");
 
                     b.Property<Guid>("InfluenceStrengthId")
@@ -1265,12 +1265,12 @@ namespace App.Modules.Demos.Infrastructure.Migrations
 
                     b.Property<Guid>("InfluencedProfileId")
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(12)
+                        .HasColumnOrder(13)
                         .HasComment("Opaque identifier for the related Influenced Profile aggregate.");
 
                     b.Property<Guid>("InfluencerProfileId")
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(10)
+                        .HasColumnOrder(11)
                         .HasComment("Opaque identifier for the related Influencer Profile aggregate.");
 
                     b.Property<string>("LastModifiedByPrincipalId")
@@ -1370,7 +1370,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(1)
+                        .HasColumnOrder(22)
                         .HasComment("Gets or sets the identifier.");
 
                     b.Property<string>("CreatedByPrincipalId")
@@ -1378,50 +1378,50 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(36)
                         .IsUnicode(false)
                         .HasColumnType("varchar(36)")
-                        .HasColumnOrder(28)
+                        .HasColumnOrder(27)
                         .HasComment("Gets or sets the principal id who created the record.");
 
                     b.Property<DateTimeOffset>("CreatedOnUtc")
                         .HasColumnType("datetimeoffset")
-                        .HasColumnOrder(27)
+                        .HasColumnOrder(26)
                         .HasComment("Gets or sets the UTC DateTime created on.");
 
                     b.Property<string>("Description")
                         .HasMaxLength(4000)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(4000)")
-                        .HasColumnOrder(14)
+                        .HasColumnOrder(13)
                         .HasComment("The textual Description.");
 
                     b.Property<int>("DisplayOrderHint")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int")
                         .HasDefaultValue(0)
-                        .HasColumnOrder(19)
+                        .HasColumnOrder(18)
                         .HasComment("A Hint to the Interface (UI/API) to organise item order on initial display. Non-unique. May be overridden by MRU settings.");
 
                     b.Property<string>("DisplayStyleHint")
                         .HasMaxLength(64)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(64)")
-                        .HasColumnOrder(18)
+                        .HasColumnOrder(17)
                         .HasComment("A Hint on how to display the item. Consider using the field for a Classname that will mean something to the UX interface.");
 
                     b.Property<bool>("Enabled")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bit")
                         .HasDefaultValue(true)
-                        .HasColumnOrder(12)
+                        .HasColumnOrder(11)
                         .HasComment("Get/Set whether the entity is enabled or not.");
 
                     b.Property<int?>("EnumValue")
                         .HasColumnType("int")
-                        .HasColumnOrder(23)
+                        .HasColumnOrder(32)
                         .HasComment("The integer value from the enum. For system-seeded records, this matches the enum value exactly.");
 
                     b.Property<DateTimeOffset?>("FromUtc")
                         .HasColumnType("datetimeoffset")
-                        .HasColumnOrder(21)
+                        .HasColumnOrder(20)
                         .HasComment("Gets or sets the start datetime.");
 
                     b.Property<Guid>("HomeContextFK")
@@ -1436,7 +1436,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(512)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(512)")
-                        .HasColumnOrder(11)
+                        .HasColumnOrder(10)
                         .HasComment("Get/Set the list item's unique key.");
 
                     b.Property<string>("LastModifiedByPrincipalId")
@@ -1444,53 +1444,53 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(36)
                         .IsUnicode(false)
                         .HasColumnType("varchar(36)")
-                        .HasColumnOrder(30)
+                        .HasColumnOrder(29)
                         .HasComment("Gets or sets the principal id who last modified the record.");
 
                     b.Property<DateTimeOffset>("LastModifiedOnUtc")
                         .HasColumnType("datetimeoffset")
-                        .HasColumnOrder(29)
+                        .HasColumnOrder(28)
                         .HasComment("Gets or sets the UTC DateTime when the record was last modified.");
 
                     b.Property<Guid?>("MediaContentFK")
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(17)
+                        .HasColumnOrder(16)
                         .HasComment("FK to MediaContent when MediaReferenceKind is Media. Null otherwise.");
 
                     b.Property<string>("MediaFontKey")
                         .HasMaxLength(200)
                         .IsUnicode(false)
                         .HasColumnType("varchar(200)")
-                        .HasColumnOrder(16)
+                        .HasColumnOrder(15)
                         .HasComment("Font/icon key media source. Should be set only when MediaReferenceKind is Font.");
 
                     b.Property<int>("MediaReferenceKind")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int")
                         .HasDefaultValue(0)
-                        .HasColumnOrder(15)
+                        .HasColumnOrder(14)
                         .HasComment("Discriminator that declares which media source field is active (None, Font, Media).");
 
                     b.Property<int>("RecordMutability")
                         .HasColumnType("int")
-                        .HasColumnOrder(25)
+                        .HasColumnOrder(24)
                         .HasComment("Who/what can mutate/change the record.");
 
                     b.Property<int>("RecordState")
                         .HasColumnType("int")
-                        .HasColumnOrder(26)
+                        .HasColumnOrder(25)
                         .HasComment("The state of the Record in terms of persistence.");
 
                     b.Property<string>("StateChangedByPrincipalId")
                         .HasMaxLength(36)
                         .IsUnicode(false)
                         .HasColumnType("varchar(36)")
-                        .HasColumnOrder(32)
+                        .HasColumnOrder(31)
                         .HasComment("Gets or sets the principal id who changed the state (nullable).");
 
                     b.Property<DateTimeOffset?>("StateChangedOnDateTimeUtc")
                         .HasColumnType("datetimeoffset")
-                        .HasColumnOrder(31)
+                        .HasColumnOrder(30)
                         .HasComment("Gets or sets the date when record state changed (nullable for soft delete).");
 
                     b.Property<DateTime>("SysEndTime")
@@ -1510,7 +1510,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .IsRequired()
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion")
-                        .HasColumnOrder(24)
+                        .HasColumnOrder(23)
                         .HasComment("Gets or sets the datastore concurrency check timestamp.");
 
                     b.Property<string>("Title")
@@ -1518,12 +1518,12 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(128)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(128)")
-                        .HasColumnOrder(13)
+                        .HasColumnOrder(12)
                         .HasComment("The (display) title.");
 
                     b.Property<DateTimeOffset?>("ToUtc")
                         .HasColumnType("datetimeoffset")
-                        .HasColumnOrder(22)
+                        .HasColumnOrder(21)
                         .HasComment("Gets or sets the end datetime.");
 
                     b.Property<string>("Value")
@@ -1531,7 +1531,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(256)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(256)")
-                        .HasColumnOrder(20)
+                        .HasColumnOrder(19)
                         .HasComment("Stores the Value value for the Influence Strength Reference Data record.");
 
                     b.HasKey("Id");
@@ -1541,7 +1541,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
 
                     b.HasIndex("EnumValue")
                         .IsUnique()
-                        .HasDatabaseName("IX_influence_strength_EnumValue")
+                        .HasDatabaseName("UX_InfluenceStrengthReferenceData_EnumValue")
                         .HasFilter("[EnumValue] IS NOT NULL");
 
                     b.HasIndex("FromUtc")
@@ -1585,7 +1585,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(1)
+                        .HasColumnOrder(22)
                         .HasComment("Gets or sets the identifier.");
 
                     b.Property<string>("CreatedByPrincipalId")
@@ -1593,50 +1593,50 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(36)
                         .IsUnicode(false)
                         .HasColumnType("varchar(36)")
-                        .HasColumnOrder(28)
+                        .HasColumnOrder(27)
                         .HasComment("Gets or sets the principal id who created the record.");
 
                     b.Property<DateTimeOffset>("CreatedOnUtc")
                         .HasColumnType("datetimeoffset")
-                        .HasColumnOrder(27)
+                        .HasColumnOrder(26)
                         .HasComment("Gets or sets the UTC DateTime created on.");
 
                     b.Property<string>("Description")
                         .HasMaxLength(4000)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(4000)")
-                        .HasColumnOrder(14)
+                        .HasColumnOrder(13)
                         .HasComment("The textual Description.");
 
                     b.Property<int>("DisplayOrderHint")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int")
                         .HasDefaultValue(0)
-                        .HasColumnOrder(19)
+                        .HasColumnOrder(18)
                         .HasComment("A Hint to the Interface (UI/API) to organise item order on initial display. Non-unique. May be overridden by MRU settings.");
 
                     b.Property<string>("DisplayStyleHint")
                         .HasMaxLength(64)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(64)")
-                        .HasColumnOrder(18)
+                        .HasColumnOrder(17)
                         .HasComment("A Hint on how to display the item. Consider using the field for a Classname that will mean something to the UX interface.");
 
                     b.Property<bool>("Enabled")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bit")
                         .HasDefaultValue(true)
-                        .HasColumnOrder(12)
+                        .HasColumnOrder(11)
                         .HasComment("Get/Set whether the entity is enabled or not.");
 
                     b.Property<int?>("EnumValue")
                         .HasColumnType("int")
-                        .HasColumnOrder(23)
+                        .HasColumnOrder(32)
                         .HasComment("The integer value from the enum. For system-seeded records, this matches the enum value exactly.");
 
                     b.Property<DateTimeOffset?>("FromUtc")
                         .HasColumnType("datetimeoffset")
-                        .HasColumnOrder(21)
+                        .HasColumnOrder(20)
                         .HasComment("Gets or sets the start datetime.");
 
                     b.Property<Guid>("HomeContextFK")
@@ -1651,7 +1651,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(512)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(512)")
-                        .HasColumnOrder(11)
+                        .HasColumnOrder(10)
                         .HasComment("Get/Set the list item's unique key.");
 
                     b.Property<string>("LastModifiedByPrincipalId")
@@ -1659,53 +1659,53 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(36)
                         .IsUnicode(false)
                         .HasColumnType("varchar(36)")
-                        .HasColumnOrder(30)
+                        .HasColumnOrder(29)
                         .HasComment("Gets or sets the principal id who last modified the record.");
 
                     b.Property<DateTimeOffset>("LastModifiedOnUtc")
                         .HasColumnType("datetimeoffset")
-                        .HasColumnOrder(29)
+                        .HasColumnOrder(28)
                         .HasComment("Gets or sets the UTC DateTime when the record was last modified.");
 
                     b.Property<Guid?>("MediaContentFK")
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(17)
+                        .HasColumnOrder(16)
                         .HasComment("FK to MediaContent when MediaReferenceKind is Media. Null otherwise.");
 
                     b.Property<string>("MediaFontKey")
                         .HasMaxLength(200)
                         .IsUnicode(false)
                         .HasColumnType("varchar(200)")
-                        .HasColumnOrder(16)
+                        .HasColumnOrder(15)
                         .HasComment("Font/icon key media source. Should be set only when MediaReferenceKind is Font.");
 
                     b.Property<int>("MediaReferenceKind")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int")
                         .HasDefaultValue(0)
-                        .HasColumnOrder(15)
+                        .HasColumnOrder(14)
                         .HasComment("Discriminator that declares which media source field is active (None, Font, Media).");
 
                     b.Property<int>("RecordMutability")
                         .HasColumnType("int")
-                        .HasColumnOrder(25)
+                        .HasColumnOrder(24)
                         .HasComment("Who/what can mutate/change the record.");
 
                     b.Property<int>("RecordState")
                         .HasColumnType("int")
-                        .HasColumnOrder(26)
+                        .HasColumnOrder(25)
                         .HasComment("The state of the Record in terms of persistence.");
 
                     b.Property<string>("StateChangedByPrincipalId")
                         .HasMaxLength(36)
                         .IsUnicode(false)
                         .HasColumnType("varchar(36)")
-                        .HasColumnOrder(32)
+                        .HasColumnOrder(31)
                         .HasComment("Gets or sets the principal id who changed the state (nullable).");
 
                     b.Property<DateTimeOffset?>("StateChangedOnDateTimeUtc")
                         .HasColumnType("datetimeoffset")
-                        .HasColumnOrder(31)
+                        .HasColumnOrder(30)
                         .HasComment("Gets or sets the date when record state changed (nullable for soft delete).");
 
                     b.Property<DateTime>("SysEndTime")
@@ -1725,7 +1725,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .IsRequired()
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion")
-                        .HasColumnOrder(24)
+                        .HasColumnOrder(23)
                         .HasComment("Gets or sets the datastore concurrency check timestamp.");
 
                     b.Property<string>("Title")
@@ -1733,12 +1733,12 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(128)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(128)")
-                        .HasColumnOrder(13)
+                        .HasColumnOrder(12)
                         .HasComment("The (display) title.");
 
                     b.Property<DateTimeOffset?>("ToUtc")
                         .HasColumnType("datetimeoffset")
-                        .HasColumnOrder(22)
+                        .HasColumnOrder(21)
                         .HasComment("Gets or sets the end datetime.");
 
                     b.Property<string>("Value")
@@ -1746,7 +1746,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(256)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(256)")
-                        .HasColumnOrder(20)
+                        .HasColumnOrder(19)
                         .HasComment("Stores the Value value for the Influence Type Reference Data record.");
 
                     b.HasKey("Id");
@@ -1756,7 +1756,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
 
                     b.HasIndex("EnumValue")
                         .IsUnique()
-                        .HasDatabaseName("IX_influence_type_EnumValue")
+                        .HasDatabaseName("UX_InfluenceTypeReferenceData_EnumValue")
                         .HasFilter("[EnumValue] IS NOT NULL");
 
                     b.HasIndex("FromUtc")
@@ -2001,7 +2001,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(4000)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(4000)")
-                        .HasColumnOrder(15)
+                        .HasColumnOrder(11)
                         .HasComment("The textual Description.");
 
                     b.Property<bool>("IsDirected")
@@ -2014,7 +2014,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(256)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(256)")
-                        .HasColumnOrder(14)
+                        .HasColumnOrder(15)
                         .HasComment("Gets or sets the human-readable relationship label.");
 
                     b.Property<string>("LastModifiedByPrincipalId")
@@ -2045,7 +2045,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                         .HasMaxLength(128)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(128)")
-                        .HasColumnOrder(13)
+                        .HasColumnOrder(14)
                         .HasComment("Gets or sets the domain-owned relationship kind.");
 
                     b.Property<int>("SortOrder")
@@ -2055,7 +2055,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
 
                     b.Property<Guid>("SourceExampleAId")
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(11)
+                        .HasColumnOrder(12)
                         .HasComment("Opaque identifier for the related Source Example A aggregate.");
 
                     b.Property<string>("StateChangedByPrincipalId")
@@ -2084,7 +2084,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
 
                     b.Property<Guid>("TargetExampleAId")
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnOrder(12)
+                        .HasColumnOrder(13)
                         .HasComment("Opaque identifier for the related Target Example A aggregate.");
 
                     b.Property<byte[]>("Timestamp")
