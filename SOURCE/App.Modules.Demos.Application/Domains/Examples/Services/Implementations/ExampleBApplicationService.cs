@@ -112,7 +112,7 @@ namespace App.Modules.Demos.Application.Domains.Examples.Services.Implementation
 
         private async Task<bool> HasAuthenticatedIdentityAsync(CancellationToken cancellationToken)
         {
-            foreach (IPersonIdentityResolverService resolver in this._identityResolvers.OrderBy(item => item.IsLiteMode))
+            foreach (IPersonIdentityResolverService resolver in this._identityResolvers)
             {
                 IPersonIdentityInfo? identity = await resolver.GetCurrentUserIdentityAsync(cancellationToken).ConfigureAwait(false);
                 if (identity?.Id is Guid identityId && identityId != Guid.Empty && identity.PersonaId is Guid personaId && personaId != Guid.Empty)

@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace App.Modules.Demos.Infrastructure.Migrations
 {
     [DbContext(typeof(ModuleDbContext))]
-    [Migration("20261221194406_InitialCreate")]
+    [Migration("20261223153209_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -2715,7 +2715,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                     b.Property<Guid>("IdentityPrincipalFK")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnOrder(0)
-                        .HasComment("The person or work identity that holds the role.");
+                        .HasComment("The person or organisation membership that holds the role.");
 
                     b.Property<Guid>("HomePrincipalFK")
                         .HasColumnType("uniqueidentifier")
@@ -2830,7 +2830,7 @@ namespace App.Modules.Demos.Infrastructure.Migrations
                     b.Property<Guid>("AudiencePrincipalFK")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnOrder(2)
-                        .HasComment("Who it is shared to: a person, a work identity or a group node.");
+                        .HasComment("Who it is shared to: a person, an organisation membership or a group node.");
 
                     b.Property<Guid?>("ClassificationLevelFK")
                         .HasColumnType("uniqueidentifier")
