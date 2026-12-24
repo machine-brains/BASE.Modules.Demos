@@ -24,7 +24,7 @@ namespace App.Modules.Demos.Domain.Settings.Declarations
                 // ── Diagnostics / Demo Data ────────────────────────────────
                     new SettingDefinition
                     {
-                        Key = SettingPaths.Build(
+                        Key = SettingPaths.Key(
                             SettingPaths.ModulePrefixes.Demos,
                             SettingPaths.Categories.Diagnostics,
                             "SeedDemoData"),
@@ -46,7 +46,7 @@ namespace App.Modules.Demos.Domain.Settings.Declarations
                     // ── Performance / Profiles ──────────────────────────────────
                     new SettingDefinition
                     {
-                        Key = SettingPaths.Build(
+                        Key = SettingPaths.Key(
                             SettingPaths.ModulePrefixes.Demos,
                             SettingPaths.Categories.Performance,
                             "DefaultProfilePageSize"),
@@ -70,7 +70,7 @@ namespace App.Modules.Demos.Domain.Settings.Declarations
                     // ── Performance / Influence Graph ───────────────────────────
                     new SettingDefinition
                     {
-                        Key = SettingPaths.Build(
+                        Key = SettingPaths.Key(
                             SettingPaths.ModulePrefixes.Demos,
                             SettingPaths.Categories.Performance,
                             "InfluenceGraphMaxDepth"),
