@@ -10,7 +10,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
     /// reconciler orders this seeder after the entities it depends on by the EF foreign-key graph (tags, then profiles,
     /// then the joins), so no order is declared here.
     /// </remarks>
-    public sealed class ReputationProfileTagSeeder : IEntityDataSeeder<ReputationProfileTag>
+    public sealed class ReputationProfileTagSeeder : IEntityDataSeeder<ReputationProfileTag>, ISampleDataSeeder
     {
         /// <inheritdoc/>
         public Task<IEnumerable<ReputationProfileTag>> GetSeedDeclarationsAsync(IServiceProvider serviceProvider)

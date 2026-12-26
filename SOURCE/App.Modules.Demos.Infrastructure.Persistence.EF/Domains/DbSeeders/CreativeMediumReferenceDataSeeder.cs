@@ -15,7 +15,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
     /// resolve well-known IDs without a database lookup.
     /// </para>
     /// </summary>
-    public sealed class CreativeMediumReferenceDataSeeder : IEntityDataSeeder<CreativeMediumReferenceData>
+    public sealed class CreativeMediumReferenceDataSeeder : IEntityDataSeeder<CreativeMediumReferenceData>, ISampleDataSeeder
     {
         /// <inheritdoc />
         public Task<IEnumerable<CreativeMediumReferenceData>> GetSeedDeclarationsAsync(IServiceProvider serviceProvider)

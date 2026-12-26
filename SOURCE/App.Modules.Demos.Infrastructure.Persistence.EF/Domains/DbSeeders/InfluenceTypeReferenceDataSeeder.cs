@@ -15,7 +15,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
     /// resolve well-known IDs without a database lookup.
     /// </para>
     /// </summary>
-    public sealed class InfluenceTypeReferenceDataSeeder : IEntityDataSeeder<InfluenceTypeReferenceData>
+    public sealed class InfluenceTypeReferenceDataSeeder : IEntityDataSeeder<InfluenceTypeReferenceData>, ISampleDataSeeder
     {
         /// <inheritdoc />
         public Task<IEnumerable<InfluenceTypeReferenceData>> GetSeedDeclarationsAsync(IServiceProvider serviceProvider)

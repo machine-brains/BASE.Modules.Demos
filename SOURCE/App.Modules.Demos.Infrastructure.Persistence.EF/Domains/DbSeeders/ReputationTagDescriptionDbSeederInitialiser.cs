@@ -25,7 +25,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
     /// operator-edited values across every module.
     /// </para>
     /// </remarks>
-    public sealed class ReputationTagDescriptionDbSeederInitialiser : IModuleDbSeederInitialiser
+    public sealed class ReputationTagDescriptionDbSeederInitialiser : IModuleDbSeederInitialiser, ISampleDataSeeder
     {
         /// <inheritdoc />
         public string InitialiserName => "ReputationTopTagDescriptions";

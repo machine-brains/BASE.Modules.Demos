@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 
 namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
 {
-    public sealed class ContributionSeeder : IEntityDataSeeder<Contribution>
+    public sealed class ContributionSeeder : IEntityDataSeeder<Contribution>, ISampleDataSeeder
     {
         public Task<IEnumerable<Contribution>> GetSeedDeclarationsAsync(IServiceProvider serviceProvider)
         {

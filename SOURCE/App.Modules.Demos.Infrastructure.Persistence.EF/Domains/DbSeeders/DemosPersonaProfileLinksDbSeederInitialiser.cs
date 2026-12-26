@@ -22,7 +22,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.DbSeeders
     /// Development those Personas do not exist.
     /// </para>
     /// </remarks>
-    public sealed class DemosPersonaProfileLinksDbSeederInitialiser : IModuleDbSeederInitialiser
+    public sealed class DemosPersonaProfileLinksDbSeederInitialiser : IModuleDbSeederInitialiser, ISampleDataSeeder
     {
         /// <inheritdoc />
         public string InitialiserName => "DemosPersonaProfileLinks";

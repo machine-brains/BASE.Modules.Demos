@@ -32,7 +32,7 @@ namespace App.Modules.Demos.Infrastructure.Domains.DbSeeders.Media
     /// The stored image is a 512px face-to-sternum crop; source and attribution remain in MediaContent.Description. The seeder uses
     /// deterministic keys and never exposes the original storage path through the profile DTO.
     /// </remarks>
-    public sealed class DemosProfilePortraitMediaDbSeederInitialiser : IModuleDbSeederInitialiser
+    public sealed class DemosProfilePortraitMediaDbSeederInitialiser : IModuleDbSeederInitialiser, ISampleDataSeeder
     {
         public string InitialiserName => "DemosProfilePortraitMedia";
         public int Order => 195;
